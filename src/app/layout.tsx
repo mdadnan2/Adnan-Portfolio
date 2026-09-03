@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     default: "Mohammad Adnan | Backend Engineer",
     template: "%s | Mohammad Adnan",
   },
-  description: "Backend Engineer with 3 years of experience building scalable backend systems, microservices, APIs, and cloud-native products with Node.js, TypeScript, NestJS, PostgreSQL, MongoDB, Docker, and AWS.",
+  description: "Backend Engineer with 3+ years of experience building scalable backend systems, microservices, APIs, and cloud-native products with Node.js, TypeScript, NestJS, PostgreSQL, MongoDB, Docker, and AWS.",
   keywords: [
     "Mohammad Adnan",
     "Backend Engineer",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Mohammad Adnan | Backend Engineer",
-    description: "Backend engineer with 3 years of experience building resilient APIs and cloud-native platforms.",
+    description: "Backend engineer with 3+ years of experience building resilient APIs and cloud-native platforms.",
     images: ["/og-image.svg"],
   },
   robots: {

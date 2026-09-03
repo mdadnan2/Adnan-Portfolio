@@ -265,7 +265,7 @@ Your portfolio is built to achieve:
 ### For Recruiters (In 5 Seconds)
 They immediately see:
 1. ✅ Backend Engineer (clear title)
-2. ✅ 3 Years Experience (prominent)
+2. ✅ 3+ Years Experience (prominent)
 3. ✅ Professional design (competent)
 4. ✅ Real projects (experienced)
 5. ✅ Modern tech stack (current)

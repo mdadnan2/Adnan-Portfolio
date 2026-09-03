@@ -166,7 +166,7 @@ export function HeroSection() {
 
             {/* Description */}
             <motion.p {...fadeUp(0.3)} className="mt-6 max-w-xl text-base leading-7 text-slate-300 md:text-lg lg:text-left text-center">
-              Backend Developer with 3 years of professional experience designing scalable REST APIs, secure backend systems, and cloud-ready applications using Node.js, TypeScript, NestJS, MongoDB, PostgreSQL, Docker, and AWS.
+              Backend Developer with 3+ years of professional experience designing scalable REST APIs, secure backend systems, and cloud-ready applications using Node.js, TypeScript, NestJS, MongoDB, PostgreSQL, Docker, and AWS.
             </motion.p>
 
             {/* Buttons */}
