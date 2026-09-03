@@ -129,7 +129,7 @@ const fadeUp = (delay = 0) => ({
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative isolate overflow-hidden pt-24">
+    <section id="home" className="relative isolate overflow-hidden pt-32 md:pt-24">
       {/* Background gradients */}
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(14,165,233,0.3),transparent_26%),radial-gradient(circle_at_bottom_right,rgba(59,130,246,0.22),transparent_18%)]" />
       <div className="absolute inset-0 -z-10 grid-pattern opacity-20" />
@@ -141,7 +141,7 @@ export function HeroSection() {
         className="absolute -z-10 left-1/4 top-1/4 h-[500px] w-[500px] rounded-full bg-sky-500/10 blur-3xl"
       />
 
-      <div className="w-full relative z-10 px-6 py-16 md:py-20">
+      <div className="w-full relative z-10 px-6 py-12 md:py-20">
         <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
 
           {/* Left content */}

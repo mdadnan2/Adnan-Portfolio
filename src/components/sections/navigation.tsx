@@ -53,12 +53,12 @@ export function Navigation() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        mounted && isScrolled
+        mounted && (isScrolled || isMobileMenuOpen)
           ? "border-b border-white/10 bg-slate-950/75 shadow-[0_0_0_1px_rgba(14,165,233,0.04),0_20px_80px_-40px_rgba(14,165,233,0.6)] backdrop-blur-xl"
           : "bg-transparent"
       }`}
     >
-      <nav className="w-full px-6 py-4">
+      <nav className="w-full px-6 py-4 relative z-50">
         <div className="flex items-center justify-between">
           {/* MA Logo */}
           <Link
@@ -95,7 +95,7 @@ export function Navigation() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden rounded-lg p-2 text-white transition-colors hover:bg-white/10"
+            className="md:hidden rounded-lg p-2 text-white transition-colors hover:bg-white/10 relative z-50"
           >
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -109,7 +109,7 @@ export function Navigation() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
-              className="md:hidden overflow-hidden"
+              className="md:hidden overflow-hidden bg-slate-950/95 backdrop-blur-xl border-b border-white/10"
             >
               <div className="py-4 space-y-2">
                 {navItems.map((item) => {
@@ -120,7 +120,7 @@ export function Navigation() {
                       key={item.name}
                       href={item.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="block rounded-lg px-4 py-2 text-base font-semibold tracking-[0.04em] transition-colors hover:bg-white/5"
+                      className="block rounded-lg px-4 py-2 text-base font-semibold tracking-[0.04em] transition-colors hover:bg-white/5 relative z-50"
                       style={{ color: isActive ? "#38bdf8" : "rgba(255,255,255,0.85)" }}
                     >
                       {item.name}
