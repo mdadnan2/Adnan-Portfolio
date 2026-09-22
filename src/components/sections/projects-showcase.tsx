@@ -278,9 +278,11 @@ export function ProjectsShowcase() {
         </motion.div>
 
         {/* Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3" role="list">
           {projects.map((project, i) => (
-            <ProductCard key={project.id} project={project} index={i} />
+            <div key={project.id} role="listitem">
+              <ProductCard project={project} index={i} />
+            </div>
           ))}
         </div>
       </div>

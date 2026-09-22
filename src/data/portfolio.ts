@@ -9,7 +9,7 @@ export const personalInfo = {
   social: {
     github: "https://github.com/mdadnan2",
     linkedin: "https://www.linkedin.com/in/mohammadadnan01/",
-    portfolio: "https://mdadnan.vercel.app/",
+    portfolio: "https://www.mdadnan.site/",
   },
   resumeUrl: "/Mohammad_Adnan.pdf",
 };
@@ -34,7 +34,7 @@ export const experiences = [
     achievements: [
       { value: 30, suffix: "%", label: "Performance Boost" },
       { value: 25, suffix: "+", label: "REST APIs Built" },
-      { value: 3,  suffix: "+", label: "Projects Delivered" },
+      { value: 3, suffix: "+", label: "Projects Delivered" },
     ],
     projects: ["UmmahBook", "Aidventory", "MemonID"],
     technologies: ["Node.js", "TypeScript", "NestJS", "Express.js", "Hono.js", "MongoDB", "PostgreSQL", "Docker", "AWS", "JWT", "Firebase", "Jest", "Swagger"],
@@ -57,8 +57,8 @@ export const experiences = [
     ],
     achievements: [
       { value: 10, suffix: "+", label: "APIs Built" },
-      { value: 2,  suffix: "+", label: "Projects" },
-      { value: 6,  suffix: "mo", label: "Duration" },
+      { value: 2, suffix: "+", label: "Projects" },
+      { value: 6, suffix: "mo", label: "Duration" },
     ],
     projects: ["EduSphere", "IntelliSlot"],
     technologies: ["Node.js", "Express.js", "MongoDB", "JWT", "Docker", "Postman"],

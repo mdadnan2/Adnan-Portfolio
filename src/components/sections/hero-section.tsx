@@ -34,7 +34,7 @@ function BackendVisual() {
   const shouldReduce = useReducedMotion();
 
   return (
-    <div className="relative mx-auto h-[380px] w-full max-w-[440px]">
+    <div className="relative mx-auto h-[380px] w-full max-w-[440px]" role="img" aria-label="Backend architecture visualization showing server, authentication, and database components">
       {/* Glow base */}
       <div className="absolute inset-0 rounded-[40px] bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.35),transparent_28%),radial-gradient(circle_at_bottom,rgba(59,130,246,0.25),transparent_25%)] blur-2xl" />
       <div className="absolute inset-8 rounded-[32px] border border-white/10 bg-slate-950/50 shadow-[0_20px_120px_-40px_rgba(14,165,233,0.65)] backdrop-blur-2xl" />
@@ -44,6 +44,7 @@ function BackendVisual() {
         animate={shouldReduce ? {} : { y: [0, -12, 0], rotate: [0, 2, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
         className="absolute left-1/2 top-10 h-28 w-28 -translate-x-1/2 rounded-3xl border border-sky-400/30 bg-gradient-to-br from-sky-400/30 to-blue-500/10 p-4 shadow-[0_0_40px_rgba(14,165,233,0.2)]"
+        aria-hidden="true"
       >
         <div className="grid h-full w-full grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-slate-950/60 p-3">
           <div className="rounded-xl bg-sky-400/30" />
@@ -58,6 +59,7 @@ function BackendVisual() {
         animate={shouldReduce ? {} : { x: [0, 14, 0], y: [0, -8, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         className="absolute left-10 top-56 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xl"
+        aria-hidden="true"
       >
         <div className="flex items-center gap-3">
           <ShieldCheck className="h-6 w-6 text-sky-300" />
@@ -70,6 +72,7 @@ function BackendVisual() {
         animate={shouldReduce ? {} : { x: [0, -14, 0], y: [0, 8, 0] }}
         transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
         className="absolute right-10 top-56 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xl"
+        aria-hidden="true"
       >
         <div className="flex items-center gap-3">
           <Database className="h-6 w-6 text-sky-300" />
@@ -82,12 +85,13 @@ function BackendVisual() {
         animate={shouldReduce ? {} : { scale: [1, 1.05, 1] }}
         transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
         className="absolute bottom-16 left-1/2 h-24 w-24 -translate-x-1/2 rounded-3xl border border-sky-400/20 bg-gradient-to-br from-sky-400/25 to-blue-600/15 p-3 shadow-[0_0_30px_rgba(14,165,233,0.2)]"
+        aria-hidden="true"
       >
         <Server className="h-full w-full text-sky-200" />
       </motion.div>
 
       {/* Connection line glow */}
-      <div className="absolute bottom-6 left-1/2 h-1 w-32 -translate-x-1/2 rounded-full bg-gradient-to-r from-transparent via-sky-300 to-transparent blur-md" />
+      <div className="absolute bottom-6 left-1/2 h-1 w-32 -translate-x-1/2 rounded-full bg-gradient-to-r from-transparent via-sky-300 to-transparent blur-md" aria-hidden="true" />
 
       {/* Floating tech badges */}
       {floatingBadges.map((badge) => (
@@ -108,15 +112,16 @@ function BackendVisual() {
             right: (badge as any).right,
           }}
           className="rounded-full border border-sky-400/25 bg-slate-900/80 px-3 py-1 text-[10px] font-semibold text-sky-300 shadow-[0_0_12px_rgba(14,165,233,0.15)] backdrop-blur-md"
+          aria-hidden="true"
         >
           {badge.label}
         </motion.div>
       ))}
 
       {/* Dot accents */}
-      <div className="absolute left-20 top-16 h-2 w-2 rounded-full bg-sky-300 shadow-[0_0_14px_#38BDF8]" />
-      <div className="absolute right-20 top-20 h-2 w-2 rounded-full bg-cyan-200 shadow-[0_0_14px_#67E8F9]" />
-      <div className="absolute left-24 bottom-24 h-2 w-2 rounded-full bg-indigo-300 shadow-[0_0_14px_#818CF8]" />
+      <div className="absolute left-20 top-16 h-2 w-2 rounded-full bg-sky-300 shadow-[0_0_14px_#38BDF8]" aria-hidden="true" />
+      <div className="absolute right-20 top-20 h-2 w-2 rounded-full bg-cyan-200 shadow-[0_0_14px_#67E8F9]" aria-hidden="true" />
+      <div className="absolute left-24 bottom-24 h-2 w-2 rounded-full bg-indigo-300 shadow-[0_0_14px_#818CF8]" aria-hidden="true" />
     </div>
   );
 }

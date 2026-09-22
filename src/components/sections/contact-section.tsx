@@ -209,7 +209,7 @@ export function ContactSection() {
                   </button>
                 </motion.div>
               ) : (
-                <motion.form key="form" onSubmit={handleSubmit} method="POST" className="flex flex-col gap-4">
+                <motion.form key="form" onSubmit={handleSubmit} method="POST" className="flex flex-col gap-4" aria-label="Contact form">
                   <div>
                     <p className="text-base font-bold text-white mb-1">Send a Message</p>
                     <p className="text-xs text-slate-400">I&apos;ll respond within 24 hours</p>
@@ -217,31 +217,31 @@ export function ContactSection() {
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-slate-400">Full Name *</label>
-                      <input name="name" value={form.name} onChange={handleChange} required placeholder="Mohammad Adnan" className={inputClass} />
+                      <label htmlFor="name" className="mb-1.5 block text-xs font-medium text-slate-400">Full Name *</label>
+                      <input id="name" name="name" value={form.name} onChange={handleChange} required placeholder="Mohammad Adnan" className={inputClass} />
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-slate-400">Email Address *</label>
-                      <input type="email" name="email" value={form.email} onChange={handleChange} required placeholder="you@company.com" className={inputClass} />
+                      <label htmlFor="email" className="mb-1.5 block text-xs font-medium text-slate-400">Email Address *</label>
+                      <input id="email" type="email" name="email" value={form.email} onChange={handleChange} required placeholder="you@company.com" className={inputClass} />
                     </div>
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-slate-400">Company (Optional)</label>
-                      <input name="company" value={form.company} onChange={handleChange} placeholder="Your company" className={inputClass} />
+                      <label htmlFor="company" className="mb-1.5 block text-xs font-medium text-slate-400">Company (Optional)</label>
+                      <input id="company" name="company" value={form.company} onChange={handleChange} placeholder="Your company" className={inputClass} />
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-slate-400">Regarding *</label>
-                      <select name="subject" value={form.subject} onChange={handleChange} className={inputClass}>
+                      <label htmlFor="subject" className="mb-1.5 block text-xs font-medium text-slate-400">Regarding *</label>
+                      <select id="subject" name="subject" value={form.subject} onChange={handleChange} className={inputClass}>
                         {subjects.map((s) => <option key={s} value={s} className="bg-slate-900">{s}</option>)}
                       </select>
                     </div>
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-xs font-medium text-slate-400">Message *</label>
-                    <textarea name="message" value={form.message} onChange={handleChange} required rows={5}
+                    <label htmlFor="message" className="mb-1.5 block text-xs font-medium text-slate-400">Message *</label>
+                    <textarea id="message" name="message" value={form.message} onChange={handleChange} required rows={5}
                       placeholder="Tell me about your project, opportunity, or just say hello..."
                       className={`${inputClass} resize-none`} />
                   </div>
