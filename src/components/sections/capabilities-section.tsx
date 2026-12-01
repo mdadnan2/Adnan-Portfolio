@@ -25,7 +25,7 @@ export function CapabilitiesSection() {
             id="capabilities-title"
             eyebrow="What I do"
             title="Engineering Capabilities"
-            description="Depth across the stack, with backend at the core. I design APIs, build responsive interfaces, integrate AI, and ship to the cloud."
+            description="How I connect product behavior to dependable systems: clear boundaries, deliberate data rules, and repeatable delivery."
           />
         </Reveal>
 
@@ -49,7 +49,7 @@ export function CapabilitiesSection() {
                     {capability.description}
                   </p>
                   <p className="mt-5 border-t border-white/5 pt-4 font-mono text-[11px] leading-5 text-zinc-400">
-                    {capability.tech}
+                    {capability.practice}
                   </p>
                 </article>
               </Reveal>

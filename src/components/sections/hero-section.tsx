@@ -17,7 +17,7 @@ export function HeroSection() {
         <div className="absolute -bottom-56 left-1/3 h-[28rem] w-[28rem] rounded-full bg-brand/[0.06] blur-[120px]" />
       </div>
 
-      <div className="container-page max-w-[80rem] pb-20 pt-14 sm:pt-[4.5rem] md:pb-24 lg:pt-20 xl:pt-24">
+      <div className="container-page max-w-[80rem] pb-14 pt-14 sm:pt-[4.5rem] md:pb-16 lg:pt-20 xl:pt-24">
         <div className="grid min-w-0 grid-cols-1 items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 xl:gap-12">
           <div className="min-w-0 text-center md:text-left">
             <h1 id="hero-title">
@@ -49,7 +49,7 @@ export function HeroSection() {
               ))}
             </ul>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-4 md:justify-start">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:justify-start">
               <Link href="/#work" className="btn-hero-primary">
                 View Projects
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

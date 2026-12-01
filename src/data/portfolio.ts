@@ -65,7 +65,7 @@ export type Capability = {
   icon: "backend" | "fullstack" | "systems" | "database" | "ai" | "cloud";
   title: string;
   description: string;
-  tech: string;
+  practice: string;
 };
 
 export const capabilities: Capability[] = [
@@ -73,43 +73,43 @@ export const capabilities: Capability[] = [
     icon: "backend",
     title: "Backend Architecture",
     description:
-      "Modular services and production APIs with clear boundaries, secure access, and predictable validation.",
-    tech: "Node.js · NestJS · Express.js · REST APIs · Modular Architecture",
+      "I separate application concerns into clear service boundaries and keep validation close to the API edge.",
+    practice: "Service boundaries · API contracts · Request validation",
   },
   {
     icon: "fullstack",
     title: "Full-Stack Development",
     description:
-      "End-to-end product work across responsive interfaces, typed application code, and API integration.",
-    tech: "React · Next.js · TypeScript · Responsive UI · API Integration",
+      "I connect user flows to backend rules so interface behavior stays consistent with server state.",
+    practice: "User flows · Typed integration · Server state",
   },
   {
     icon: "systems",
     title: "API & System Engineering",
     description:
-      "Designing maintainable service contracts with authentication, authorization, and validation at the boundaries.",
-    tech: "REST APIs · Authentication · Authorization · Validation · System Design",
+      "I centralize authentication, authorization, and policy checks at system boundaries rather than scattering them across features.",
+    practice: "Authentication · Authorization · RBAC · Policy boundaries",
   },
   {
     icon: "database",
     title: "Database Engineering",
     description:
-      "Modeling relational and document data, then tuning queries and indexes around real access patterns.",
-    tech: "PostgreSQL · MongoDB · Prisma · Mongoose · Query Optimization",
+      "I shape data around product workflows, then use constraints and focused queries to protect consistency and access patterns.",
+    practice: "Data modeling · Constraints · Indexing · Transactions",
   },
   {
     icon: "ai",
     title: "AI / GenAI",
     description:
-      "Retrieval-augmented generation, vector search, and grounded LLM features that solve real document workflows.",
-    tech: "RAG · Vector Search · pgvector · Gemini · OpenAI · Claude",
+      "I ground generated answers in retrieved source material, scope access to each user, and handle missing context explicitly.",
+    practice: "Document ingestion · Retrieval · Grounded generation",
   },
   {
     icon: "cloud",
     title: "Cloud & DevOps",
     description:
-      "Containerized deployments and automated pipelines on AWS, with an emphasis on repeatable releases.",
-    tech: "AWS · Docker · CI/CD · GitHub Actions · Deployment",
+      "I package services and automate release steps so deployments are repeatable across environments.",
+    practice: "Containerized services · CI/CD · Repeatable releases",
   },
 ];
 

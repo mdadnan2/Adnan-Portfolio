@@ -10,7 +10,7 @@ export function ProjectsSection() {
     <section
       id="work"
       aria-labelledby="work-title"
-      className="section-pad border-t border-white/[0.06]"
+      className="border-t border-white/[0.06] pb-20 pt-10 md:pb-28 md:pt-12"
     >
       <div className="container-page">
         <Reveal>

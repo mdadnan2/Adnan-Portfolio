@@ -15,8 +15,8 @@ export default function Home() {
 
       <main id="main">
         <HeroSection />
-        <CapabilitiesSection />
         <ProjectsSection />
+        <CapabilitiesSection />
         <ExperienceSection />
         <ApproachSection />
         <AboutSection />
