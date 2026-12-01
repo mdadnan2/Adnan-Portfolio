@@ -107,7 +107,7 @@
   }
 
   .btn-hero-secondary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/10 bg-white/[0.015] px-3.5 py-3 text-[15px] font-medium leading-5 text-zinc-300 transition-colors duration-200 hover:border-brand/35 hover:bg-white/[0.04] hover:text-white;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.015] px-2.5 py-2 text-[13px] font-semibold leading-5 text-zinc-300 transition-colors duration-200 hover:border-brand/40 hover:bg-white/[0.04] hover:text-white sm:px-3;
   }
 
   .link-arrow {

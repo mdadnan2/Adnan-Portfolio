@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
+  ArrowRight,
   Download,
-  FolderOpen,
   Github,
   Linkedin,
   Mail,
@@ -77,13 +77,13 @@ export function HeroSection() {
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:justify-start">
               <Link href="/#work" className="btn-hero-primary">
-                <FolderOpen className="h-3 w-3" aria-hidden="true" />
                 Explore Work
+                <ArrowRight className="h-3 w-3" aria-hidden="true" />
               </Link>
               <a
                 href={personalInfo.resumeUrl}
                 download
-                className="btn-hero-primary whitespace-nowrap"
+                className="btn-hero-secondary whitespace-nowrap"
               >
                 <Download className="h-3 w-3" aria-hidden="true" />
                 Resume
@@ -92,7 +92,7 @@ export function HeroSection() {
 
             <ul
               aria-label="Social links"
-              className="mt-4 flex flex-wrap justify-center gap-1 sm:gap-1.5 md:justify-start"
+              className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 sm:gap-x-6 md:justify-start"
             >
               {socials.map(({ label, href, icon: Icon, external }) => (
                 <li key={label}>
@@ -100,9 +100,9 @@ export function HeroSection() {
                     href={href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noreferrer" : undefined}
-                    className="btn-secondary min-h-[32px] gap-1 rounded-[10px] px-2 py-1.5 text-[11px] font-medium"
+                    className="group inline-flex min-h-8 items-center gap-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-white sm:gap-2"
                   >
-                    <Icon className="h-2.5 w-2.5 text-brand" aria-hidden="true" />
+                    <Icon className="h-3.5 w-3.5 shrink-0 text-zinc-500 transition-colors group-hover:text-brand-soft" aria-hidden="true" />
                     {label}
                   </a>
                 </li>
