@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T05:58:15Z",
+  "title": "Design System: Mohammad Adnan Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "near-black-charcoal": {
+        "role": "neutral",
+        "displayName": "Near-Black Charcoal",
+        "tonalRamp": ["oklch(15.0% 0.001 246.4)", "oklch(25.0% 0.003 246.4)", "oklch(35.0% 0.006 246.4)", "oklch(45.0% 0.006 246.4)", "oklch(55.0% 0.006 246.4)", "oklch(65.0% 0.006 246.4)", "oklch(80.0% 0.003 246.4)", "oklch(95.0% 0.001 246.4)"]
+      },
+      "graphite-soft": {
+        "role": "neutral",
+        "displayName": "Graphite Soft",
+        "tonalRamp": ["oklch(15.0% 0.003 266.0)", "oklch(25.0% 0.010 266.0)", "oklch(35.0% 0.019 266.0)", "oklch(45.0% 0.019 266.0)", "oklch(55.0% 0.019 266.0)", "oklch(65.0% 0.019 266.0)", "oklch(80.0% 0.010 266.0)", "oklch(95.0% 0.003 266.0)"]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "tonalRamp": ["oklch(15.0% 0.003 262.1)", "oklch(25.0% 0.010 262.1)", "oklch(35.0% 0.019 262.1)", "oklch(45.0% 0.019 262.1)", "oklch(55.0% 0.019 262.1)", "oklch(65.0% 0.019 262.1)", "oklch(80.0% 0.010 262.1)", "oklch(95.0% 0.003 262.1)"]
+      },
+      "electric-violet": {
+        "role": "primary",
+        "displayName": "Electric Violet",
+        "tonalRamp": ["oklch(15.0% 0.041 286.2)", "oklch(25.0% 0.115 286.2)", "oklch(35.0% 0.230 286.2)", "oklch(45.0% 0.230 286.2)", "oklch(55.0% 0.230 286.2)", "oklch(65.0% 0.230 286.2)", "oklch(80.0% 0.115 286.2)", "oklch(95.0% 0.041 286.2)"]
+      },
+      "soft-violet": {
+        "role": "secondary",
+        "displayName": "Soft Violet",
+        "tonalRamp": ["oklch(15.0% 0.029 293.5)", "oklch(25.0% 0.080 293.5)", "oklch(35.0% 0.159 293.5)", "oklch(45.0% 0.159 293.5)", "oklch(55.0% 0.159 293.5)", "oklch(65.0% 0.159 293.5)", "oklch(80.0% 0.080 293.5)", "oklch(95.0% 0.029 293.5)"]
+      },
+      "soft-white": {
+        "role": "neutral",
+        "displayName": "Soft White",
+        "tonalRamp": ["oklch(15.0% 0.000 89.9)", "oklch(25.0% 0.000 89.9)", "oklch(35.0% 0.000 89.9)", "oklch(45.0% 0.000 89.9)", "oklch(55.0% 0.000 89.9)", "oklch(65.0% 0.000 89.9)", "oklch(80.0% 0.000 89.9)", "oklch(95.0% 0.000 89.9)"]
+      },
+      "cool-gray": {
+        "role": "neutral",
+        "displayName": "Cool Gray",
+        "tonalRamp": ["oklch(15.0% 0.004 260.7)", "oklch(25.0% 0.012 260.7)", "oklch(35.0% 0.024 260.7)", "oklch(45.0% 0.024 260.7)", "oklch(55.0% 0.024 260.7)", "oklch(65.0% 0.024 260.7)", "oklch(80.0% 0.012 260.7)", "oklch(95.0% 0.004 260.7)"]
+      },
+      "border-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Border",
+        "canonical": "rgba(255, 255, 255, 0.1)",
+        "tonalRamp": ["#101215", "#171A1F", "#20242A", "#2D3239", "#3D434B", "#515862", "#69717B", "#858E98"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero identity and first-order positioning." },
+      "headline": { "displayName": "Section Headline", "purpose": "Section and case-study headings." },
+      "body": { "displayName": "Body", "purpose": "Readable project and product narratives." },
+      "label": { "displayName": "Technical Label", "purpose": "Mono eyebrows, categories, and technical metadata." }
+    },
+    "shadows": [
+      { "name": "panel-shadow", "value": "0 20px 50px -32px rgba(0, 0, 0, 0.9)", "purpose": "Quiet depth under the hero focus terminal and selected panels." },
+      { "name": "primary-hover-glow", "value": "0 8px 24px -14px rgba(124, 92, 255, 0.75)", "purpose": "Subtle interaction feedback under the hero's primary action." }
+    ],
+    "motion": [
+      { "name": "control-transition", "value": "200ms ease", "purpose": "Color and focus feedback on controls and links." },
+      { "name": "surface-transition", "value": "300ms ease", "purpose": "Border and image feedback on project cards." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Disable nonessential motion while preserving state and hierarchy." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Standard filled action for a clear next step.",
+      "html": "<a class=\"ds-button-primary\" href=\"#work\">Explore projects</a>",
+      "css": ".ds-button-primary { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:8px; padding:10px 20px; border-radius:6px; background:#7C5CFF; color:#080A0C; font:600 14px/20px Inter,system-ui,sans-serif; text-decoration:none; transition:background-color 200ms ease; } .ds-button-primary:hover { background:#A78BFA; } .ds-button-primary:focus-visible { outline:2px solid #7C5CFF; outline-offset:3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet outlined action that sits beside a primary action.",
+      "html": "<a class=\"ds-button-secondary\" href=\"#contact\">Contact</a>",
+      "css": ".ds-button-secondary { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:8px; padding:10px 20px; border:1px solid rgba(255,255,255,.15); border-radius:6px; background:transparent; color:#fff; font:600 14px/20px Inter,system-ui,sans-serif; text-decoration:none; transition:border-color 200ms ease,color 200ms ease; } .ds-button-secondary:hover { border-color:rgba(124,92,255,.6); color:#A78BFA; } .ds-button-secondary:focus-visible { outline:2px solid #7C5CFF; outline-offset:3px; }"
+    },
+    {
+      "name": "Hero Primary Action",
+      "kind": "button",
+      "refersTo": "hero-button-primary",
+      "description": "Compact violet hero action that leads into selected project work.",
+      "html": "<a class=\"ds-hero-primary\" href=\"#work\">View Projects <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-hero-primary { display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border:0; border-radius:6px; background:#7C5CFF; color:#080A0C; font:600 15px/20px Inter,system-ui,sans-serif; text-decoration:none; transition:background-color 200ms ease,box-shadow 200ms ease,transform 200ms ease; } .ds-hero-primary svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; } .ds-hero-primary:hover { transform:translateY(-1px); background:#A78BFA; box-shadow:0 8px 24px -14px rgba(124,92,255,.75); } .ds-hero-primary:focus-visible { outline:2px solid #7C5CFF; outline-offset:3px; }"
+    },
+    {
+      "name": "Hero Secondary Action",
+      "kind": "button",
+      "refersTo": "hero-button-secondary",
+      "description": "Refined resume action with a quiet surface and border.",
+      "html": "<a class=\"ds-hero-secondary\" href=\"#resume\"> <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3\"/></svg> Resume</a>",
+      "css": ".ds-hero-secondary { display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:8px; padding:12px 14px; border:1px solid rgba(255,255,255,.1); border-radius:6px; background:rgba(255,255,255,.015); color:#D4D4D8; font:500 15px/20px Inter,system-ui,sans-serif; text-decoration:none; transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease; } .ds-hero-secondary svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; } .ds-hero-secondary:hover { border-color:rgba(124,92,255,.35); background:rgba(255,255,255,.04); color:#fff; } .ds-hero-secondary:focus-visible { outline:2px solid #7C5CFF; outline-offset:3px; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Project story pairs a visual with an engineering summary and evidence.",
+      "html": "<article class=\"ds-project-card\"><div class=\"ds-project-art\" aria-hidden=\"true\"></div><div class=\"ds-project-copy\"><p class=\"ds-project-kicker\">Full-Stack · Healthcare</p><h3>MediConnect</h3><p>Role-aware appointment scheduling and booking workflows.</p><a href=\"#case-study\">View case study →</a></div></article>",
+      "css": ".ds-project-card { display:grid; overflow:hidden; border:1px solid rgba(255,255,255,.1); border-radius:12px; background:rgba(22,27,36,.7); color:#F5F5F5; transition:border-color 300ms ease; } .ds-project-card:hover { border-color:rgba(124,92,255,.4); } .ds-project-art { min-height:180px; background:#11151E; } .ds-project-copy { display:flex; flex-direction:column; gap:12px; padding:24px; font:400 14px/24px Inter,system-ui,sans-serif; } .ds-project-kicker { margin:0; color:#A78BFA; font:500 11px/16px 'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.18em; } .ds-project-copy h3 { margin:0; color:#fff; font-size:24px; line-height:1.2; font-weight:600; } .ds-project-copy p { margin:0; color:#9AA3B2; } .ds-project-copy a { color:#7C5CFF; font-weight:600; text-decoration:none; } .ds-project-copy a:hover { color:#A78BFA; }"
+    },
+    {
+      "name": "Technology Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Compact informational label for project and experience technologies.",
+      "html": "<span class=\"ds-chip\">TypeScript</span>",
+      "css": ".ds-chip { display:inline-flex; align-items:center; border:1px solid rgba(255,255,255,.1); border-radius:9999px; background:rgba(255,255,255,.04); padding:4px 12px; color:#D4D4D8; font:500 11px/16px 'JetBrains Mono',monospace; letter-spacing:.025em; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Sticky, low-chrome navigation with a responsive menu affordance.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#home\"><span>MA</span> Mohammad Adnan</a><nav aria-label=\"Primary\"><a href=\"#work\">Work</a><a href=\"#experience\">Experience</a><a href=\"#about\">About</a><a href=\"#contact\">Contact</a></nav></header>",
+      "css": ".ds-nav { display:flex; min-height:72px; align-items:center; justify-content:space-between; gap:24px; border-bottom:1px solid rgba(255,255,255,.1); background:rgba(8,10,12,.85); padding:0 32px; color:#F5F5F5; backdrop-filter:blur(12px); font:500 14px/20px Inter,system-ui,sans-serif; } .ds-nav-brand { display:inline-flex; min-height:44px; align-items:center; gap:8px; color:#fff; font-size:18px; font-weight:600; text-decoration:none; } .ds-nav-brand span { display:grid; width:32px; height:32px; place-items:center; border-radius:6px; background:#7C5CFF; color:#080A0C; font:700 14px/1 'JetBrains Mono',monospace; } .ds-nav nav { display:flex; align-items:center; gap:4px; } .ds-nav nav a { display:flex; min-height:44px; align-items:center; border-radius:6px; padding:0 12px; color:#D4D4D8; text-decoration:none; } .ds-nav nav a:hover { color:#fff; } .ds-nav nav a:focus-visible,.ds-nav-brand:focus-visible { outline:2px solid #7C5CFF; outline-offset:3px; } @media(max-width:767px) { .ds-nav { min-height:64px; padding:0 20px; } .ds-nav nav { display:none; } }"
+    },
+    {
+      "name": "Hero Focus Terminal",
+      "kind": "custom",
+      "refersTo": "hero-terminal",
+      "description": "A compact mono panel that presents technical focus as a clear list.",
+      "html": "<section class=\"ds-terminal\" aria-label=\"Technical focus\"><div class=\"ds-terminal-bar\"><span></span><span></span><span></span><b>adnan@portfolio</b></div><div class=\"ds-terminal-body\"><p><strong>$</strong> Focus</p><ul><li>Full-Stack <b>✓</b></li><li>Backend <b>✓</b></li><li>GenAI <b>✓</b></li><li>Cloud <b>✓</b></li></ul></div></section>",
+      "css": ".ds-terminal { overflow:hidden; border:1px solid rgba(255,255,255,.1); border-radius:12px; background:rgba(22,27,36,.9); color:#D4D4D8; box-shadow:0 20px 50px -32px rgba(0,0,0,.9); font:400 12px/1.5 'JetBrains Mono',monospace; } .ds-terminal-bar { display:flex; min-height:36px; align-items:center; gap:6px; border-bottom:1px solid rgba(255,255,255,.1); padding:8px 14px; } .ds-terminal-bar span { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.15); } .ds-terminal-bar span:nth-child(3) { background:rgba(124,92,255,.7); } .ds-terminal-bar b { margin-left:6px; color:#9AA3B2; font-size:10px; font-weight:400; } .ds-terminal-body { padding:16px; } .ds-terminal-body p { margin:0 0 8px; color:#9AA3B2; } .ds-terminal-body p strong,.ds-terminal-body li b { color:#7C5CFF; } .ds-terminal-body ul { margin:0; padding:0; list-style:none; } .ds-terminal-body li { display:flex; justify-content:space-between; border-top:1px solid rgba(255,255,255,.05); padding:8px 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Engineering Casebook",
+    "overview": "The portfolio presents engineering work as evidence: selected projects, architecture, technical decisions, problem-solving, and outcomes lead the story. Its visual language pairs the polish of a premium portfolio with the clarity of a well-made engineering product. Precision Workbench is a supporting influence for technical detail and craftsmanship.\n\nThe interface is confident and modern, with strong typographic hierarchy, generous space, and restrained violet emphasis. Every visual element should make the work easier to understand. Interaction and surface depth stay quiet so the projects remain the focus.",
+    "keyCharacteristics": ["Project and decision led, with technology lists in a supporting role.", "Editorial simplicity applied to technical material.", "Clear hierarchy, responsive layouts, accessible interactions, and restrained effects."],
+    "rules": [
+      { "name": "The Evidence-First Accent Rule", "body": "Violet draws attention to actions and meaningful technical emphasis; project content remains the visual focus.", "section": "colors" },
+      { "name": "The Two-Voice Rule", "body": "Use Inter for reading and decision-making; reserve JetBrains Mono for labels and technical signals.", "section": "typography" },
+      { "name": "The Case-Study Grid Rule", "body": "Keep the narrative readable first; introduce side-by-side layouts only when the viewport can support both the project visual and its explanation.", "section": "layout" },
+      { "name": "The Quiet-Depth Rule", "body": "Use surface tone and a fine border first; add a soft shadow only when it clarifies hierarchy or interaction.", "section": "elevation" },
+      { "name": "The Measured-Corner Rule", "body": "Reserve pill shapes for chips and compact labels; keep primary surfaces softly squared.", "section": "shapes" }
+    ],
+    "dos": ["Do lead project presentation with the engineering problem, decisions, architecture, and outcomes.", "Do use Electric Violet for primary actions and meaningful emphasis, with Soft Violet as a supporting accent.", "Do preserve responsive layouts, visible keyboard focus, and reduced-motion support.", "Do use Inter for readable narratives and JetBrains Mono for technical labels."],
+    "donts": ["Don't let decorative visuals or generic technology lists replace project evidence.", "Don't add flashy animation, heavy shadows, or unnecessary surface chrome.", "Don't rely on color alone for hierarchy or interaction state."]
+  }
+}

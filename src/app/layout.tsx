@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "sonner";
-import { SmoothScrollProvider } from "@/components/ui/smooth-scroll-provider";
+import { personalInfo } from "@/data/portfolio";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -16,60 +15,59 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = "https://www.mdadnan.site";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.mdadnan.site"),
+  metadataBase: new URL(siteUrl),
   icons: {
     icon: "/favicon.svg",
   },
   title: {
-    default: "Mohammad Adnan | Backend Engineer | Node.js & TypeScript",
+    default: "Mohammad Adnan — Full-Stack Developer",
     template: "%s | Mohammad Adnan",
   },
-  description: "Mohammad Adnan is a Backend Engineer from Pune with 3+ years of professional experience building scalable REST APIs, microservices, and cloud-native systems using Node.js, TypeScript, NestJS, PostgreSQL, MongoDB, Docker, and AWS.",
+  description:
+    "Full-Stack Developer specializing in Node.js, React, Next.js, backend engineering, AI/GenAI, PostgreSQL, and AWS.",
   keywords: [
     "Mohammad Adnan",
-    "Backend Engineer",
+    "Full-Stack Developer",
+    "Full Stack Engineer",
     "Backend Developer",
     "Node.js Developer",
     "TypeScript Developer",
     "NestJS Developer",
-    "REST API Developer",
-    "Microservices",
+    "React Developer",
+    "Next.js Developer",
     "PostgreSQL",
-    "MongoDB",
-    "Docker",
+    "AI Integration",
+    "RAG",
+    "pgvector",
+    "Google Gemini",
     "AWS",
-    "System Design",
-    "Backend Development",
-    "Pune Backend Engineer",
+    "Docker",
+    "Cloud Deployment",
+    "Portfolio",
   ],
-  authors: [{ name: "Mohammad Adnan" }],
-  creator: "Mohammad Adnan",
+  authors: [{ name: personalInfo.name }],
+  creator: personalInfo.name,
   applicationName: "Mohammad Adnan Portfolio",
   alternates: {
-    canonical: "https://www.mdadnan.site/",
+    canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://www.mdadnan.site/",
-    title: "Mohammad Adnan | Backend Engineer | Node.js & TypeScript",
-    description: "Backend Engineer with 3+ years of experience building scalable REST APIs, microservices, and cloud-native systems using Node.js, TypeScript, NestJS, PostgreSQL, MongoDB, Docker, and AWS.",
+    url: "/",
     siteName: "Mohammad Adnan Portfolio",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "Mohammad Adnan - Backend Engineer from Pune",
-      },
-    ],
+    title: "Mohammad Adnan — Full-Stack Developer",
+    description:
+      "Full-Stack Developer specializing in Node.js, React, Next.js, backend engineering, AI/GenAI, PostgreSQL, and AWS.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohammad Adnan | Backend Engineer",
-    description: "Backend Engineer with 3+ years of experience building scalable REST APIs and cloud-native systems using Node.js, TypeScript, NestJS, PostgreSQL, MongoDB, Docker, and AWS.",
-    images: ["/og-image.svg"],
+    title: "Mohammad Adnan — Full-Stack Developer",
+    description:
+      "Full-Stack Developer building scalable applications with robust backend architecture, AI integration, and cloud deployment.",
   },
   robots: {
     index: true,
@@ -77,78 +75,89 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export const viewport: Viewport = {
+  themeColor: "#080A0C",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": "https://www.mdadnan.site/#person",
-    name: "Mohammad Adnan",
-    jobTitle: "Backend Engineer",
-    description: "Backend Engineer with 3+ years of professional experience building scalable REST APIs, microservices, and cloud-native systems using Node.js, TypeScript, NestJS, PostgreSQL, MongoDB, Docker, and AWS.",
-    url: "https://www.mdadnan.site/",
-    image: "https://www.mdadnan.site/og-image.svg",
-    sameAs: [
-      "https://github.com/mdadnan2",
-      "https://www.linkedin.com/in/mohammadadnan01/",
-    ],
-    email: "adnanmd2410@gmail.com",
+    "@id": `${siteUrl}/#person`,
+    name: personalInfo.name,
+    jobTitle: personalInfo.title,
+    description:
+      "Full-Stack Developer with 3+ years of experience building scalable applications with robust backend architecture, AI integration, and cloud deployment.",
+    url: siteUrl,
+    email: personalInfo.email,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Pune",
       addressRegion: "Maharashtra",
       addressCountry: "India",
     },
+    sameAs: [personalInfo.social.github, personalInfo.social.linkedin],
     knowsAbout: [
+      "Full-Stack Development",
       "Node.js",
       "TypeScript",
+      "React",
+      "Next.js",
       "NestJS",
-      "Express.js",
-      "Hono.js",
-      "REST APIs",
-      "Microservices",
       "PostgreSQL",
-      "MongoDB",
-      "Docker",
+      "Prisma",
+      "AI Integration",
+      "Retrieval-Augmented Generation",
+      "pgvector",
+      "Google Gemini",
       "AWS",
-      "System Design",
-      "Backend Architecture",
-      "JWT Authentication",
-      "Firebase Authentication",
+      "Docker",
+      "CI/CD",
     ],
-  };
-
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://www.mdadnan.site/#website",
-    name: "Mohammad Adnan Portfolio",
-    url: "https://www.mdadnan.site/",
-    description: "Portfolio of Mohammad Adnan, a Backend Engineer with 3+ years of experience building scalable systems and APIs.",
-    publisher: {
-      "@id": "https://www.mdadnan.site/#person",
-    },
   };
 
   const profilePageSchema = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    url: "https://www.mdadnan.site/",
-    mainEntity: {
-      "@id": "https://www.mdadnan.site/#person",
-    },
+    url: siteUrl,
+    mainEntity: { "@id": `${siteUrl}/#person` },
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    name: "Mohammad Adnan Portfolio",
+    url: siteUrl,
+    description:
+      "Portfolio of Mohammad Adnan, a Full-Stack Developer building scalable applications with backend depth, AI integration, and cloud deployment.",
+    publisher: { "@id": `${siteUrl}/#person` },
   };
 
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
-        <SmoothScrollProvider />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
+        >
+          Skip to content
+        </a>
+
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
@@ -161,8 +170,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
         />
+
         {children}
-        <Toaster position="top-right" richColors />
       </body>
     </html>
   );

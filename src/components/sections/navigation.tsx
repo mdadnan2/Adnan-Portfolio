@@ -1,137 +1,148 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 
-const navItems = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Experience", href: "#experience" },
-  { name: "Expertise", href: "#expertise" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
+const navLinks = [
+  { label: "Work", href: "/#work" },
+  { label: "Experience", href: "/#experience" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-  const [mounted, setMounted] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMounted(true);
-
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-
-    const sectionIds = navItems.map((item) => item.href.replace("#", ""));
-    const observers: IntersectionObserver[] = [];
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setActiveSection(id);
-        },
-        { rootMargin: "-50% 0px -50% 0px", threshold: 0 }
-      );
-      observer.observe(el);
-      observers.push(observer);
-    });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      observers.forEach((o) => o.disconnect());
-    };
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const focusFrame = window.requestAnimationFrame(() => {
+      menuRef.current?.querySelector<HTMLElement>("a")?.focus();
+    });
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const links = menuRef.current?.querySelectorAll<HTMLElement>("a");
+        if (!links?.length) return;
+        const first = links[0];
+        const last = links[links.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.cancelAnimationFrame(focusFrame);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        mounted && (isScrolled || isMobileMenuOpen)
-          ? "border-b border-white/10 bg-slate-950/75 shadow-[0_0_0_1px_rgba(14,165,233,0.04),0_20px_80px_-40px_rgba(14,165,233,0.6)] backdrop-blur-xl"
-          : "bg-transparent"
+    <header
+      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled || open
+          ? "border-white/10 bg-ink/85 backdrop-blur-md"
+          : "border-transparent bg-ink/40 backdrop-blur-sm"
       }`}
     >
-      <nav className="w-full px-6 py-4 relative z-50">
-        <div className="flex items-center justify-between">
-          {/* MA Logo */}
+      <nav aria-label="Primary" className="container-page">
+        <div className="flex h-16 items-center justify-between md:h-[4.5rem]">
           <Link
-            href="#home"
-            className="text-2xl font-extrabold bg-gradient-to-r from-sky-300 to-cyan-200 bg-clip-text text-transparent"
+            href="/"
+            className="flex min-h-[44px] items-center gap-2 rounded-md text-lg font-semibold tracking-tight text-white"
+            aria-label="Mohammad Adnan — home"
           >
-            MA
+            <span className="grid h-8 w-8 place-items-center rounded-md bg-brand font-mono text-sm font-bold text-ink">
+              MA
+            </span>
+            <span>Mohammad Adnan</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8 ml-auto">
-            {navItems.map((item) => {
-              const sectionId = item.href.replace("#", "");
-              const isActive = activeSection === sectionId;
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="relative text-lg font-semibold tracking-[0.04em] transition-colors"
-                  style={{ color: isActive ? "#38bdf8" : "rgba(255,255,255,0.85)" }}
-                >
-                  {item.name}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-sky-300 to-cyan-200"
-                    />
-                  )}
-                </Link>
-              );
-            })}
+          <div className="hidden items-center gap-1 md:flex">
+            {navLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-zinc-300 transition-colors hover:text-white"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
-          {/* Mobile Menu Button */}
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden rounded-lg p-2 text-white transition-colors hover:bg-white/10 relative z-50"
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="grid h-11 w-11 place-items-center rounded-md border border-white/10 text-white transition-colors hover:bg-white/5 md:hidden"
           >
-            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {open ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
 
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-              className="md:hidden overflow-hidden bg-slate-950/95 backdrop-blur-xl border-b border-white/10"
-            >
-              <div className="py-4 space-y-2">
-                {navItems.map((item) => {
-                  const sectionId = item.href.replace("#", "");
-                  const isActive = activeSection === sectionId;
-                  return (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block rounded-lg px-4 py-2 text-base font-semibold tracking-[0.04em] transition-colors hover:bg-white/5 relative z-50"
-                      style={{ color: isActive ? "#38bdf8" : "rgba(255,255,255,0.85)" }}
-                    >
-                      {item.name}
-                    </Link>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <div
+          ref={menuRef}
+          id="mobile-menu"
+          aria-hidden={!open}
+          inert={!open}
+          className={`overflow-hidden border-white/10 transition-[max-height,opacity] duration-200 motion-reduce:transition-none md:hidden ${
+            open
+              ? "max-h-80 border-t pb-4 opacity-100"
+              : "pointer-events-none max-h-0 border-t-0 pb-0 opacity-0"
+          }`}
+        >
+          <ul className="flex flex-col gap-1 pt-3">
+            {navLinks.map((link) => (
+              <li key={link.label}>
+                <Link
+                  href={link.href}
+                  onClick={() => {
+                    setOpen(false);
+                    menuButtonRef.current?.focus();
+                  }}
+                  className="flex min-h-[48px] items-center rounded-md px-3 text-base font-medium text-zinc-200 transition-colors hover:bg-white/5 hover:text-white"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </nav>
-    </motion.header>
+    </header>
   );
 }

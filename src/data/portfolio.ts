@@ -1,387 +1,560 @@
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  caption: string;
+};
+
+export type ArchitectureNode = {
+  label: string;
+  detail: string;
+};
+
+export type Challenge = {
+  challenge: string;
+  solution: string;
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  year: string;
+  role: string;
+  featured: boolean;
+  summary: string;
+  problem: string;
+  solution: string;
+  architecture: ArchitectureNode[];
+  architectureNotes: string[];
+  features: string[];
+  tech: string[];
+  challenges: Challenge[];
+  learnings: string[];
+  outcome: string[];
+  image: ProjectImage;
+  tags: string[];
+  repo?: string;
+};
+
 export const personalInfo = {
   name: "Mohammad Adnan",
-  title: "Backend Engineer",
-  yearsOfExperience: 3,
-  location: "Pune, Maharashtra, India",
+  title: "Full-Stack Developer",
+  tagline:
+    "Building scalable full-stack applications with 3+ years of experience across backend architecture, AI integration, and cloud deployment.",
   email: "adnanmd2410@gmail.com",
-  phone: "+91 9356576610",
-  tagline: "I design and build scalable backend systems, secure REST APIs, cloud-native services, and production-ready software using Node.js, TypeScript, NestJS, PostgreSQL, MongoDB, Docker, and AWS.",
+  location: "Pune, India",
+  resumeUrl: "/Mohammad_Adnan.pdf",
   social: {
     github: "https://github.com/mdadnan2",
     linkedin: "https://www.linkedin.com/in/mohammadadnan01/",
-    portfolio: "https://www.mdadnan.site/",
   },
-  resumeUrl: "/Mohammad_Adnan.pdf",
+} as const;
+
+export const skillChips = [
+  "Node.js",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "NestJS",
+  "PostgreSQL",
+  "AWS",
+] as const;
+
+export type Capability = {
+  icon: "backend" | "fullstack" | "systems" | "database" | "ai" | "cloud";
+  title: string;
+  description: string;
+  tech: string;
 };
 
-export const experiences = [
+export const capabilities: Capability[] = [
   {
-    id: 1,
-    title: "Backend Developer",
-    company: "Broadstairs IT Solutions",
-    type: "Full-time",
-    location: "Pune, India",
-    startDate: "Jan 2024",
-    endDate: "",
-    current: true,
-    description: [
-      "Developed scalable REST APIs using Node.js, Express.js, NestJS, and Hono.js for production applications.",
-      "Designed secure authentication systems using JWT and Firebase Authentication with RBAC.",
-      "Optimized MongoDB and PostgreSQL queries, improving response times by 30%.",
-      "Containerized backend services using Docker for consistent deployments across environments.",
-      "Wrote unit tests with Jest and documented APIs using Swagger and Postman.",
-    ],
-    achievements: [
-      { value: 30, suffix: "%", label: "Performance Boost" },
-      { value: 25, suffix: "+", label: "REST APIs Built" },
-      { value: 3, suffix: "+", label: "Projects Delivered" },
-    ],
-    projects: ["UmmahBook", "Aidventory", "MemonID"],
-    technologies: ["Node.js", "TypeScript", "NestJS", "Express.js", "Hono.js", "MongoDB", "PostgreSQL", "Docker", "AWS", "JWT", "Firebase", "Jest", "Swagger"],
+    icon: "backend",
+    title: "Backend Architecture",
+    description:
+      "Modular services and production APIs with clear boundaries, secure access, and predictable validation.",
+    tech: "Node.js · NestJS · Express.js · REST APIs · Modular Architecture",
   },
   {
-    id: 2,
-    title: "Software Developer Intern",
-    company: "Broadstairs IT Solutions",
-    type: "Internship",
-    location: "Pune, India",
-    startDate: "Jul 2023",
-    endDate: "Dec 2023",
-    current: false,
-    description: [
-      "Built backend modules for web applications using Node.js and Express.js.",
-      "Implemented RESTful API endpoints with MongoDB as the primary database.",
-      "Integrated third-party APIs and payment gateways with error handling.",
-      "Collaborated in Agile sprints, code reviews, and technical discussions.",
-      "Gained hands-on experience with Docker and cloud deployment workflows.",
-    ],
-    achievements: [
-      { value: 10, suffix: "+", label: "APIs Built" },
-      { value: 2, suffix: "+", label: "Projects" },
-      { value: 6, suffix: "mo", label: "Duration" },
-    ],
-    projects: ["EduSphere", "IntelliSlot"],
-    technologies: ["Node.js", "Express.js", "MongoDB", "JWT", "Docker", "Postman"],
+    icon: "fullstack",
+    title: "Full-Stack Development",
+    description:
+      "End-to-end product work across responsive interfaces, typed application code, and API integration.",
+    tech: "React · Next.js · TypeScript · Responsive UI · API Integration",
+  },
+  {
+    icon: "systems",
+    title: "API & System Engineering",
+    description:
+      "Designing maintainable service contracts with authentication, authorization, and validation at the boundaries.",
+    tech: "REST APIs · Authentication · Authorization · Validation · System Design",
+  },
+  {
+    icon: "database",
+    title: "Database Engineering",
+    description:
+      "Modeling relational and document data, then tuning queries and indexes around real access patterns.",
+    tech: "PostgreSQL · MongoDB · Prisma · Mongoose · Query Optimization",
+  },
+  {
+    icon: "ai",
+    title: "AI / GenAI",
+    description:
+      "Retrieval-augmented generation, vector search, and grounded LLM features that solve real document workflows.",
+    tech: "RAG · Vector Search · pgvector · Gemini · OpenAI · Claude",
+  },
+  {
+    icon: "cloud",
+    title: "Cloud & DevOps",
+    description:
+      "Containerized deployments and automated pipelines on AWS, with an emphasis on repeatable releases.",
+    tech: "AWS · Docker · CI/CD · GitHub Actions · Deployment",
   },
 ];
 
-export const projects = [
+export const projects: Project[] = [
   {
-    id: 1,
-    title: "Tiffin360",
-    category: "Full Stack Platform",
-    tagline: "Full-stack meal management platform with subscription billing, delivery tracking, and real-time analytics.",
-    description: "End-to-end tiffin service management system handling meal subscriptions, delivery scheduling, customer management, and business analytics with a modern full-stack architecture.",
-    architecture: "MVC with REST API, modular service layer, and real-time event processing",
-    metrics: [
-      { label: "Auth", value: "JWT + RBAC" },
-      { label: "Database", value: "MongoDB" },
-      { label: "Validation", value: "Zod" },
-      { label: "Deployment", value: "Docker" },
+    slug: "mediconnect",
+    title: "MediConnect",
+    subtitle: "Healthcare Appointment Platform",
+    category: "Full-Stack · Healthcare",
+    year: "2024",
+    role: "Full-Stack Developer",
+    featured: true,
+    summary:
+      "A role-based appointment platform connecting patients, doctors, and clinic administrators.",
+    problem:
+      "Clinics were juggling scheduling across phone calls, spreadsheets, and disconnected tools. Patients had no clear view of availability, while staff needed strict role separation and reliable booking records.",
+    solution:
+      "A full-stack platform where patients book appointments, doctors manage availability, and administrators oversee clinics — built on Next.js and NestJS with JWT authentication and role-based access control.",
+    architecture: [
+      {
+        label: "Web App",
+        detail: "Next.js App Router with server components, responsive UI, and Tailwind CSS.",
+      },
+      {
+        label: "API",
+        detail: "NestJS REST API with JWT guards, DTO validation, and role policies.",
+      },
+      {
+        label: "Data",
+        detail: "PostgreSQL with Prisma models for users, availability, and appointments.",
+      },
     ],
-    technologies: ["Node.js", "TypeScript", "Express.js", "MongoDB", "JWT", "Zod", "Docker", "Swagger"],
-    badges: ["REST APIs", "RBAC", "JWT Auth", "Docker", "Swagger", "Validation"],
-    github: "https://github.com/mdadnan2/Tiffin-Management-Service",
-    liveDemo: "https://tiffin360.vercel.app",
-    border: "hover:border-orange-400/40",
-    glow: "rgba(251,146,60,0.18)",
-    accent: "#fb923c",
-    icon: "🍱",
-    professional: false,
-    caseStudy: {
-      problem: "Tiffin service businesses lacked a unified platform to manage subscriptions, deliveries, and customer billing efficiently.",
-      architecture: "Built with Node.js and Express.js following MVC pattern. MongoDB handles flexible meal plan schemas. JWT + RBAC secures customer, delivery, and admin roles.",
-      stack: ["Node.js", "TypeScript", "Express.js", "MongoDB", "JWT", "Zod", "Docker", "Swagger"],
-      challenges: ["Designing flexible subscription billing cycles", "Real-time delivery status tracking", "Multi-role access control for customers, delivery agents, and admins"],
-      decisions: ["MongoDB for flexible meal plan document structure", "Zod for strict API input validation", "Docker for consistent deployment"],
+    architectureNotes: [
+      "Next.js renders public pages and authenticated dashboards, calling the API through guarded routes.",
+      "NestJS owns business logic, validation, and RBAC so every request is authorized server-side.",
+      "Prisma keeps the schema typed and migrations predictable across environments.",
+    ],
+    features: [
+      "Immediate consultation requests and scheduled appointments",
+      "Slot availability and service-aware booking validation",
+      "Patient, doctor, and admin authentication with RBAC",
+      "React Hook Form and Zod validation in the booking UI",
+      "Backend-driven pricing and appointment availability",
+      "Payment proof submission, admin verification, and confirmation workflow",
+    ],
+    tech: ["Next.js", "React.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS"],
+    challenges: [
+      {
+        challenge: "Complex permissions across three very different user types.",
+        solution:
+          "Centralized RBAC guards and policy helpers in NestJS so authorization stayed consistent across endpoints.",
+      },
+      {
+        challenge: "Keeping booking state consistent between client and server.",
+        solution:
+          "Validated all writes with typed DTOs and wrapped booking changes in database transactions.",
+      },
+      {
+        challenge: "Balancing server-rendered speed with private, authenticated views.",
+        solution:
+          "Used server components for public content and guarded API calls for private data.",
+      },
+    ],
+    learnings: [
+      "Modeling roles and permissions early prevents authorization leaks later.",
+      "Typed contracts between the frontend and API remove a whole class of booking bugs.",
+    ],
+    outcome: [
+      "Centralized appointment booking, availability, and payment verification workflows.",
+      "Kept role permissions and booking validation enforced by the backend.",
+    ],
+    image: {
+      src: "/projects/mediconnect.svg",
+      alt: "Illustration of the MediConnect appointment calendar with patient and doctor role cards.",
+      caption: "MediConnect scheduling view — role-aware booking with live availability.",
     },
+    tags: ["RBAC", "JWT Auth", "Booking APIs"],
   },
   {
-    id: 2,
-    title: "IntelliSlot",
-    category: "Scheduling Engine",
-    tagline: "Smart appointment slot optimizer with real-time availability, conflict detection, and automated reminders.",
-    description: "Intelligent slot booking system with automated scheduling, conflict resolution, timezone-aware bookings, and cron-based reminder notifications for enterprise scheduling needs.",
-    architecture: "RESTful API with TypeScript, PostgreSQL, and Prisma ORM",
-    metrics: [
-      { label: "Database", value: "PostgreSQL" },
-      { label: "ORM", value: "Prisma" },
-      { label: "Auth", value: "JWT" },
-      { label: "Jobs", value: "Cron" },
+    slug: "slot-optimizer",
+    title: "Smart Appointment Slot Optimizer",
+    subtitle: "Advanced Scheduling System",
+    category: "Backend · Scheduling Engine",
+    year: "2024",
+    role: "Full-Stack / Backend Developer",
+    featured: true,
+    summary:
+      "Dynamic slot generation with transactional booking and slot-utilization analytics.",
+    problem:
+      "Static schedules caused double bookings, underused capacity, and manual cleanup around holidays and exceptions.",
+    solution:
+      "A rule-driven scheduling engine that generates slots from availability, break, and holiday rules, protects booking consistency under concurrent requests, and exposes utilization analytics.",
+    architecture: [
+      {
+        label: "Scheduling API",
+        detail: "NestJS service exposing availability, booking, and analytics endpoints.",
+      },
+      {
+        label: "Rules Engine",
+        detail: "Pure functions for availability, buffers, holidays, and exception handling.",
+      },
+      {
+        label: "Data Layer",
+        detail: "PostgreSQL with Prisma, unique constraints, and indexed slot queries.",
+      },
     ],
-    technologies: ["Node.js", "TypeScript", "Express.js", "PostgreSQL", "Prisma", "JWT", "Cron Jobs", "Swagger"],
-    badges: ["REST APIs", "JWT Auth", "PostgreSQL", "Prisma", "Cron Jobs", "Swagger"],
-    github: "https://github.com/mdadnan2/Smart-Appointment-Slot-Optimizer",
-    liveDemo: "https://getsmartslots.vercel.app/",
-    border: "hover:border-sky-400/40",
-    glow: "rgba(14,165,233,0.18)",
-    accent: "#38bdf8",
-    icon: "📅",
-    professional: false,
-    caseStudy: {
-      problem: "Manual appointment scheduling caused double bookings, missed reminders, and poor resource utilization.",
-      architecture: "TypeScript REST API with PostgreSQL via Prisma ORM. Cron jobs handle automated reminders. Conflict detection runs at the service layer before DB writes.",
-      stack: ["Node.js", "TypeScript", "Express.js", "PostgreSQL", "Prisma", "JWT", "Cron Jobs"],
-      challenges: ["Atomic conflict detection to prevent double bookings", "Timezone-aware slot generation", "Automated reminder scheduling with cron"],
-      decisions: ["PostgreSQL for ACID-compliant booking transactions", "Prisma for type-safe database access", "Cron jobs for reliable reminder delivery"],
+    architectureNotes: [
+      "Slot generation is deterministic, so the same inputs always produce the same available windows.",
+      "Booking writes run in a transaction with uniqueness guarantees to prevent double booking.",
+      "Analytics endpoints aggregate utilization from indexed, narrow queries.",
+    ],
+    features: [
+      "Dynamic slot generation from availability rules",
+      "Holiday and exception handling",
+      "Concurrency-safe transactional booking",
+      "Slot utilization analytics API",
+      "Centralized request validation and exception handling",
+      "Appointment trend and slot-utilization reporting APIs",
+    ],
+    tech: ["Node.js", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Jest", "Swagger", "AWS"],
+    challenges: [
+      {
+        challenge: "Double bookings under concurrent requests.",
+        solution:
+          "Combined unique constraints with serializable transactions around booking writes.",
+      },
+      {
+        challenge: "Slot queries slowing down as booking history grew.",
+        solution:
+          "Added composite indexes and returned only the fields the availability view needed.",
+      },
+      {
+        challenge: "Rule combinations becoming hard to reason about.",
+        solution:
+          "Extracted scheduling rules into pure functions covered by focused unit tests.",
+      },
+    ],
+    learnings: [
+      "Concurrency correctness belongs in the database as well as the service layer.",
+      "Small, pure scheduling functions are far easier to test than one large booking routine.",
+    ],
+    outcome: [
+      "Centralized availability rules and booking constraints in a consistent scheduling workflow.",
+      "Made slot utilization and appointment trends available through reporting APIs.",
+    ],
+    image: {
+      src: "/projects/slot-optimizer.svg",
+      alt: "Illustration of the slot optimizer timeline with highlighted available slots and utilization bars.",
+      caption: "Slot optimizer — rule-based availability with utilization analytics.",
     },
+    tags: ["Concurrency-safe", "Query Optimization", "Analytics API"],
+    repo: "https://github.com/mdadnan2/Smart-Appointment-Slot-Optimizer",
   },
   {
-    id: 3,
-    title: "Aidventory",
-    category: "Inventory Platform",
-    tagline: "Community distribution management system with ledger architecture, RBAC, and real-time inventory tracking.",
-    description: "Robust backend system for inventory tracking, supplier management, automated reporting, and multi-role access control built for community distribution operations.",
-    architecture: "Modular monolithic architecture with clean separation of concerns and ledger-based transactions",
-    metrics: [
-      { label: "Auth", value: "JWT + RBAC" },
-      { label: "Database", value: "MongoDB" },
-      { label: "Validation", value: "Zod" },
-      { label: "Deployment", value: "Docker" },
+    slug: "docmind",
+    title: "DocMind",
+    subtitle: "RAG-powered Document Chatbot",
+    category: "AI / GenAI · Backend",
+    year: "2025",
+    role: "GenAI / Backend Developer",
+    featured: true,
+    summary:
+      "Chat with your PDFs using semantic search, pgvector embeddings, and grounded Gemini answers.",
+    problem:
+      "Teams stored critical knowledge in long PDFs that were slow to search, hard to cite, and easy to misquote.",
+    solution:
+      "A FastAPI service that ingests documents, chunks and embeds text into pgvector, then answers questions with retrieval-augmented generation grounded in the user's own documents.",
+    architecture: [
+      {
+        label: "Ingestion",
+        detail: "FastAPI handles multi-user document upload, text extraction, chunking, and embedding generation.",
+      },
+      {
+        label: "Retrieval",
+        detail: "PostgreSQL and pgvector run ownership-scoped vector similarity search with context reranking.",
+      },
+      {
+        label: "Generation",
+        detail: "Google Gemini receives the relevant context to produce grounded conversational responses.",
+      },
     ],
-    technologies: ["Node.js", "TypeScript", "Express.js", "MongoDB", "Firebase", "Zod", "Docker", "Jest"],
-    badges: ["REST APIs", "RBAC", "Ledger Architecture", "Docker", "Jest", "Validation"],
-    github: "https://github.com/mdadnan2/Trackventory",
-    liveDemo: "",
-    color: "from-green-500/20 to-emerald-600/10",
-    border: "hover:border-green-400/40",
-    glow: "rgba(74,222,128,0.18)",
-    accent: "#4ade80",
-    icon: "📦",
-    professional: false,
-    caseStudy: {
-      problem: "Community distribution organizations struggled with manual inventory tracking, leading to stock discrepancies and poor supplier coordination.",
-      architecture: "Modular Node.js backend with MongoDB. Ledger-based transaction model ensures audit trails. RBAC controls access for admins, managers, and distributors.",
-      stack: ["Node.js", "TypeScript", "Express.js", "MongoDB", "Firebase", "Zod", "Docker", "Jest"],
-      challenges: ["Ledger architecture for tamper-proof inventory records", "Multi-tenant RBAC for different organization roles", "Automated low-stock alert system"],
-      decisions: ["Ledger pattern for audit-safe inventory changes", "Zod for strict input validation", "Jest for unit testing critical inventory logic"],
+    architectureNotes: [
+      "Documents are chunked with overlap so answers keep the surrounding context.",
+      "Embeddings live next to relational metadata, keeping access control and search in one place.",
+      "The model is instructed to answer only from retrieved context and admit when it cannot.",
+    ],
+    features: [
+      "Multi-user document ingestion, text extraction, and chunking",
+      "Embedding generation and vector storage with pgvector",
+      "Ownership-scoped semantic search and context reranking",
+      "Grounded conversational generation with Google Gemini",
+      "JWT authentication and document ownership validation",
+      "Document CRUD and Swagger/OpenAPI documentation",
+    ],
+    tech: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "pgvector", "Google Gemini"],
+    challenges: [
+      {
+        challenge: "Hallucinated answers that were not in the documents.",
+        solution:
+          "Grounded prompts in retrieved chunks and added an explicit insufficient-context response.",
+      },
+      {
+        challenge: "Irrelevant retrieval for broad questions.",
+        solution:
+          "Tuned chunk size, overlap, and similarity parameters against real question sets.",
+      },
+      {
+        challenge: "Keeping documents private between users.",
+        solution:
+          "Enforced JWT auth and per-user scoping at the query layer, not just in the UI.",
+      },
+    ],
+    learnings: [
+      "Retrieval quality matters more than prompt cleverness in RAG systems.",
+      "Grounding answers in retrieved text is the most effective anti-hallucination tool.",
+    ],
+    outcome: [
+      "Made large document sets queryable in natural language.",
+      "Kept every answer tied to retrieved source text, improving trust in the results.",
+    ],
+    image: {
+      src: "/projects/docmind.svg",
+      alt: "Illustration of a document being chunked into vectors and answered by a chat interface.",
+      caption: "DocMind — document ingestion, vector retrieval, and grounded chat.",
     },
+    tags: ["RAG", "pgvector", "Semantic Search"],
   },
   {
-    id: 4,
-    title: "EduSphere",
-    category: "Education ERP",
-    tagline: "Coaching management system with course enrollment, progress tracking, and real-time notifications.",
-    description: "Comprehensive educational management system handling student enrollment, course management, assignment submissions, progress tracking, and analytics for coaching institutes.",
-    architecture: "MVC architecture with Express.js, MongoDB, and Socket.io for real-time features",
-    metrics: [
-      { label: "Database", value: "MongoDB" },
-      { label: "Real-Time", value: "Socket.io" },
-      { label: "Cache", value: "Redis" },
-      { label: "Auth", value: "JWT" },
+    slug: "labnexa",
+    title: "LabNexa",
+    subtitle: "Pathology Lab Management",
+    category: "Backend · Healthcare",
+    year: "2023",
+    role: "Backend Developer",
+    featured: false,
+    summary:
+      "Backend architecture for lab operations with role-based access and audit trails.",
+    problem:
+      "Pathology labs needed reliable tracking for samples, tests, reports, and staff roles without a unified backend.",
+    solution:
+      "A Node.js and Express backend with MongoDB that models lab workflows, enforces role-based access, and records audit trails for critical actions.",
+    architecture: [
+      {
+        label: "API",
+        detail: "Node.js and Express REST endpoints with validation middleware.",
+      },
+      {
+        label: "Services",
+        detail: "Sample, test, and report workflows with role checks and audit hooks.",
+      },
+      {
+        label: "Data",
+        detail: "MongoDB collections scoped by role and indexed for lab queries.",
+      },
     ],
-    technologies: ["Node.js", "Express.js", "MongoDB", "JWT", "Socket.io", "Redis", "Swagger"],
-    badges: ["REST APIs", "JWT Auth", "Real-Time", "Redis Cache", "Socket.io", "Swagger"],
-    github: "https://github.com/mdadnan2/Coaching-Management-System",
-    liveDemo: "https://coaching360.vercel.app/",
-    border: "hover:border-purple-400/40",
-    glow: "rgba(168,85,247,0.18)",
-    accent: "#a855f7",
-    icon: "🎓",
-    professional: false,
-    caseStudy: {
-      problem: "Coaching institutes lacked a unified system for managing students, courses, assignments, and performance analytics.",
-      architecture: "Express.js MVC with MongoDB. Socket.io powers real-time notifications. Redis caches frequently accessed course data for performance.",
-      stack: ["Node.js", "Express.js", "MongoDB", "JWT", "Socket.io", "Redis"],
-      challenges: ["Real-time notification delivery to thousands of students", "Progress tracking algorithm across multiple courses", "Redis caching strategy for course content"],
-      decisions: ["Socket.io for real-time push notifications", "Redis for session and course data caching", "MongoDB for flexible course schema design"],
+    architectureNotes: [
+      "The API layer delegates test, pricing, billing, and staff workflows to modular business services.",
+      "Centralized permission policies and guards enforce granular access for laboratory and clinical actions.",
+      "MongoDB and Mongoose support persistence while append-only audit records preserve permission history.",
+    ],
+    features: [
+      "Test management, pricing, and billing workflows",
+      "Staff, technician, and multi-admin access roles",
+      "Granular RBAC with centralized permission policies",
+      "Permission guards and decorators for protected operations",
+      "Clinical permissions and append-only permission audit",
+      "Centralized validation and Docker deployment workflow",
+    ],
+    tech: ["Node.js", "JavaScript", "Express.js", "MongoDB", "Mongoose", "JWT", "Docker"],
+    challenges: [
+      {
+        challenge: "Protecting sensitive lab data.",
+        solution:
+          "Scoped queries by role and recorded audit logs for every state change.",
+      },
+      {
+        challenge: "Workflow models that kept evolving with lab processes.",
+        solution:
+          "Used flexible MongoDB schemas with strict service-layer validation.",
+      },
+    ],
+    learnings: [
+      "Audit trails are a product feature in healthcare, not an afterthought.",
+      "Flexible schemas still need disciplined validation at the service boundary.",
+    ],
+    outcome: [
+      "Gave lab teams a consistent backend for sample and report workflows.",
+      "Made access to sensitive records traceable through audit logs.",
+    ],
+    image: {
+      src: "/projects/labnexa.svg",
+      alt: "Illustration of lab sample flow with test tubes, reports, and audit checkpoints.",
+      caption: "LabNexa — sample lifecycle, reports, and audit checkpoints.",
     },
+    tags: ["Backend Architecture", "RBAC", "Audit Trails"],
   },
   {
-    id: 5,
-    title: "UmmahBook",
-    category: "Enterprise Community Platform",
-    tagline: "Enterprise social networking platform with microservices architecture, real-time messaging, and cloud media storage.",
-    description: "Architected and developed a comprehensive social networking platform backend with real-time messaging, post management, community interactions, and AWS S3 media storage.",
-    architecture: "Microservices-based architecture with separate services for auth, posts, messaging, and media",
-    metrics: [
-      { label: "Auth", value: "Firebase + JWT" },
-      { label: "Database", value: "PostgreSQL" },
-      { label: "Storage", value: "AWS S3" },
-      { label: "Testing", value: "Jest" },
+    slug: "leadflow",
+    title: "LeadFlow",
+    subtitle: "Sales Lead Management",
+    category: "Full-Stack · Sales Ops",
+    year: "2023",
+    role: "Full-Stack / Backend Developer",
+    featured: false,
+    summary:
+      "Full-stack lead pipeline with ownership rules and automated follow-up workflows.",
+    problem:
+      "Sales teams tracked leads in spreadsheets, losing ownership, follow-ups, and any reliable view of the pipeline.",
+    solution:
+      "A React, Node.js, and MongoDB application with pipeline stages, assignment rules, and automated follow-up workflows.",
+    architecture: [
+      {
+        label: "UI",
+        detail: "React dashboard for pipeline stages, activity, and lead detail.",
+      },
+      {
+        label: "API",
+        detail: "Node.js endpoints for leads, ownership, and workflow automation.",
+      },
+      {
+        label: "Data",
+        detail: "MongoDB with indexed pipeline queries and activity history.",
+      },
     ],
-    technologies: ["Node.js", "TypeScript", "HonoJS", "PostgreSQL", "Firebase Auth", "AWS S3", "Jest", "Swagger"],
-    badges: ["Microservices", "JWT Auth", "AWS S3", "PostgreSQL", "Jest", "Swagger", "Cloud Deployment"],
-    github: "https://github.com/mdadnan2",
-    liveDemo: "",
-    color: "from-teal-500/20 to-cyan-600/10",
-    border: "hover:border-teal-400/40",
-    glow: "rgba(20,184,166,0.18)",
-    accent: "#14b8a6",
-    icon: "🌐",
-    professional: true,
-    caseStudy: {
-      problem: "The Muslim community needed a dedicated social platform with privacy-first design, community management, and scalable media handling.",
-      architecture: "Microservices with HonoJS on Node.js. PostgreSQL for relational social graph. Firebase Auth for secure identity. AWS S3 for media. Jest for API testing.",
-      stack: ["Node.js", "TypeScript", "HonoJS", "PostgreSQL", "Firebase Auth", "AWS S3", "Jest", "Swagger"],
-      challenges: ["Real-time WebSocket messaging at scale", "Scalable news feed generation", "Secure file upload pipeline to AWS S3"],
-      decisions: ["HonoJS for lightweight high-performance routing", "PostgreSQL for complex social relationship queries", "Microservices for independent scaling of auth and media services"],
-    },
-  },
-  {
-    id: 6,
-    title: "MemonID",
-    category: "Community Identity Platform",
-    tagline: "Secure identity verification platform with document management, approval workflows, and PDF generation.",
-    description: "Secure identity verification system for community members with document upload, multi-step approval workflows, admin management, and automated PDF ID generation.",
-    architecture: "RESTful API with layered architecture — Controllers, Services, Repositories",
-    metrics: [
-      { label: "Auth", value: "JWT" },
-      { label: "Storage", value: "AWS S3" },
-      { label: "Database", value: "MongoDB" },
-      { label: "Files", value: "Multer" },
+    architectureNotes: [
+      "Workflow transitions are explicit so automation stays predictable.",
+      "Follow-up jobs are idempotent, preventing duplicate reminders.",
+      "Pipeline views use paginated, indexed queries to stay fast.",
     ],
-    technologies: ["Node.js", "Express.js", "MongoDB", "JWT", "Multer", "AWS S3", "Nodemailer"],
-    badges: ["REST APIs", "JWT Auth", "AWS S3", "Document Verification", "PDF Generation", "Email Notifications"],
-    github: "https://github.com/mdadnan2",
-    liveDemo: "",
-    color: "from-indigo-500/20 to-blue-700/10",
-    border: "hover:border-indigo-400/40",
-    glow: "rgba(99,102,241,0.18)",
-    accent: "#6366f1",
-    icon: "🪪",
-    professional: true,
-    caseStudy: {
-      problem: "Community organizations needed a secure, auditable system to verify member identities and issue official digital IDs.",
-      architecture: "Layered Node.js REST API. MongoDB stores member profiles and document metadata. AWS S3 stores encrypted documents. Multer handles secure file uploads.",
-      stack: ["Node.js", "Express.js", "MongoDB", "JWT", "Multer", "AWS S3", "Nodemailer"],
-      challenges: ["Secure document upload and encrypted storage", "Multi-step admin approval workflow", "Automated PDF ID generation and email delivery"],
-      decisions: ["AWS S3 for secure document storage with presigned URLs", "Multer for file validation before upload", "Nodemailer for automated notification emails"],
+    features: [
+      "Lead capture and pipeline stages",
+      "Ownership and assignment rules",
+      "Automated follow-up workflows",
+      "Contacts, activity tracking, and status transitions",
+      "Search, filtering, and pagination",
+      "Reporting and frontend API integration",
+      "Reusable backend services with validation",
+    ],
+    tech: ["Node.js", "TypeScript", "Express.js", "MongoDB", "Mongoose", "React.js", "REST APIs"],
+    challenges: [
+      {
+        challenge: "Automation firing unpredictably.",
+        solution:
+          "Defined explicit state transitions and made workflow jobs idempotent.",
+      },
+      {
+        challenge: "Slow pipeline views as lead volume grew.",
+        solution:
+          "Added compound indexes and paginated the pipeline endpoints.",
+      },
+    ],
+    learnings: [
+      "Predictable automation starts with a small, explicit state machine.",
+      "Ownership rules need to be visible in the UI, not just enforced in code.",
+    ],
+    outcome: [
+      "Replaced spreadsheet tracking with a single lead pipeline.",
+      "Centralized ownership and follow-ups, improving pipeline visibility.",
+    ],
+    image: {
+      src: "/projects/leadflow.svg",
+      alt: "Illustration of a sales pipeline with lead cards moving through stages.",
+      caption: "LeadFlow — pipeline stages, ownership, and automated follow-ups.",
     },
+    tags: ["Full-Stack", "Workflow Automation", "MongoDB"],
   },
 ];
 
-export const skills = {
-  languages: [
-    { name: "JavaScript", level: 95, icon: "SiJavascript" },
-    { name: "TypeScript", level: 90, icon: "SiTypescript" },
-    { name: "Python", level: 70, icon: "SiPython" },
+export const featuredProjects = projects.filter((project) => project.featured);
+export const secondaryProjects = projects.filter((project) => !project.featured);
+
+export const experience = {
+  company: "Broadstairs IT Solutions",
+  role: "Software Developer",
+  period: "January 2024 — Present",
+  location: "Pune, India",
+  summary:
+    "Building and maintaining production software across APIs, web applications, data systems, and cloud deployments.",
+  points: [
+    "Build production REST APIs and full-stack features with Node.js, Express.js, NestJS, Hono.js, TypeScript, and React.js.",
+    "Improved API response time by up to 30% through database and query optimization.",
+    "Implement authentication, authorization, RBAC, JWT, and Firebase Authentication for product workflows.",
+    "Work with MongoDB and PostgreSQL; document APIs, write Jest tests, review code, debug issues, and collaborate in Agile teams.",
+    "Deploy containerized services with Docker and AWS.",
   ],
-  backend: [
-    { name: "Node.js", level: 95, icon: "SiNodedotjs" },
-    { name: "NestJS", level: 85, icon: "SiNestjs" },
-    { name: "Express.js", level: 90, icon: "SiExpress" },
-    { name: "Hono.js", level: 80, icon: "SiHono" },
-  ],
-  databases: [
-    { name: "MongoDB", level: 90, icon: "SiMongodb" },
-    { name: "PostgreSQL", level: 85, icon: "SiPostgresql" },
-    { name: "Prisma", level: 85, icon: "SiPrisma" },
-    { name: "TypeORM", level: 80, icon: "SiTypeorm" },
-  ],
-  cloud: [
-    { name: "AWS", level: 80, icon: "SiAmazonaws" },
-    { name: "Docker", level: 85, icon: "SiDocker" },
-    { name: "Firebase", level: 85, icon: "SiFirebase" },
-    { name: "Vercel", level: 90, icon: "SiVercel" },
-  ],
-  architecture: [
-    { name: "REST API", level: 95, icon: "Server" },
-    { name: "Microservices", level: 80, icon: "Network" },
-    { name: "System Design", level: 85, icon: "Boxes" },
-    { name: "Clean Architecture", level: 85, icon: "Layers" },
-  ],
-  authentication: [
-    { name: "JWT", level: 95, icon: "Shield" },
-    { name: "OAuth", level: 80, icon: "Key" },
-    { name: "Firebase Auth", level: 85, icon: "Lock" },
-    { name: "RBAC", level: 90, icon: "Users" },
-  ],
-  tools: [
-    { name: "Git", level: 95, icon: "SiGit" },
-    { name: "GitHub", level: 95, icon: "SiGithub" },
-    { name: "Postman", level: 90, icon: "SiPostman" },
-    { name: "Swagger", level: 85, icon: "FileCode" },
-    { name: "Jest", level: 80, icon: "TestTube" },
-    { name: "CI/CD", level: 75, icon: "Workflow" },
-  ],
+  tech: ["Node.js", "Express.js", "NestJS", "Hono.js", "TypeScript", "React.js", "MongoDB", "PostgreSQL", "Docker", "AWS", "Jest"],
 };
 
-export const education = [
+export const internship = {
+  company: "Broadstairs IT Solutions",
+  role: "Software Developer Intern",
+  period: "July 2023 — December 2023",
+  summary:
+    "Started with backend development and grew into a full-time software developer role.",
+  points: [
+    "Developed REST API features with JavaScript, Node.js, Express.js, and MongoDB.",
+    "Supported backend functionality through debugging, testing, and database operations.",
+  ],
+  tech: ["JavaScript", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+};
+
+export const approach = [
   {
-    id: 1,
-    degree: "B.Voc. (Software Development)",
-    institution: "Arvind Gavali College of Engineering, Satara",
-    location: "Satara, Maharashtra",
-    startDate: "2022",
-    endDate: "2025",
-    current: true,
-    description: "Specialized in Software Development with focus on backend engineering, databases, and cloud technologies",
+    icon: "architecture",
+    title: "Clean architecture",
+    description:
+      "Modular code with clear boundaries and separation of concerns, so features stay easy to change.",
   },
   {
-    id: 2,
-    degree: "Higher Secondary Certificate (HSC)",
-    institution: "Higher Secondary Certificate (HSC)",
-    location: "India",
-    startDate: "2019",
-    endDate: "2020",
-    current: false,
-    description: "Completed higher secondary education with focus on science and mathematics",
+    icon: "security",
+    title: "Security",
+    description:
+      "Authentication, authorization, RBAC, validation, and secure API design protect sensitive workflows.",
   },
-];
+  {
+    icon: "performance",
+    title: "Performance",
+    description:
+      "Database optimization, efficient queries, and indexing support scalable application behavior.",
+  },
+  {
+    icon: "reliability",
+    title: "Reliability",
+    description:
+      "Testing, error handling, and transaction safety keep workflows predictable under real use.",
+  },
+] as const;
+
+export const education = {
+  qualification: "B.Voc. (Software Development)",
+  period: "2022 — 2025",
+  institution: "Arvind Gavali College of Engineering, Satara",
+};
 
 export const certifications = [
-  {
-    id: 1,
-    name: "GitHub Copilot",
-    issuer: "GitHub",
-    date: "2024",
-    credentialId: "github-copilot-cert",
-    icon: "SiGithub",
-  },
-  {
-    id: 2,
-    name: "JavaScript",
-    issuer: "FreeCodeCamp / HackerRank",
-    date: "2023",
-    credentialId: "js-cert",
-    icon: "SiJavascript",
-  },
-  {
-    id: 3,
-    name: "MongoDB",
-    issuer: "MongoDB University",
-    date: "2023",
-    credentialId: "mongodb-cert",
-    icon: "SiMongodb",
-  },
-];
+  "AI Tools & Claude Workshop — be10x",
+  "Practical GitHub Copilot — LinkedIn Learning Community",
+  "Unlocking The Power Of JavaScript — Scaler Topics",
+  "Introduction to MongoDB — Simplilearn SkillUp",
+] as const;
 
-export const metrics = [
-  {
-    id: 1,
-    label: "Years Experience",
-    value: "3+",
-    icon: "Calendar",
-  },
-  {
-    id: 2,
-    label: "Production Projects",
-    value: "5+",
-    icon: "FolderCode",
-  },
-  {
-    id: 3,
-    label: "REST APIs Built",
-    value: "25+",
-    icon: "Server",
-  },
-  {
-    id: 4,
-    label: "Core Technologies",
-    value: "10+",
-    icon: "Code2",
-  },
-  {
-    id: 5,
-    label: "Git Commits",
-    value: "1000+",
-    icon: "GitCommit",
-  },
-  {
-    id: 6,
-    label: "Cloud Deployments",
-    value: "15+",
-    icon: "Cloud",
-  },
-];
+export const about = {
+  headline: "I build full-stack products with backend depth.",
+  paragraphs: [
+    "I'm a Full-Stack Developer with 3+ years of experience building scalable web applications and backend systems. I enjoy solving complex engineering problems across backend architecture, databases, AI-powered applications, and cloud deployment.",
+    "My work spans Node.js and TypeScript services, React and Next.js interfaces, PostgreSQL and MongoDB, and cloud deployments.",
+  ],
+};

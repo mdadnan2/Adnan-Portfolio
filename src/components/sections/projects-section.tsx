@@ -1,168 +1,142 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Github, ExternalLink, FileCode, Server, Database, Cloud, Layers } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { projects } from "@/data/portfolio";
+import Image from "next/image";
 import Link from "next/link";
-
-interface ProjectCardProps {
-  project: typeof projects[0];
-  index: number;
-}
-
-const ProjectCard = ({ project, index }: ProjectCardProps) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group"
-    >
-      <Card className="h-full border-muted/50 hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 overflow-hidden">
-        {/* Project Image Placeholder */}
-        <div className="relative h-48 bg-gradient-to-br from-blue-500/20 via-purple-500/20 to-pink-500/20 overflow-hidden">
-          <div className="absolute inset-0 grid-pattern opacity-30" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <motion.div
-              animate={{
-                scale: [1, 1.1, 1],
-                rotate: [0, 5, 0],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
-              <Server className="h-16 w-16 text-primary/50" />
-            </motion.div>
-          </div>
-          
-          {/* Hover overlay */}
-          <div className="absolute inset-0 bg-background/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-            <Button size="sm" variant="secondary" asChild>
-              <Link href={project.github} target="_blank" rel="noopener noreferrer">
-                <Github className="mr-2 h-4 w-4" />
-                Code
-              </Link>
-            </Button>
-            {project.liveDemo && (
-              <Button size="sm" asChild>
-                <Link href={project.liveDemo} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="mr-2 h-4 w-4" />
-                  Live Demo
-                </Link>
-              </Button>
-            )}
-          </div>
-        </div>
-
-        <CardHeader>
-          <div className="flex items-start justify-between">
-            <div className="space-y-1">
-              <CardTitle className="text-xl group-hover:text-primary transition-colors">
-                {project.title}
-              </CardTitle>
-              <CardDescription className="text-sm font-medium">
-                {project.tagline}
-              </CardDescription>
-            </div>
-          </div>
-        </CardHeader>
-
-        <CardContent className="space-y-4">
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            {project.description}
-          </p>
-
-          {/* Architecture Info */}
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Layers className="h-3 w-3" />
-              <span className="font-medium">Architecture:</span>
-            </div>
-            <p className="text-xs text-muted-foreground">{project.architecture}</p>
-          </div>
-
-          {/* Metrics */}
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Database className="h-3 w-3" />
-              <span className="font-medium">Architecture:</span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {project.metrics.map((metric, idx) => (
-                <span key={idx} className="text-xs px-2 py-1 rounded bg-muted/50 border border-muted">
-                  <span className="font-medium">{metric.label}:</span> {metric.value}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Tech Stack */}
-          <div className="flex flex-wrap gap-2">
-            {project.technologies.map((tech, idx) => (
-              <span
-                key={idx}
-                className="px-2 py-1 text-xs font-medium rounded-md bg-primary/10 text-primary border border-primary/20"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    </motion.div>
-  );
-};
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { featuredProjects, secondaryProjects } from "@/data/portfolio";
+import { Reveal } from "@/components/reveal";
+import { SectionHeading } from "@/components/section-heading";
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="py-24 relative">
-      <div className="container px-4">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Production Projects
-          </h2>
-          <p className="text-lg text-muted-foreground">
-            Real-world backend systems built with scalability, security, and performance
-            in mind. Each project showcases different aspects of backend engineering.
-          </p>
-        </motion.div>
+    <section
+      id="work"
+      aria-labelledby="work-title"
+      className="section-pad border-t border-white/[0.06]"
+    >
+      <div className="container-page">
+        <Reveal>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeading
+              id="work-title"
+              eyebrow="Portfolio"
+              title="Selected Projects"
+              description="Three case studies covering full-stack delivery, scheduling correctness, and retrieval-augmented AI — plus two supporting products."
+            />
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
+              03 featured / 02 supporting
+            </p>
+          </div>
+        </Reveal>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+        <div className="mt-12 space-y-6">
+          {featuredProjects.map((project, index) => (
+            <Reveal key={project.slug}>
+              <article className="group grid overflow-hidden rounded-xl border border-white/10 bg-ink-card/70 transition-colors duration-300 hover:border-brand/40 md:grid-cols-2">
+                <div
+                  className={`relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-ink-soft md:aspect-auto md:min-h-[22rem] md:border-b-0 ${
+                    index % 2 === 1 ? "md:order-2 md:border-l" : "md:border-r"
+                  }`}
+                >
+                  <Image
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    fill
+                    unoptimized
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
+
+                <div className="flex flex-col p-6 sm:p-8 lg:p-10">
+                  <div className="flex items-center justify-between gap-4">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand">
+                      {project.category}
+                    </p>
+                    <span className="font-mono text-[11px] text-zinc-400">
+                      {String(index + 1).padStart(2, "0")} / {project.year}
+                    </span>
+                  </div>
+
+                  <h3 className="heading-md mt-4 text-2xl sm:text-3xl">
+                    <Link
+                      href={`/work/${project.slug}`}
+                      className="transition-colors hover:text-brand-soft"
+                    >
+                      {project.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-zinc-400">
+                    {project.subtitle}
+                  </p>
+                  <p className="mt-4 text-sm leading-6 text-zinc-400">
+                    {project.summary}
+                  </p>
+
+                  <ul className="mt-5 flex flex-wrap gap-2" aria-label="Project highlights">
+                    {project.tags.map((tag) => (
+                      <li key={tag} className="chip">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="mt-5 font-mono text-[11px] leading-5 text-zinc-400">
+                    {project.tech.join(" · ")}
+                  </p>
+
+                  <Link
+                    href={`/work/${project.slug}`}
+                    className="link-arrow mt-auto pt-6"
+                  >
+                    View Case Study
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
 
-        {/* View More */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-center mt-12"
-        >
-          <Button size="lg" variant="outline" asChild>
-            <Link href="https://github.com/DevAdnanAnsari" target="_blank" rel="noopener noreferrer">
-              <Github className="mr-2 h-4 w-4" />
-              View All Projects on GitHub
-              <ExternalLink className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
-        </motion.div>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {secondaryProjects.map((project, index) => (
+            <Reveal key={project.slug}>
+              <article className="group flex h-full flex-col rounded-xl border border-white/10 bg-ink-card/60 p-6 transition-colors duration-300 hover:border-brand/40">
+                <div className="flex items-start justify-between gap-4">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+                    {project.category}
+                  </p>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-zinc-400 transition-colors group-hover:text-brand"
+                    aria-hidden="true"
+                  />
+                </div>
+                <h3 className="heading-md mt-4 text-lg sm:text-xl">
+                  <Link
+                    href={`/work/${project.slug}`}
+                    className="transition-colors hover:text-brand-soft"
+                  >
+                    {project.title}
+                  </Link>
+                </h3>
+                <p className="mt-1 text-sm font-medium text-zinc-400">
+                  {project.subtitle}
+                </p>
+                <p className="mt-3 text-sm leading-6 text-zinc-400">
+                  {project.summary}
+                </p>
+                <p className="mt-4 font-mono text-[11px] text-zinc-400">
+                  {project.tech.join(" · ")}
+                </p>
+                <Link
+                  href={`/work/${project.slug}`}
+                  className="link-arrow mt-auto pt-5"
+                >
+                  View Case Study
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
