@@ -103,7 +103,7 @@
   }
 
   .btn-hero-primary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand px-[18px] py-3 text-[15px] font-semibold leading-5 text-ink transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:bg-brand-soft hover:shadow-[0_8px_24px_-14px_rgba(124,92,255,0.75)];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-2.5 py-2 text-[13px] font-semibold leading-5 text-ink transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:bg-brand-soft hover:shadow-[0_8px_24px_-14px_rgba(124,92,255,0.75)] sm:px-3;
   }
 
   .btn-hero-secondary {

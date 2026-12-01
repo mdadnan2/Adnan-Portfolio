@@ -1,8 +1,34 @@
 import Link from "next/link";
-import { ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import {
+  Download,
+  FolderOpen,
+  Github,
+  Linkedin,
+  Mail,
+} from "lucide-react";
 import { personalInfo, skillChips } from "@/data/portfolio";
 
 const focusAreas = ["Full-Stack", "Backend", "GenAI", "Cloud"];
+const socials = [
+  {
+    label: "GitHub",
+    href: personalInfo.social.github,
+    icon: Github,
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    href: personalInfo.social.linkedin,
+    icon: Linkedin,
+    external: true,
+  },
+  {
+    label: "Email",
+    href: `mailto:${personalInfo.email}`,
+    icon: Mail,
+    external: false,
+  },
+];
 
 export function HeroSection() {
   return (
@@ -51,54 +77,36 @@ export function HeroSection() {
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:justify-start">
               <Link href="/#work" className="btn-hero-primary">
-                View Projects
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <FolderOpen className="h-3 w-3" aria-hidden="true" />
+                Explore Work
               </Link>
               <a
                 href={personalInfo.resumeUrl}
                 download
-                className="btn-hero-secondary whitespace-nowrap"
+                className="btn-hero-primary whitespace-nowrap"
               >
-                <Download className="h-4 w-4" aria-hidden="true" />
+                <Download className="h-3 w-3" aria-hidden="true" />
                 Resume
               </a>
             </div>
 
             <ul
               aria-label="Social links"
-              className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-0 sm:gap-x-6 md:justify-start"
+              className="mt-4 flex flex-wrap justify-center gap-1 sm:gap-1.5 md:justify-start"
             >
-              <li>
-                <a
-                  href={`mailto:${personalInfo.email}`}
-                  className="group inline-flex min-h-10 items-center gap-2 text-[15px] font-medium leading-6 text-zinc-400 transition-colors hover:text-white"
-                >
-                  <Mail className="h-4 w-4 shrink-0 text-zinc-500 transition-colors group-hover:text-brand-soft" aria-hidden="true" />
-                  Email
-                </a>
-              </li>
-              <li>
-                <a
-                  href={personalInfo.social.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex min-h-10 items-center gap-2 text-[15px] font-medium leading-6 text-zinc-400 transition-colors hover:text-white"
-                >
-                  <Linkedin className="h-4 w-4 shrink-0 text-zinc-500 transition-colors group-hover:text-brand-soft" aria-hidden="true" />
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href={personalInfo.social.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex min-h-10 items-center gap-2 text-[15px] font-medium leading-6 text-zinc-400 transition-colors hover:text-white"
-                >
-                  <Github className="h-4 w-4 shrink-0 text-zinc-500 transition-colors group-hover:text-brand-soft" aria-hidden="true" />
-                  GitHub
-                </a>
-              </li>
+              {socials.map(({ label, href, icon: Icon, external }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noreferrer" : undefined}
+                    className="btn-secondary min-h-[32px] gap-1 rounded-[10px] px-2 py-1.5 text-[11px] font-medium"
+                  >
+                    <Icon className="h-2.5 w-2.5 text-brand" aria-hidden="true" />
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
