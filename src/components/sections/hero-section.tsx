@@ -77,7 +77,7 @@ export function HeroSection() {
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:justify-start">
               <Link href="/#work" className="btn-hero-primary">
-                Explore Work
+                View Projects
                 <ArrowRight className="h-3 w-3" aria-hidden="true" />
               </Link>
               <a
@@ -86,7 +86,7 @@ export function HeroSection() {
                 className="btn-hero-secondary whitespace-nowrap"
               >
                 <Download className="h-3 w-3" aria-hidden="true" />
-                Resume
+                Download Resume
               </a>
             </div>
 

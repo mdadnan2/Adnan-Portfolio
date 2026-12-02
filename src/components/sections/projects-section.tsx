@@ -96,7 +96,7 @@ export function ProjectsSection() {
                         href={project.repo}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`View source for ${project.title} (opens in a new tab)`}
+                        aria-label={`View Source for ${project.title} (opens in a new tab)`}
                         className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
                       >
                         <Github className="h-4 w-4" aria-hidden="true" />
@@ -108,7 +108,7 @@ export function ProjectsSection() {
                         href={project.demo}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`View live demo for ${project.title} (opens in a new tab)`}
+                        aria-label={`View Live Demo for ${project.title} (opens in a new tab)`}
                         className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
                       >
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

@@ -74,43 +74,43 @@ export const capabilities: Capability[] = [
     icon: "backend",
     title: "Backend Architecture",
     description:
-      "I separate application concerns into clear service boundaries and keep validation close to the API edge.",
-    practice: "Service boundaries · API contracts · Request validation",
+      "I shape API and service boundaries around business rules, with validation before requests change data.",
+    practice: "Contracts · policy checks · predictable errors",
   },
   {
     icon: "fullstack",
     title: "Full-Stack Development",
     description:
-      "I connect user flows to backend rules so interface behavior stays consistent with server state.",
-    practice: "User flows · Typed integration · Server state",
+      "I carry a product workflow through the interface, API, and stored state so each step reflects what the service accepted.",
+    practice: "Form states · API integration · confirmation flows",
   },
   {
     icon: "systems",
     title: "API & System Engineering",
     description:
-      "I centralize authentication, authorization, and policy checks at system boundaries rather than scattering them across features.",
-    practice: "Authentication · Authorization · RBAC · Policy boundaries",
+      "I keep authentication, permissions, and request checks consistent across protected workflows.",
+    practice: "Role boundaries · request validation · error paths",
   },
   {
     icon: "database",
     title: "Database Engineering",
     description:
-      "I shape data around product workflows, then use constraints and focused queries to protect consistency and access patterns.",
-    practice: "Data modeling · Constraints · Indexing · Transactions",
+      "I use constraints, transactions, and focused queries to keep data correct and workflows responsive.",
+    practice: "Data integrity · indexing · query selection",
   },
   {
     icon: "ai",
     title: "AI / GenAI",
     description:
-      "I ground generated answers in retrieved source material, scope access to each user, and handle missing context explicitly.",
-    practice: "Document ingestion · Retrieval · Grounded generation",
+      "I build document question-answering flows that retrieve permitted context and keep responses grounded in source material.",
+    practice: "Ownership scope · retrieval quality · insufficient-context handling",
   },
   {
     icon: "cloud",
     title: "Cloud & DevOps",
     description:
-      "I package services and automate release steps so deployments are repeatable across environments.",
-    practice: "Containerized services · CI/CD · Repeatable releases",
+      "I package services and make deployment steps repeatable across environments.",
+    practice: "Container builds · release workflows · cloud delivery",
   },
 ];
 
@@ -488,13 +488,12 @@ export const experience = {
   period: "January 2024 — Present",
   location: "Pune, India",
   summary:
-    "Building and maintaining production software across APIs, web applications, data systems, and cloud deployments.",
+    "Working across production APIs, user-facing features, and the data rules behind them.",
   points: [
-    "Build production REST APIs and full-stack features with Node.js, Express.js, NestJS, Hono.js, TypeScript, and React.js.",
-    "Improved API response time by up to 30% through database and query optimization.",
-    "Implement authentication, authorization, RBAC, JWT, and Firebase Authentication for product workflows.",
-    "Work with MongoDB and PostgreSQL; document APIs, write Jest tests, review code, debug issues, and collaborate in Agile teams.",
-    "Deploy containerized services with Docker and AWS.",
+    "Build and maintain REST APIs with Express.js, NestJS, and Hono.js, alongside full-stack product features.",
+    "Implement authentication and role-based access for product workflows, including JWT and Firebase Authentication.",
+    "Work with MongoDB and PostgreSQL; document APIs, write Jest tests, review code, and debug issues with the team.",
+    "Containerize services with Docker and deploy them on AWS.",
   ],
   tech: ["Node.js", "Express.js", "NestJS", "Hono.js", "TypeScript", "React.js", "MongoDB", "PostgreSQL", "Docker", "AWS", "Jest"],
 };
@@ -504,7 +503,7 @@ export const internship = {
   role: "Software Developer Intern",
   period: "July 2023 — December 2023",
   summary:
-    "Started with backend development and grew into a full-time software developer role.",
+    "Contributed backend features and supported testing, debugging, and database work.",
   points: [
     "Developed REST API features with JavaScript, Node.js, Express.js, and MongoDB.",
     "Supported backend functionality through debugging, testing, and database operations.",
@@ -515,27 +514,27 @@ export const internship = {
 export const approach = [
   {
     icon: "architecture",
-    title: "Clean architecture",
+    title: "Start with the workflow",
     description:
-      "Modular code with clear boundaries and separation of concerns, so features stay easy to change.",
+      "Map roles, rules, and exception paths before choosing service boundaries. This shaped the appointment roles and scheduling rules in my case studies.",
   },
   {
     icon: "security",
-    title: "Security",
+    title: "Enforce rules at boundaries",
     description:
-      "Authentication, authorization, RBAC, validation, and secure API design protect sensitive workflows.",
+      "Validate requests and check permissions at the API boundary; use transactions and database constraints where bookings must stay consistent.",
   },
   {
     icon: "performance",
-    title: "Performance",
+    title: "Optimize the data path",
     description:
-      "Database optimization, efficient queries, and indexing support scalable application behavior.",
+      "Use query shape and indexes where access patterns call for them, as in the slot availability and utilization APIs.",
   },
   {
     icon: "reliability",
-    title: "Reliability",
+    title: "Ground AI in evidence",
     description:
-      "Testing, error handling, and transaction safety keep workflows predictable under real use.",
+      "Retrieve document chunks within each user’s scope, ground answers in that context, and handle questions the documents cannot answer.",
   },
 ] as const;
 
@@ -553,9 +552,9 @@ export const certifications = [
 ] as const;
 
 export const about = {
-  headline: "I build full-stack products with backend depth.",
+  headline: "I’m drawn to the work behind useful software.",
   paragraphs: [
-    "I'm a Full-Stack Developer with 3+ years of experience building scalable web applications and backend systems. I enjoy solving complex engineering problems across backend architecture, databases, AI-powered applications, and cloud deployment.",
-    "My work spans Node.js and TypeScript services, React and Next.js interfaces, PostgreSQL and MongoDB, and cloud deployments.",
+    "I enjoy tracing a real workflow through its edge cases: who can do what, what happens when availability changes, and where an answer gets its information. Those questions are what make full-stack work rewarding to me.",
+    "I’m especially interested in products where thoughtful backend decisions improve everyday use, and in applying AI when its answers can be grounded in reliable information.",
   ],
 };

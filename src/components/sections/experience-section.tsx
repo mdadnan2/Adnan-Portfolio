@@ -29,9 +29,14 @@ export function ExperienceSection() {
                 </div>
                 <div>
                   <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
-                    API response
+                    API response time
                   </dt>
-                  <dd className="mt-1 text-2xl font-semibold text-white">Up to 30% faster</dd>
+                  <dd className="mt-1 text-2xl font-semibold text-white">
+                    <span className="block">Up to 30% faster</span>
+                    <span className="mt-1 block text-xs font-normal leading-5 text-zinc-400">
+                      through database and query optimization
+                    </span>
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -80,9 +85,6 @@ export function ExperienceSection() {
                     </li>
                   ))}
                 </ul>
-                <ul aria-label="Technologies used" className="mt-6 flex flex-wrap gap-2 border-t border-white/5 pt-5">
-                  {experience.tech.map((tech) => <li key={tech} className="chip">{tech}</li>)}
-                </ul>
               </article>
             </Reveal>
 
@@ -109,9 +111,6 @@ export function ExperienceSection() {
                       <span>{point}</span>
                     </li>
                   ))}
-                </ul>
-                <ul aria-label="Internship technologies" className="mt-4 flex flex-wrap gap-2">
-                  {internship.tech.map((tech) => <li key={tech} className="chip">{tech}</li>)}
                 </ul>
               </article>
             </Reveal>

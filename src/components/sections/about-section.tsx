@@ -4,10 +4,8 @@ import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 
 const facts = [
-  { label: "Role", value: "Full-Stack Developer" },
-  { label: "Focus", value: "Backend · AI/GenAI · Cloud" },
-  { label: "Based in", value: "Pune, India" },
-  { label: "Experience", value: "3+ years" },
+  { label: "Work I enjoy", value: "Workflow-heavy products" },
+  { label: "Based in", value: personalInfo.location },
 ];
 
 export function AboutSection() {
@@ -89,16 +87,6 @@ export function AboutSection() {
                 ))}
               </dl>
 
-              <div className="mt-6 rounded-lg border border-white/5 bg-ink/60 p-4 font-mono text-[11px] leading-6 text-zinc-400">
-                <p>
-                  <span className="text-brand">const</span> philosophy ={" "}
-                  <span className="text-zinc-300">&quot;clean, secure, fast&quot;</span>;
-                </p>
-                <p>
-                  <span className="text-brand">const</span> next ={" "}
-                  <span className="text-zinc-300">&quot;your project&quot;</span>;
-                </p>
-              </div>
             </div>
           </Reveal>
         </div>
