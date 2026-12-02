@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { featuredProjects, secondaryProjects } from "@/data/portfolio";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
@@ -30,10 +30,10 @@ export function ProjectsSection() {
         <div className="mt-12 space-y-6">
           {featuredProjects.map((project, index) => (
             <Reveal key={project.slug}>
-              <article className="group grid overflow-hidden rounded-xl border border-white/10 bg-ink-card/70 transition-colors duration-300 hover:border-brand/40 md:grid-cols-2">
+              <article className="group grid overflow-hidden rounded-xl border border-white/10 bg-ink-card/70 transition-colors duration-300 hover:border-brand/40 lg:grid-cols-2">
                 <div
-                  className={`relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-ink-soft md:aspect-auto md:min-h-[22rem] md:border-b-0 ${
-                    index % 2 === 1 ? "md:order-2 md:border-l" : "md:border-r"
+                  className={`relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-ink-soft lg:aspect-auto lg:min-h-[22rem] lg:border-b-0 ${
+                    index % 2 === 1 ? "lg:order-2 lg:border-l" : "lg:border-r"
                   }`}
                 >
                   <Image
@@ -41,7 +41,7 @@ export function ProjectsSection() {
                     alt={project.image.alt}
                     fill
                     unoptimized
-                    sizes="(min-width: 768px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
@@ -79,17 +79,43 @@ export function ProjectsSection() {
                     ))}
                   </ul>
 
-                  <p className="mt-5 font-mono text-[11px] leading-5 text-zinc-400">
+                  <p className="mt-4 break-words font-mono text-[10px] leading-5 text-zinc-400">
                     {project.tech.join(" · ")}
                   </p>
 
-                  <Link
-                    href={`/work/${project.slug}`}
-                    className="link-arrow mt-auto pt-6"
-                  >
-                    View Case Study
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 pt-5">
+                    <Link
+                      href={`/work/${project.slug}`}
+                      className="link-arrow"
+                    >
+                      View Case Study
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    {project.repo ? (
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View source for ${project.title} (opens in a new tab)`}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+                      >
+                        <Github className="h-4 w-4" aria-hidden="true" />
+                        View Source
+                      </a>
+                    ) : null}
+                    {project.demo ? (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View live demo for ${project.title} (opens in a new tab)`}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+                      >
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        Live Demo
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
               </article>
             </Reveal>
@@ -123,7 +149,7 @@ export function ProjectsSection() {
                 <p className="mt-3 text-sm leading-6 text-zinc-400">
                   {project.summary}
                 </p>
-                <p className="mt-4 font-mono text-[11px] text-zinc-400">
+                <p className="mt-4 break-words font-mono text-[10px] leading-5 text-zinc-400">
                   {project.tech.join(" · ")}
                 </p>
                 <Link

@@ -4,9 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
+  ArrowUpRight,
   ArrowRight,
   Check,
   Download,
+  ExternalLink,
   Github,
   Mail,
 } from "lucide-react";
@@ -122,6 +124,35 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-400">
                   {project.summary}
                 </p>
+                {project.repo || project.demo ? (
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
+                    {project.repo ? (
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View source for ${project.title} (opens in a new tab)`}
+                        className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-brand-soft"
+                      >
+                        <Github className="h-4 w-4" aria-hidden="true" />
+                        View source
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                    {project.demo ? (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View live demo for ${project.title} (opens in a new tab)`}
+                        className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+                      >
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        Live demo
+                      </a>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
 
               <dl className="grid grid-cols-2 gap-4 rounded-xl border border-white/10 bg-ink-card/60 p-5">
@@ -150,17 +181,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   </dd>
                 </div>
               </dl>
-              {project.repo ? (
-                <a
-                  href={project.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-brand-soft"
-                >
-                  <Github className="h-4 w-4" aria-hidden="true" />
-                  View source
-                </a>
-              ) : null}
             </div>
 
             <figure className="mt-10">

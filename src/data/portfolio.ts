@@ -35,6 +35,7 @@ export type Project = {
   image: ProjectImage;
   tags: string[];
   repo?: string;
+  demo?: string;
 };
 
 export const personalInfo = {
