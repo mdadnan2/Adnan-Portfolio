@@ -59,7 +59,7 @@ export function ExperienceSection() {
                       <p className="mt-1 text-sm font-medium text-zinc-300">{experience.company}</p>
                     </div>
                   </div>
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-brand/20 bg-brand/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-brand">
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-brand/20 bg-brand/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-brand-soft">
                     <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                     Current
                   </span>

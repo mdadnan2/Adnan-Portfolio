@@ -48,7 +48,7 @@ export function ProjectsSection() {
 
                 <div className="flex flex-col p-6 sm:p-8 lg:p-10">
                   <div className="flex items-center justify-between gap-4">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-soft">
                       {project.category}
                     </p>
                     <span className="font-mono text-[11px] text-zinc-400">

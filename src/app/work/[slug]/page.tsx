@@ -106,7 +106,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <div className="container-page pt-10 sm:pt-14">
             <Link
               href="/#work"
-              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-brand"
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-brand-soft"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back to Projects
@@ -114,7 +114,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
             <div className="mt-6 grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-soft">
                   {project.category}
                 </p>
                 <h1 className="heading-xl mt-3 text-balance">{project.title}</h1>
@@ -132,7 +132,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`View Source for ${project.title} (opens in a new tab)`}
-                        className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-brand-soft"
+                        className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-soft transition-colors hover:text-white"
                       >
                         <Github className="h-4 w-4" aria-hidden="true" />
                         View Source
@@ -207,7 +207,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <Reveal>
                 <section id="problem" aria-labelledby="problem-title">
                   <h2 id="problem-title" className="heading-md">
-                    <span className="mr-3 font-mono text-sm text-brand">01</span>
+                    <span className="mr-3 font-mono text-sm text-brand-soft">01</span>
                     Problem
                   </h2>
                   <p className="mt-4 body-muted">{project.problem}</p>
@@ -221,7 +221,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   className="mt-12 border-t border-white/[0.06] pt-10"
                 >
                   <h2 id="solution-title" className="heading-md">
-                    <span className="mr-3 font-mono text-sm text-brand">02</span>
+                    <span className="mr-3 font-mono text-sm text-brand-soft">02</span>
                     Solution
                   </h2>
                   <p className="mt-4 body-muted">{project.solution}</p>
@@ -235,7 +235,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   className="mt-12 border-t border-white/[0.06] pt-10"
                 >
                   <h2 id="architecture-title" className="heading-md">
-                    <span className="mr-3 font-mono text-sm text-brand">03</span>
+                    <span className="mr-3 font-mono text-sm text-brand-soft">03</span>
                     Architecture
                   </h2>
                   <p className="mt-4 body-muted">
@@ -269,7 +269,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   className="mt-12 border-t border-white/[0.06] pt-10"
                 >
                   <h2 id="features-title" className="heading-md">
-                    <span className="mr-3 font-mono text-sm text-brand">04</span>
+                    <span className="mr-3 font-mono text-sm text-brand-soft">04</span>
                     Key Features
                   </h2>
                   <ul className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -296,7 +296,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   className="mt-12 border-t border-white/[0.06] pt-10"
                 >
                   <h2 id="challenges-title" className="heading-md">
-                    <span className="mr-3 font-mono text-sm text-brand">05</span>
+                    <span className="mr-3 font-mono text-sm text-brand-soft">05</span>
                     Challenges &amp; Learnings
                   </h2>
                   <div className="mt-5 space-y-4">
@@ -309,7 +309,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                           {item.challenge}
                         </p>
                         <p className="mt-2 text-sm leading-6 text-zinc-400">
-                          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand">
+                          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-soft">
                             Solution
                           </span>{" "}
                           {item.solution}
@@ -342,7 +342,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   className="mt-12 border-t border-white/[0.06] pt-10"
                 >
                   <h2 id="outcome-title" className="heading-md">
-                    <span className="mr-3 font-mono text-sm text-brand">06</span>
+                    <span className="mr-3 font-mono text-sm text-brand-soft">06</span>
                     Outcome &amp; Impact
                   </h2>
                   <ul className="mt-5 space-y-3">
@@ -385,7 +385,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                       <li key={item.id}>
                         <a
                           href={`#${item.id}`}
-                          className="flex min-h-[36px] items-center rounded-md px-2 text-sm text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
+                          className="flex min-h-[44px] items-center rounded-md px-2 text-sm text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
                         >
                           {item.label}
                         </a>

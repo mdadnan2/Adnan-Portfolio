@@ -40,10 +40,13 @@ export function Navigation() {
       }
 
       if (event.key === "Tab") {
-        const links = menuRef.current?.querySelectorAll<HTMLElement>("a");
-        if (!links?.length) return;
-        const first = links[0];
-        const last = links[links.length - 1];
+        const menuItems = [
+          menuButtonRef.current,
+          ...Array.from(menuRef.current?.querySelectorAll<HTMLElement>("a") ?? []),
+        ].filter((item): item is HTMLElement => item !== null);
+        if (!menuItems.length) return;
+        const first = menuItems[0];
+        const last = menuItems[menuItems.length - 1];
         if (event.shiftKey && document.activeElement === first) {
           event.preventDefault();
           last.focus();

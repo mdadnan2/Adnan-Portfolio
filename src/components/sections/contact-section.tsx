@@ -41,6 +41,7 @@ export function ContactSection() {
                   className="btn-secondary w-full sm:w-auto"
                 >
                   Connect on LinkedIn
+                  <span className="sr-only">(opens in a new tab)</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
@@ -53,6 +54,7 @@ export function ContactSection() {
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 GitHub profile
+                <span className="sr-only">(opens in a new tab)</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
 

@@ -12,7 +12,7 @@ export function Footer() {
               href={personalInfo.social.linkedin}
               target="_blank"
               rel="noreferrer"
-              aria-label="LinkedIn"
+              aria-label="LinkedIn (opens in a new tab)"
               className="grid h-11 w-11 place-items-center rounded-md text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
             >
               <Linkedin className="h-4 w-4" aria-hidden="true" />
@@ -23,7 +23,7 @@ export function Footer() {
               href={personalInfo.social.github}
               target="_blank"
               rel="noreferrer"
-              aria-label="GitHub"
+              aria-label="GitHub (opens in a new tab)"
               className="grid h-11 w-11 place-items-center rounded-md text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
             >
               <Github className="h-4 w-4" aria-hidden="true" />

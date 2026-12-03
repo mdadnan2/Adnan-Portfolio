@@ -50,7 +50,7 @@ export function HeroSection() {
               <span className="block text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.5rem] xl:text-[4.2rem]">
                 Mohammad Adnan
               </span>
-              <span className="mt-3 block font-mono text-xs font-medium uppercase tracking-[0.15em] text-brand sm:text-base sm:tracking-[0.22em]">
+              <span className="mt-3 block font-mono text-xs font-medium uppercase tracking-[0.15em] text-brand-soft sm:text-base sm:tracking-[0.22em]">
                 FULL-STACK DEVELOPER
               </span>
             </h1>
@@ -100,10 +100,11 @@ export function HeroSection() {
                     href={href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noreferrer" : undefined}
-                    className="group inline-flex min-h-8 items-center gap-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-white sm:gap-2"
+                    className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-white sm:gap-2"
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0 text-zinc-500 transition-colors group-hover:text-brand-soft" aria-hidden="true" />
                     {label}
+                    {external ? <span className="sr-only">(opens in a new tab)</span> : null}
                   </a>
                 </li>
               ))}
@@ -125,13 +126,13 @@ export function HeroSection() {
 
               <div className="space-y-2.5 p-3.5 font-mono text-[11px] sm:p-4 sm:text-xs">
                 <p className="text-zinc-400">
-                  <span className="text-brand">$</span> Focus
+                  <span className="text-brand-soft">$</span> Focus
                 </p>
                 <ul className="divide-y divide-white/5">
                   {focusAreas.map((area) => (
                     <li key={area} className="flex items-center justify-between py-1.5">
                       <span className="text-zinc-300">{area}</span>
-                      <span className="font-semibold text-brand" aria-label="complete">✓</span>
+                      <span className="font-semibold text-brand-soft" aria-label="complete">✓</span>
                     </li>
                   ))}
                 </ul>

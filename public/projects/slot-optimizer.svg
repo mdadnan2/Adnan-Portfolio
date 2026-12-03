@@ -1,4 +1,4 @@
-<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Smart appointment slot optimizer timeline with availability rules and utilization analytics">
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IntelliSlot scheduling timeline with available appointment slots and utilization analytics">
   <defs>
     <pattern id="so-grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.035"/>
@@ -26,7 +26,7 @@
   <circle cx="152" cy="124" r="5" fill="#7C5CFF"/>
   <text x="600" y="128" text-anchor="middle" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="11">slot-optimizer.app / scheduling</text>
 
-  <text x="118" y="186" fill="#F5F5F5" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">Slot Optimizer</text>
+  <text x="118" y="186" fill="#F5F5F5" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">IntelliSlot</text>
   <text x="118" y="205" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="10">Rules engine · March 2025</text>
 
   <rect x="118" y="226" width="210" height="38" rx="8" fill="#7C5CFF"/>

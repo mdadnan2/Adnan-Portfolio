@@ -191,18 +191,18 @@ export const projects: Project[] = [
   },
   {
     slug: "slot-optimizer",
-    title: "Smart Appointment Slot Optimizer",
-    subtitle: "Advanced Scheduling System",
+    title: "IntelliSlot",
+    subtitle: "Appointment Scheduling System",
     category: "Backend · Scheduling Engine",
     year: "2024",
     role: "Full-Stack / Backend Developer",
     featured: true,
     summary:
-      "Dynamic slot generation with transactional booking and slot-utilization analytics.",
+      "An appointment scheduling system with dynamic slot generation, transaction-safe booking, and utilization analytics.",
     problem:
-      "Static schedules caused double bookings, underused capacity, and manual cleanup around holidays and exceptions.",
+      "Static schedules caused double bookings, underused capacity, and avoidable booking conflicts.",
     solution:
-      "A rule-driven scheduling engine that generates slots from availability, break, and holiday rules, protects booking consistency under concurrent requests, and exposes utilization analytics.",
+      "A scheduling engine that generates slots from availability rules, protects booking consistency under concurrent requests, and exposes analytics through focused APIs.",
     architecture: [
       {
         label: "Scheduling API",
@@ -210,7 +210,7 @@ export const projects: Project[] = [
       },
       {
         label: "Rules Engine",
-        detail: "Pure functions for availability, buffers, holidays, and exception handling.",
+        detail: "Reusable validation for availability, booking conflicts, and capacity rules.",
       },
       {
         label: "Data Layer",
@@ -224,13 +224,14 @@ export const projects: Project[] = [
     ],
     features: [
       "Dynamic slot generation from availability rules",
-      "Holiday and exception handling",
-      "Concurrency-safe transactional booking",
-      "Slot utilization analytics API",
-      "Centralized request validation and exception handling",
-      "Appointment trend and slot-utilization reporting APIs",
+      "Transaction-safe booking workflows",
+      "Conflict and capacity handling",
+      "PostgreSQL query optimization",
+      "Slot utilization analytics APIs",
+      "Reusable request validation",
+      "Centralized exception handling",
     ],
-    tech: ["Node.js", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Jest", "Swagger", "AWS"],
+    tech: ["Node.js", "TypeScript", "NestJS", "JWT", "PostgreSQL", "Prisma", "Jest", "Swagger", "AWS"],
     challenges: [
       {
         challenge: "Double bookings under concurrent requests.",
@@ -254,12 +255,12 @@ export const projects: Project[] = [
     ],
     outcome: [
       "Centralized availability rules and booking constraints in a consistent scheduling workflow.",
-      "Made slot utilization and appointment trends available through reporting APIs.",
+      "Exposed slot utilization through reporting APIs.",
     ],
     image: {
       src: "/projects/slot-optimizer.svg",
-      alt: "Illustration of the slot optimizer timeline with highlighted available slots and utilization bars.",
-      caption: "Slot optimizer — rule-based availability with utilization analytics.",
+      alt: "IntelliSlot scheduling timeline with available appointment slots and utilization bars.",
+      caption: "IntelliSlot — dynamic appointment availability with utilization analytics.",
     },
     tags: ["Concurrency-safe", "Query Optimization", "Analytics API"],
     repo: "https://github.com/mdadnan2/Smart-Appointment-Slot-Optimizer",
