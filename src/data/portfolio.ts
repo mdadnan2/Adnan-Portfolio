@@ -263,7 +263,7 @@ export const projects: Project[] = [
       caption: "IntelliSlot — dynamic appointment availability with utilization analytics.",
     },
     tags: ["Concurrency-safe", "Query Optimization", "Analytics API"],
-    repo: "https://github.com/mdadnan2/Smart-Appointment-Slot-Optimizer",
+    repo: "https://github.com/mdadnan2/IntelliSlot.git",
   },
   {
     slug: "docmind",
