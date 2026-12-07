@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
   id?: string;
-  eyebrow: string;
   title: string;
   description?: string;
   align?: "left" | "center";
@@ -11,7 +10,6 @@ type SectionHeadingProps = {
 
 export function SectionHeading({
   id,
-  eyebrow,
   title,
   description,
   align = "left",
@@ -25,8 +23,7 @@ export function SectionHeading({
         className
       )}
     >
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 id={id} className="heading-lg mt-3 text-balance">
+      <h2 id={id} className="heading-lg text-balance">
         {title}
       </h2>
       {description ? (

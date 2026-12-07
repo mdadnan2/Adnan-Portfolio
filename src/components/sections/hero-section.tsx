@@ -1,109 +1,94 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Download,
-  Github,
-  Linkedin,
-  Mail,
-} from "lucide-react";
-import { personalInfo, skillChips } from "@/data/portfolio";
+import { ArrowRight, ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { personalInfo } from "@/data/portfolio";
 
-const focusAreas = ["Full-Stack", "Backend", "GenAI", "Cloud"];
 const socials = [
-  {
-    label: "GitHub",
-    href: personalInfo.social.github,
-    icon: Github,
-    external: true,
-  },
-  {
-    label: "LinkedIn",
-    href: personalInfo.social.linkedin,
-    icon: Linkedin,
-    external: true,
-  },
-  {
-    label: "Email",
-    href: `mailto:${personalInfo.email}`,
-    icon: Mail,
-    external: false,
-  },
+  { label: "Email", href: `mailto:${personalInfo.email}`, Icon: Mail },
+  { label: "LinkedIn", href: personalInfo.social.linkedin, Icon: Linkedin, external: true },
+  { label: "GitHub", href: personalInfo.social.github, Icon: Github, external: true },
 ];
+
+function SystemsDiagram() {
+  return (
+    <figure className="systems-figure" aria-labelledby="systems-caption">
+      <figcaption id="systems-caption" className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-7">
+        <span className="text-sm font-semibold text-white">Engineering across the stack</span>
+        <span className="font-mono text-xs text-zinc-500">Selected tools</span>
+      </figcaption>
+      <svg viewBox="0 0 640 430" role="img" aria-labelledby="systems-title systems-description" className="block h-auto w-full">
+        <title id="systems-title">Technologies across Mohammad Adnan’s projects</title>
+        <desc id="systems-description">Product interfaces, backend services, and data systems connected as three layers of full-stack engineering work.</desc>
+        <path d="M320 116V158M320 258V300" stroke="rgb(var(--accent))" strokeWidth="1.5" />
+        <path d="M314 150l6 8 6-8M314 292l6 8 6-8" fill="none" stroke="rgb(var(--accent))" strokeWidth="1.5" />
+        <rect x="64" y="34" width="512" height="82" rx="6" fill="rgb(var(--surface))" stroke="rgb(var(--line))" />
+        <rect x="64" y="176" width="512" height="82" rx="6" fill="rgb(var(--surface))" stroke="rgb(var(--line))" />
+        <rect x="64" y="318" width="512" height="82" rx="6" fill="rgb(var(--surface))" stroke="rgb(var(--line))" />
+        <circle cx="94" cy="75" r="6" fill="rgb(var(--accent))" />
+        <circle cx="94" cy="217" r="6" fill="rgb(var(--accent))" />
+        <circle cx="94" cy="359" r="6" fill="rgb(var(--accent))" />
+        <text x="116" y="69" className="diagram-label">Product interfaces</text>
+        <text x="116" y="92" className="diagram-tools">React · Next.js · TypeScript</text>
+        <text x="116" y="211" className="diagram-label">Backend services</text>
+        <text x="116" y="234" className="diagram-tools">Node.js · NestJS · FastAPI</text>
+        <text x="116" y="353" className="diagram-label">Data systems</text>
+        <text x="116" y="376" className="diagram-tools">PostgreSQL · MongoDB · pgvector</text>
+        <text x="540" y="75" textAnchor="end" className="diagram-index">01</text>
+        <text x="540" y="217" textAnchor="end" className="diagram-index">02</text>
+        <text x="540" y="359" textAnchor="end" className="diagram-index">03</text>
+      </svg>
+    </figure>
+  );
+}
 
 export function HeroSection() {
   return (
-    <section
-      id="home"
-      aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden"
-    >
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 grid-bg opacity-[0.5] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]" />
-        <div className="absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-brand/10 blur-[120px]" />
-        <div className="absolute -bottom-56 left-1/3 h-[28rem] w-[28rem] rounded-full bg-brand/[0.06] blur-[120px]" />
-      </div>
-
-      <div className="container-page max-w-[80rem] pb-14 pt-14 sm:pt-[4.5rem] md:pb-16 lg:pt-20 xl:pt-24">
-        <div className="grid min-w-0 grid-cols-1 items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 xl:gap-12">
-          <div className="min-w-0 text-center md:text-left">
-            <h1 id="hero-title">
-              <span className="block text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.5rem] xl:text-[4.2rem]">
-                Mohammad Adnan
-              </span>
-              <span className="mt-3 block font-mono text-xs font-medium uppercase tracking-[0.15em] text-brand-soft sm:text-base sm:tracking-[0.22em]">
-                FULL-STACK DEVELOPER · 3+ YEARS
-              </span>
+    <section id="home" aria-labelledby="hero-title" className="hero-section">
+      <div className="container-page py-12 sm:py-16 lg:py-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+          <div className="min-w-0">
+            <h1 id="hero-title" className="font-display text-balance text-[clamp(4rem,8vw,7rem)] leading-[0.9] tracking-[-0.035em] text-white">
+              <span className="block">Mohammad</span>
+              <span className="block text-brand-soft">Adnan.</span>
             </h1>
-
-            <p className="mx-auto mt-6 max-w-[37rem] text-base leading-7 text-zinc-300 text-balance md:mx-0 md:text-[17px] md:leading-7">
+            <p className="mt-6 text-lg font-medium text-zinc-200 sm:text-xl">Full-Stack Developer</p>
+            <p className="mt-3 max-w-[36rem] text-base leading-7 text-zinc-300 sm:text-lg sm:leading-8">
               {personalInfo.tagline}
             </p>
 
-            <ul
-              aria-label="Primary technology stack"
-              className="mt-6 flex flex-wrap justify-center gap-x-1.5 gap-y-1 font-sans text-xs md:justify-start"
-            >
-              {skillChips.map((skill, index) => (
-                <li key={skill} className="inline-flex items-center gap-1.5">
-                  <span className="text-zinc-400">
-                    {skill}
-                  </span>
-                  {index < skillChips.length - 1 ? (
-                    <span aria-hidden="true" className="text-zinc-600">·</span>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
+            <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-5 text-sm">
+              <div>
+                <dt className="text-zinc-500">Experience</dt>
+                <dd className="mt-1 font-medium text-white">3+ years in engineering</dd>
+              </div>
+              <div>
+                <dt className="text-zinc-500">Based in</dt>
+                <dd className="mt-1 font-medium text-white">{personalInfo.location}</dd>
+              </div>
+            </dl>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:justify-start">
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/#work" className="btn-hero-primary">
-                View Projects
-                <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                Explore selected work
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <a
-                href={personalInfo.resumeUrl}
-                download
-                className="btn-hero-secondary whitespace-nowrap"
-              >
-                <Download className="h-3 w-3" aria-hidden="true" />
-                Download Resume
+              <a href={personalInfo.resumeUrl} download className="btn-hero-secondary">
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Resume
               </a>
             </div>
 
-            <ul
-              aria-label="Social links"
-              className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 sm:gap-x-6 md:justify-start"
-            >
-              {socials.map(({ label, href, icon: Icon, external }) => (
+            <ul aria-label="Contact and social links" className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+              {socials.map(({ label, href, Icon, external }) => (
                 <li key={label}>
                   <a
                     href={href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noreferrer" : undefined}
-                    className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-white sm:gap-2"
+                    className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-brand-soft"
                   >
-                    <Icon className="h-3.5 w-3.5 shrink-0 text-zinc-500 transition-colors group-hover:text-brand-soft" aria-hidden="true" />
+                    <Icon className="h-4 w-4" aria-hidden="true" />
                     {label}
+                    {external ? <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /> : null}
                     {external ? <span className="sr-only">(opens in a new tab)</span> : null}
                   </a>
                 </li>
@@ -111,36 +96,13 @@ export function HeroSection() {
             </ul>
           </div>
 
-          <div className="relative mx-auto min-w-0 w-full max-w-[22.5rem]">
-            <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-brand/[0.06] blur-2xl" />
-
-            <div className="overflow-hidden rounded-xl border border-white/10 bg-ink-card/90 shadow-[0_20px_50px_-32px_rgba(0,0,0,0.9)]">
-              <div className="flex items-center gap-1.5 border-b border-white/10 px-3.5 py-2.5">
-                <span className="h-2 w-2 rounded-full bg-white/15" aria-hidden="true" />
-                <span className="h-2 w-2 rounded-full bg-white/15" aria-hidden="true" />
-                <span className="h-2 w-2 rounded-full bg-brand/70" aria-hidden="true" />
-                <span className="ml-1.5 font-mono text-[10px] text-zinc-400">
-                  adnan@portfolio
-                </span>
-              </div>
-
-              <div className="space-y-2.5 p-3.5 font-mono text-[11px] sm:p-4 sm:text-xs">
-                <p className="text-zinc-400">
-                  <span className="text-brand-soft">$</span> Focus
-                </p>
-                <ul className="divide-y divide-white/5">
-                  {focusAreas.map((area) => (
-                    <li key={area} className="flex items-center justify-between py-1.5">
-                      <span className="text-zinc-300">{area}</span>
-                      <span className="font-semibold text-brand-soft" aria-label="complete">✓</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
+          <div className="min-w-0">
+            <SystemsDiagram />
           </div>
         </div>
+        <Link href="/#work" className="mt-10 hidden w-fit items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-brand-soft lg:inline-flex">
+          Scroll to selected work <ArrowRight className="h-4 w-4 rotate-90" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

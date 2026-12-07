@@ -11,21 +11,38 @@ const config = {
   theme: {
     extend: {
       colors: {
+        background: "rgb(var(--background) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        "surface-raised": "rgb(var(--surface-raised) / <alpha-value>)",
         ink: {
-          DEFAULT: "#080A0C",
-          soft: "#11151E",
-          card: "#161B24",
+          DEFAULT: "rgb(var(--on-accent) / <alpha-value>)",
+          soft: "rgb(var(--surface-raised) / <alpha-value>)",
+          card: "rgb(var(--surface) / <alpha-value>)",
         },
         brand: {
-          DEFAULT: "#7C5CFF",
-          soft: "#A78BFA",
-          deep: "#6045D8",
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
+          soft: "rgb(var(--accent-strong) / <alpha-value>)",
+          deep: "rgb(var(--accent-deep) / <alpha-value>)",
         },
-        muted: "#9AA3B2",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        white: "rgb(var(--foreground) / <alpha-value>)",
+        zinc: {
+          50: "rgb(var(--foreground) / <alpha-value>)",
+          100: "rgb(var(--foreground) / <alpha-value>)",
+          200: "rgb(var(--body-text) / <alpha-value>)",
+          300: "rgb(var(--body-text) / <alpha-value>)",
+          400: "rgb(var(--muted) / <alpha-value>)",
+          500: "rgb(var(--muted-strong) / <alpha-value>)",
+          600: "rgb(var(--muted-strong) / <alpha-value>)",
+          700: "rgb(var(--muted-deep) / <alpha-value>)",
+          800: "rgb(var(--muted-deep) / <alpha-value>)",
+          900: "rgb(var(--foreground) / <alpha-value>)",
+        },
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+        display: ["var(--font-display)", "Georgia", "serif"],
       },
       maxWidth: {
         content: "72rem",

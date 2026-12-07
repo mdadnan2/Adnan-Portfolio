@@ -1,7 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { DM_Serif_Display, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { personalInfo } from "@/data/portfolio";
+import { ThemeSwitcher } from "@/components/theme-switcher";
+
+const dmSerif = DM_Serif_Display({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -83,8 +91,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080A0C",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#151614" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F4EF" },
+  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({
@@ -146,7 +157,14 @@ export default function RootLayout({
 
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var k="adnan-portfolio-theme",m=localStorage.getItem(k),mode=m==="light"||m==="system"?m:"dark",dark=mode==="system"?matchMedia("(prefers-color-scheme: dark)").matches:mode==="dark",r=document.documentElement;r.classList.toggle("dark",dark);r.classList.toggle("light",!dark);r.dataset.theme=mode}catch(e){document.documentElement.classList.add("dark")}})();`,
+          }}
+        />
+      </head>
+      <body className={`${dmSerif.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"

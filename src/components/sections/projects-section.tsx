@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { featuredProjects } from "@/data/portfolio";
@@ -6,125 +5,62 @@ import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 
 const ownershipLabels = {
-  company: "Company Project",
-  personal: "Personal Project",
-  client: "Client Project",
+  company: "Company",
+  personal: "Personal",
+  client: "Client",
 } as const;
 
 export function ProjectsSection() {
   return (
-    <section
-      id="work"
-      aria-labelledby="work-title"
-      className="border-t border-white/[0.06] pb-20 pt-10 md:pb-28 md:pt-12"
-    >
-      <div className="container-page">
+    <section id="work" aria-labelledby="work-title" className="work-section border-y border-white/10">
+      <div className="container-page py-16 sm:py-20 lg:py-24">
         <Reveal>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeading
-              id="work-title"
-              eyebrow="Portfolio"
-              title="Featured Projects"
-              description="Four case studies spanning healthcare workflows, document intelligence, and meal management."
-            />
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
-              04 / 08 PROJECTS
-            </p>
-          </div>
+          <SectionHeading
+            id="work-title"
+            title="Selected systems, built for real workflows."
+            description="A closer look at the product problems, engineering scope, and technologies behind my work."
+          />
         </Reveal>
 
-        <div className="mt-12 space-y-6">
+        <div className="mt-10">
           {featuredProjects.map((project, index) => (
             <Reveal key={project.slug}>
-              <article className="group grid overflow-hidden rounded-xl border border-white/10 bg-ink-card/70 transition-colors duration-300 hover:border-brand/40 lg:grid-cols-2">
-                <div
-                  className={`relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-ink-soft lg:aspect-auto lg:min-h-[22rem] lg:border-b-0 ${
-                    index % 2 === 1 ? "lg:order-2 lg:border-l" : "lg:border-r"
-                  }`}
-                >
-                  <Image
-                    src={project.image.src}
-                    alt={project.image.alt}
-                    fill
-                    unoptimized
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                </div>
+              <article className="project-row group grid gap-x-8 gap-y-4 border-t border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,0.9fr)_minmax(0,1.1fr)] sm:py-8 lg:gap-x-12">
+                <p className="font-mono text-xs tabular-nums text-brand-soft sm:pt-1">
+                  {String(index + 1).padStart(2, "0")} / {String(featuredProjects.length).padStart(2, "0")}
+                </p>
 
-                <div className="flex flex-col p-6 sm:p-8 lg:p-10">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
-                        Featured · {ownershipLabels[project.ownership]}
-                      </p>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-soft">
-                        {project.category}
-                      </p>
-                    </div>
-                    <span className="font-mono text-[11px] text-zinc-400">
-                      {String(index + 1).padStart(2, "0")}
-                      {project.year ? ` / ${project.year}` : ""}
-                    </span>
-                  </div>
-
-                  <h3 className="heading-md mt-4 text-2xl sm:text-3xl">
-                    <Link
-                      href={`/work/${project.slug}`}
-                      className="transition-colors hover:text-brand-soft"
-                    >
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-zinc-500">
+                    {ownershipLabels[project.ownership]} project <span aria-hidden="true">·</span> {project.category}
+                  </p>
+                  <h3 className="mt-2 text-xl font-semibold leading-tight text-white sm:text-2xl">
+                    <Link href={`/work/${project.slug}`} className="transition-colors hover:text-brand-soft">
                       {project.title}
                     </Link>
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-zinc-400">
-                    {project.subtitle}
-                  </p>
-                  <p className="mt-4 text-sm leading-6 text-zinc-400">
-                    {project.summary}
-                  </p>
+                  <p className="mt-1 text-sm text-zinc-400">{project.subtitle}</p>
+                </div>
 
-                  <ul className="mt-5 flex flex-wrap gap-2" aria-label="Project highlights">
-                    {project.tags.map((tag) => (
-                      <li key={tag} className="chip">
-                        {tag}
-                      </li>
+                <div className="min-w-0 sm:pt-0.5">
+                  <p className="max-w-[68ch] text-sm leading-6 text-zinc-300">{project.summary}</p>
+                  <ul className="mt-4 flex flex-wrap gap-x-2 gap-y-2" aria-label={`${project.title} technologies`}>
+                    {project.tech.map((technology) => (
+                      <li key={technology} className="tech-label">{technology}</li>
                     ))}
                   </ul>
-
-                  <p className="mt-4 break-words font-mono text-[10px] leading-5 text-zinc-400">
-                    {project.tech.join(" · ")}
-                  </p>
-
-                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 pt-5">
-                    <Link
-                      href={`/work/${project.slug}`}
-                      className="link-arrow"
-                    >
-                      View Case Study
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                    <Link href={`/work/${project.slug}`} className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-soft underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current">
+                      Case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                     {project.repo ? (
-                      <a
-                        href={project.repo}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`View Source for ${project.title} (opens in a new tab)`}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
-                      >
-                        <Github className="h-4 w-4" aria-hidden="true" />
-                        View Source
+                      <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-brand-soft" aria-label={`${project.title} source on GitHub (opens in a new tab)`}>
+                        <Github className="h-4 w-4" aria-hidden="true" /> Source <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     ) : null}
                     {project.demo ? (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`View Live Demo for ${project.title} (opens in a new tab)`}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
-                      >
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        Live Demo
+                      <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-brand-soft" aria-label={`${project.title} live demo (opens in a new tab)`}>
+                        Demo <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     ) : null}
                   </div>
@@ -134,10 +70,9 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        <div className="mt-8 flex justify-center">
-          <Link href="/work" className="btn-secondary">
-            Explore all projects
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        <div className="mt-6 flex justify-end">
+          <Link href="/work" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-soft underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current">
+            See all projects <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

@@ -122,7 +122,7 @@ export const projects: Project[] = [
   {
     slug: "mediconnect",
     title: "MediConnect",
-    subtitle: "Healthcare Appointment Platform",
+    subtitle: "Home Healthcare Booking & Operations",
     category: "Full-Stack · Healthcare",
     year: "2024",
     role: "Full-Stack Developer",
@@ -130,70 +130,71 @@ export const projects: Project[] = [
     order: 1,
     ownership: "company",
     summary:
-      "A role-based appointment platform connecting patients, doctors, and clinic administrators.",
+      "A home healthcare platform for browsing services, requesting appointments, submitting UPI payment proof, and managing bookings through a separate admin application.",
     problem:
-      "Clinics were juggling scheduling across phone calls, spreadsheets, and disconnected tools. Patients had no clear view of availability, while staff needed strict role separation and reliable booking records.",
+      "Home healthcare bookings require service, service-area, appointment, and pricing checks, followed by a clear process for staff to review submitted payment proof.",
     solution:
-      "A full-stack platform where patients book appointments, doctors manage availability, and administrators oversee clinics — built on Next.js and NestJS with JWT authentication and role-based access control.",
+      "Patients browse care services and submit immediate or scheduled appointment requests. A separate admin app manages bookings and verifies UPI payment proof, with a NestJS API handling validation and persistence.",
     architecture: [
       {
-        label: "Web App",
-        detail: "Next.js App Router with server components, responsive UI, and Tailwind CSS.",
+        label: "Public Web",
+        detail: "Next.js service pages and a multi-step booking flow with payment instructions and proof submission.",
       },
       {
         label: "API",
-        detail: "NestJS REST API with JWT guards, DTO validation, and role policies.",
+        detail: "NestJS REST API validates service and booking data; JWT protection applies to admin routes.",
       },
       {
         label: "Data",
-        detail: "PostgreSQL with Prisma models for users, availability, and appointments.",
+        detail: "PostgreSQL and Prisma store services, service areas, patients, slots, bookings, and payment records.",
       },
     ],
     architectureNotes: [
-      "Next.js renders public pages and authenticated dashboards, calling the API through guarded routes.",
-      "NestJS owns business logic, validation, and RBAC so every request is authorized server-side.",
-      "Prisma keeps the schema typed and migrations predictable across environments.",
+      "The public site and separate admin app use the NestJS API; the apps do not access the database directly.",
+      "The API validates service coverage and appointment slots and calculates booking prices from active service data.",
+      "Booking and payment state changes use Prisma transactions; a database uniqueness constraint protects slot assignment.",
     ],
     features: [
-      "Immediate consultation requests and scheduled appointments",
-      "Slot availability and service-aware booking validation",
-      "Distinct patient, provider, and administrator appointment workflows",
-      "React Hook Form and Zod validation in the booking UI",
-      "Backend-driven pricing and appointment availability",
-      "Payment proof submission, admin verification, and confirmation workflow",
+      "Public service listings, details, service areas, and FAQs",
+      "Immediate or scheduled booking requests with service-specific items",
+      "Backend validation for service-area coverage, slots, and prices",
+      "UPI payment instructions and payment-proof upload",
+      "Admin verification or rejection of submitted payment proof",
+      "Admin workflows for bookings, services, slots, and patient records",
     ],
     tech: ["Next.js", "React.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS"],
     challenges: [
       {
-        challenge: "Complex permissions across three very different user types.",
+        challenge: "Booking details and prices must be validated against current service data.",
         solution:
-          "Centralized RBAC guards and policy helpers in NestJS so authorization stayed consistent across endpoints.",
+          "The API validates service coverage and availability and calculates totals from active service records.",
       },
       {
-        challenge: "Keeping booking state consistent between client and server.",
+        challenge: "Preventing slot conflicts while booking and payment state changes are processed.",
         solution:
-          "Validated all writes with typed DTOs and wrapped booking changes in database transactions.",
+          "Booking writes use database transactions, and a unique slot assignment constraint guards against reuse.",
       },
       {
-        challenge: "Balancing server-rendered speed with private, authenticated views.",
+        challenge: "Separating public booking from staff operations and payment review.",
         solution:
-          "Used server components for public content and guarded API calls for private data.",
+          "A public web app handles service discovery and booking, while staff use a separate admin app with protected API routes.",
       },
     ],
     learnings: [
-      "Modeling roles and permissions early prevents authorization leaks later.",
-      "Typed contracts between the frontend and API remove a whole class of booking bugs.",
+      "Booking totals should come from service data on the server rather than from a client-supplied amount.",
+      "Manual UPI proof review is a distinct workflow from online payment processing.",
     ],
     outcome: [
-      "Centralized appointment booking, availability, and payment verification workflows.",
-      "Kept role permissions and booking validation enforced by the backend.",
+      "Connects public service discovery and appointment requests to staff booking operations.",
+      "Supports UPI proof submission with administrator verification or rejection.",
     ],
     image: {
       src: "/projects/mediconnect.svg",
-      alt: "Illustration of the MediConnect appointment calendar with patient and doctor role cards.",
-      caption: "MediConnect scheduling view — role-aware booking with live availability.",
+      alt: "Illustrative MediConnect flow from service selection and appointment request to UPI proof review by staff.",
+      caption: "MediConnect — public booking and administrator payment verification.",
     },
-    tags: ["RBAC", "JWT Auth", "Booking APIs"],
+    tags: ["Service Booking", "UPI Verification", "Admin Operations"],
+    repo: "https://github.com/mdadnan2/Pune-Caring-Hands",
   },
   {
     slug: "labnexa",
@@ -567,6 +568,7 @@ export const projects: Project[] = [
       caption: "LeadFlow — business lead collection and enrichment workflows.",
     },
     tags: ["Lead Enrichment", "Deduplication", "CSV Export"],
+    repo: "https://github.com/mdadnan2/business-lead-management-platform.git",
   },
   {
     slug: "coaching-management-system",
@@ -723,6 +725,12 @@ export const githubRepositories: GithubRepository[] = [
     description: "Student and course management application with a React client and Node.js API.",
     tech: ["JavaScript", "React", "Express", "MongoDB"],
     url: "https://github.com/mdadnan2/Coaching-Management-System",
+  },
+  {
+    name: "business-lead-management-platform",
+    description: "Business lead discovery and enrichment application with manual and imported records.",
+    tech: ["React", "Node.js", "Express", "MongoDB"],
+    url: "https://github.com/mdadnan2/business-lead-management-platform.git",
   },
   {
     name: "Al-Kadir-Travel-Agency",

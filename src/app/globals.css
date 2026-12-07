@@ -4,43 +4,74 @@
 
 @layer base {
   :root {
-    --background: #080a0c;
-    --foreground: #f5f5f5;
-    --muted: #9aa3b2;
-    --accent: #7c5cff;
-    --border: rgba(255, 255, 255, 0.1);
+    color-scheme: dark;
+    --background: 21 22 20;
+    --surface: 41 41 31;
+    --surface-raised: 52 52 41;
+    --foreground: 244 242 236;
+    --body-text: 216 213 201;
+    --muted: 183 179 165;
+    --muted-strong: 151 146 131;
+    --muted-deep: 129 124 110;
+    --accent: 232 182 78;
+    --accent-strong: 242 202 112;
+    --accent-deep: 199 145 34;
+    --on-accent: 41 41 31;
+    --line: 244 242 236;
+  }
+
+  :root.light {
+    color-scheme: light;
+    --background: 245 244 239;
+    --surface: 255 255 255;
+    --surface-raised: 250 249 245;
+    --foreground: 41 41 31;
+    --body-text: 68 66 57;
+    --muted: 88 85 74;
+    --muted-strong: 105 101 88;
+    --muted-deep: 126 122 108;
+    --accent: 152 107 22;
+    --accent-strong: 119 82 13;
+    --accent-deep: 111 76 12;
+    --on-accent: 255 255 255;
+    --line: 41 41 31;
   }
 
   * {
-    border-color: var(--border);
+    border-color: rgb(var(--line) / 0.12);
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
-    background-color: var(--background);
+    scroll-padding-top: 5rem;
+    background: rgb(var(--background));
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    background: rgb(var(--background));
+    color: rgb(var(--foreground));
+    font-family: var(--font-inter), system-ui, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
     text-rendering: optimizeLegibility;
+    caret-color: rgb(var(--accent));
+  }
+
+  a {
+    text-underline-offset: 0.22em;
   }
 
   ::selection {
-    background: rgba(124, 92, 255, 0.35);
-    color: #fff;
+    background: rgb(var(--accent) / 0.28);
+    color: rgb(var(--foreground));
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid rgb(var(--accent));
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 3px;
   }
 
-  /* Respect reduced-motion preferences everywhere. */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -63,23 +94,19 @@
   }
 
   .section-pad {
-    @apply py-20 md:py-28;
-  }
-
-  .eyebrow {
-    @apply font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand-soft;
+    @apply py-16 sm:py-20 lg:py-24;
   }
 
   .heading-xl {
-    @apply text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl;
+    @apply font-display text-5xl font-normal leading-[0.98] tracking-[-0.035em] text-white sm:text-6xl md:text-7xl;
   }
 
   .heading-lg {
-    @apply text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl md:text-[2.75rem];
+    @apply font-display text-4xl font-normal leading-[1.04] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl;
   }
 
   .heading-md {
-    @apply text-xl font-semibold tracking-tight text-white sm:text-2xl;
+    @apply font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-white sm:text-3xl;
   }
 
   .body-muted {
@@ -87,11 +114,11 @@
   }
 
   .card-surface {
-    @apply rounded-xl border border-white/10 bg-ink-card/80;
+    @apply rounded-lg border border-white/10 bg-surface;
   }
 
   .btn {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors duration-200;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-sm font-semibold transition-colors duration-200;
   }
 
   .btn-primary {
@@ -99,41 +126,75 @@
   }
 
   .btn-secondary {
-    @apply btn border border-white/15 bg-transparent text-white hover:border-brand/60 hover:text-brand-soft;
+    @apply btn border border-white/20 bg-transparent text-white hover:border-brand hover:text-brand-soft;
   }
 
   .btn-hero-primary {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-2.5 py-2 text-[13px] font-semibold leading-5 text-ink transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:bg-brand-soft hover:shadow-[0_8px_24px_-14px_rgba(124,92,255,0.75)] sm:px-3;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-brand px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft;
   }
 
   .btn-hero-secondary {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.015] px-2.5 py-2 text-[13px] font-semibold leading-5 text-zinc-300 transition-colors duration-200 hover:border-brand/40 hover:bg-white/[0.04] hover:text-white sm:px-3;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-white/20 bg-transparent px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-brand hover:text-brand-soft;
   }
 
   .link-arrow {
-    @apply inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-brand-soft transition-colors hover:text-white;
+    @apply inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-soft underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current;
   }
 
   .chip {
-    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] font-medium tracking-wide text-zinc-300;
-  }
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+    @apply inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-medium text-zinc-300;
   }
 
-  .grid-bg {
-    background-image:
-      linear-gradient(rgba(167, 139, 250, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(167, 139, 250, 0.055) 1px, transparent 1px);
-    background-size: 56px 56px;
+  .tech-label {
+    @apply text-xs text-zinc-500;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
+  .work-section {
+    background: rgb(var(--surface));
+  }
+
+  .systems-figure {
+    @apply overflow-hidden rounded-lg border border-white/10 bg-surface;
+  }
+
+  .diagram-label {
+    fill: rgb(var(--foreground));
+    font: 600 17px var(--font-inter), system-ui, sans-serif;
+  }
+
+  .diagram-tools {
+    fill: rgb(var(--muted));
+    font: 400 14px var(--font-inter), system-ui, sans-serif;
+  }
+
+  .diagram-index {
+    fill: rgb(var(--muted-strong));
+    font: 500 12px var(--font-inter), system-ui, sans-serif;
+  }
+
+  .theme-menu {
+    @apply relative;
+  }
+
+  .theme-menu-trigger {
+    @apply grid h-11 w-11 cursor-pointer list-none place-items-center rounded-sm border border-white/15 text-white transition-colors hover:border-brand/60 hover:text-brand-soft;
+  }
+
+  .theme-menu-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .theme-menu-panel {
+    @apply absolute right-0 top-[calc(100%+0.75rem)] z-[60] w-48 rounded-md border border-white/15 bg-surface p-2;
+    box-shadow: 0 14px 32px rgb(0 0 0 / 0.18);
+  }
+
+  .theme-menu-label {
+    @apply px-3 pb-2 pt-1 text-xs font-medium text-zinc-500;
+  }
+
+  .theme-menu-option {
+    @apply flex min-h-10 w-full items-center gap-3 rounded-sm px-3 text-left text-sm text-zinc-300 transition-colors hover:bg-white/5 hover:text-white;
   }
 }
 
@@ -142,14 +203,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #080a0c;
+  background: rgb(var(--background));
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #29243f;
-  border-radius: 9999px;
+  background: rgb(var(--muted-strong) / 0.55);
+  border: 2px solid rgb(var(--background));
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #3d3267;
+  background: rgb(var(--accent) / 0.75);
 }

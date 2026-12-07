@@ -1,5 +1,5 @@
 <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" fill="#080A0C" rx="7"/>
-  <rect x="1" y="1" width="30" height="30" rx="6" fill="none" stroke="#7C5CFF" stroke-opacity="0.45"/>
-  <text x="16" y="21.5" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#7C5CFF" text-anchor="middle">MA</text>
+  <rect width="32" height="32" fill="#151614" rx="5"/>
+  <rect x="1" y="1" width="30" height="30" rx="4" fill="none" stroke="#E8B64E" stroke-opacity="0.65"/>
+  <text x="16" y="21.5" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#E8B64E" text-anchor="middle">MA</text>
 </svg>

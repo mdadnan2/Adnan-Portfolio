@@ -26,7 +26,7 @@ export default async function CaseStudyOpengraphImage({ params }: ImageProps) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#080A0C",
+          background: "#151614",
           padding: "64px",
           position: "relative",
           overflow: "hidden",
@@ -40,7 +40,7 @@ export default async function CaseStudyOpengraphImage({ params }: ImageProps) {
             width: "440px",
             height: "440px",
             borderRadius: "999px",
-            background: "rgba(124,92,255,0.14)",
+            background: "rgba(232,182,78,0.12)",
           }}
         />
 
@@ -50,8 +50,8 @@ export default async function CaseStudyOpengraphImage({ params }: ImageProps) {
               width: "48px",
               height: "48px",
               borderRadius: "10px",
-              background: "#7C5CFF",
-              color: "#080A0C",
+              background: "#E8B64E",
+              color: "#151614",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -69,7 +69,7 @@ export default async function CaseStudyOpengraphImage({ params }: ImageProps) {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <span
             style={{
-              color: "#7C5CFF",
+              color: "#E8B64E",
               fontSize: "16px",
               letterSpacing: "4px",
               textTransform: "uppercase",
@@ -80,7 +80,7 @@ export default async function CaseStudyOpengraphImage({ params }: ImageProps) {
           <span
             style={{
               marginTop: "18px",
-              color: "#F5F5F5",
+              color: "#F4F2EC",
               fontSize: "64px",
               fontWeight: 700,
               lineHeight: 1.05,
@@ -89,7 +89,7 @@ export default async function CaseStudyOpengraphImage({ params }: ImageProps) {
           >
             {title}
           </span>
-          <span style={{ marginTop: "12px", color: "#9CA3AF", fontSize: "30px" }}>
+          <span style={{ marginTop: "12px", color: "#B8B7AF", fontSize: "30px" }}>
             {subtitle}
           </span>
         </div>
@@ -99,12 +99,12 @@ export default async function CaseStudyOpengraphImage({ params }: ImageProps) {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(255,255,255,0.12)",
+            borderTop: "1px solid #414138",
             paddingTop: "22px",
           }}
         >
-          <span style={{ color: "#9CA3AF", fontSize: "20px" }}>{tech}</span>
-          <span style={{ color: "#7C5CFF", fontSize: "20px" }}>mdadnan.site</span>
+          <span style={{ color: "#B8B7AF", fontSize: "20px" }}>{tech}</span>
+          <span style={{ color: "#E8B64E", fontSize: "20px" }}>mdadnan.site</span>
         </div>
       </div>
     ),

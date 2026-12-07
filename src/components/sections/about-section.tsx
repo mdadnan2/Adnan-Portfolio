@@ -1,108 +1,43 @@
-import { ArrowUpRight, Download, MapPin } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { about, certifications, education, personalInfo } from "@/data/portfolio";
-import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
-
-const facts = [
-  { label: "Work I enjoy", value: "Workflow-heavy products" },
-  { label: "Based in", value: personalInfo.location },
-];
 
 export function AboutSection() {
   return (
-    <section
-      id="about"
-      aria-labelledby="about-title"
-      className="section-pad border-t border-white/[0.06]"
-    >
+    <section id="about" aria-labelledby="about-title" className="section-pad border-t border-white/10">
       <div className="container-page">
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <Reveal>
-            <SectionHeading
-              id="about-title"
-              eyebrow="Background"
-              title="About Me"
-              description={about.headline}
-            />
-            <div className="mt-6 space-y-4">
+        <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+          <SectionHeading id="about-title" title="About me" description={about.headline} />
+          <div className="max-w-[68ch]">
+            <div className="space-y-4">
               {about.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="body-muted max-w-2xl">
-                  {paragraph}
-                </p>
+                <p key={paragraph} className="text-base leading-7 text-zinc-300">{paragraph}</p>
               ))}
             </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={personalInfo.resumeUrl}
-                download
-                className="btn-primary"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                Download Resume
+            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
+              <a href={personalInfo.resumeUrl} download className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-soft underline underline-offset-4 transition-colors hover:text-white">
+                <Download className="h-4 w-4" aria-hidden="true" /> Download resume
               </a>
-              <a
-                href={personalInfo.social.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-secondary"
-              >
-                Connect on LinkedIn
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <a href={personalInfo.social.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-zinc-300 underline decoration-transparent underline-offset-4 transition-colors hover:text-brand-soft hover:decoration-current">
+                LinkedIn <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
               </a>
             </div>
-          </Reveal>
-
-          <Reveal>
-            <div className="rounded-xl border border-white/10 bg-ink-card/70 p-6 sm:p-8">
-              <div className="flex items-center gap-4">
-                <div className="grid h-16 w-16 place-items-center rounded-xl bg-brand font-mono text-xl font-bold text-ink">
-                  MA
-                </div>
-                <div>
-                  <p className="text-lg font-semibold text-white">
-                    {personalInfo.name}
-                  </p>
-                  <p className="text-sm text-brand-soft">{personalInfo.title}</p>
-                  <p className="mt-1 inline-flex items-center gap-1 text-xs text-zinc-400">
-                    <MapPin className="h-3 w-3" aria-hidden="true" />
-                    {personalInfo.location}
-                  </p>
-                </div>
-              </div>
-
-              <dl className="mt-6 divide-y divide-white/5 border-t border-white/5">
-                {facts.map((fact) => (
-                  <div
-                    key={fact.label}
-                    className="flex items-center justify-between gap-4 py-3"
-                  >
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400">
-                      {fact.label}
-                    </dt>
-                    <dd className="text-sm font-medium text-zinc-200">
-                      {fact.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-            </div>
-          </Reveal>
+          </div>
         </div>
 
-        <div className="mt-12 grid gap-8 border-t border-white/10 pt-8 md:grid-cols-[0.85fr_1.15fr]">
+        <div className="mt-12 grid gap-x-12 gap-y-8 border-t border-white/15 pt-7 md:grid-cols-[0.75fr_1.25fr]">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">Education</p>
-            <h3 className="mt-3 text-base font-semibold text-white">{education.qualification}</h3>
-            <p className="mt-1 text-sm text-zinc-300">{education.institution}</p>
-            <p className="mt-1 font-mono text-xs text-zinc-400">{education.period}</p>
+            <h3 className="text-sm font-semibold text-white">Education</h3>
+            <p className="mt-3 text-base font-medium text-zinc-200">{education.qualification}</p>
+            <p className="mt-1 text-sm text-zinc-400">{education.institution}</p>
+            <p className="mt-1 text-sm text-zinc-500">{education.period}</p>
           </div>
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">Certifications &amp; learning</p>
-            <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+            <h3 className="text-sm font-semibold text-white">Certifications &amp; learning</h3>
+            <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
               {certifications.map((certification) => (
-                <li key={certification} className="text-sm leading-6 text-zinc-300">{certification}</li>
+                <li key={certification} className="text-sm leading-6 text-zinc-400">{certification}</li>
               ))}
             </ul>
           </div>
