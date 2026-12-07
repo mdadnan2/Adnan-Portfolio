@@ -1,9 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
-import { featuredProjects, secondaryProjects } from "@/data/portfolio";
+import { featuredProjects } from "@/data/portfolio";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
+
+const ownershipLabels = {
+  company: "Company Project",
+  personal: "Personal Project",
+  client: "Client Project",
+} as const;
 
 export function ProjectsSection() {
   return (
@@ -18,11 +24,11 @@ export function ProjectsSection() {
             <SectionHeading
               id="work-title"
               eyebrow="Portfolio"
-              title="Selected Projects"
-              description="Three case studies covering full-stack delivery, scheduling correctness, and retrieval-augmented AI — plus two supporting products."
+              title="Featured Projects"
+              description="Four case studies spanning healthcare workflows, document intelligence, and meal management."
             />
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
-              03 featured / 02 supporting
+              04 / 08 PROJECTS
             </p>
           </div>
         </Reveal>
@@ -47,12 +53,18 @@ export function ProjectsSection() {
                 </div>
 
                 <div className="flex flex-col p-6 sm:p-8 lg:p-10">
-                  <div className="flex items-center justify-between gap-4">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-soft">
-                      {project.category}
-                    </p>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+                        Featured · {ownershipLabels[project.ownership]}
+                      </p>
+                      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-soft">
+                        {project.category}
+                      </p>
+                    </div>
                     <span className="font-mono text-[11px] text-zinc-400">
-                      {String(index + 1).padStart(2, "0")} / {project.year}
+                      {String(index + 1).padStart(2, "0")}
+                      {project.year ? ` / ${project.year}` : ""}
                     </span>
                   </div>
 
@@ -122,46 +134,11 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {secondaryProjects.map((project, index) => (
-            <Reveal key={project.slug}>
-              <article className="group flex h-full flex-col rounded-xl border border-white/10 bg-ink-card/60 p-6 transition-colors duration-300 hover:border-brand/40">
-                <div className="flex items-start justify-between gap-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
-                    {project.category}
-                  </p>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-zinc-400 transition-colors group-hover:text-brand"
-                    aria-hidden="true"
-                  />
-                </div>
-                <h3 className="heading-md mt-4 text-lg sm:text-xl">
-                  <Link
-                    href={`/work/${project.slug}`}
-                    className="transition-colors hover:text-brand-soft"
-                  >
-                    {project.title}
-                  </Link>
-                </h3>
-                <p className="mt-1 text-sm font-medium text-zinc-400">
-                  {project.subtitle}
-                </p>
-                <p className="mt-3 text-sm leading-6 text-zinc-400">
-                  {project.summary}
-                </p>
-                <p className="mt-4 break-words font-mono text-[10px] leading-5 text-zinc-400">
-                  {project.tech.join(" · ")}
-                </p>
-                <Link
-                  href={`/work/${project.slug}`}
-                  className="link-arrow mt-auto pt-5"
-                >
-                  View Case Study
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </article>
-            </Reveal>
-          ))}
+        <div className="mt-8 flex justify-center">
+          <Link href="/work" className="btn-secondary">
+            Explore all projects
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

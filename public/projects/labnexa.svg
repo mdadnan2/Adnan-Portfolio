@@ -51,7 +51,7 @@
   <rect x="114" y="620" width="104" height="4" rx="2" fill="#7C5CFF"/>
 
   <text x="320" y="186" fill="#F5F5F5" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">Sample tracking</text>
-  <text x="320" y="206" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="10">128 active samples · 24 reports pending</text>
+  <text x="320" y="206" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="10">Illustrative sample tracking and report workflow</text>
   <rect x="944" y="172" width="136" height="32" rx="7" fill="#7C5CFF"/>
   <text x="1012" y="192" text-anchor="middle" fill="#080A0C" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">New sample</text>
 
@@ -65,35 +65,35 @@
   <g font-family="Inter, Arial, sans-serif" font-size="10">
     <rect x="320" y="278" width="760" height="48" rx="7" fill="#11151A" stroke="#252B33"/>
     <text x="338" y="307" fill="#7C5CFF" font-family="JetBrains Mono, monospace" font-size="9">#LAB-1042</text>
-    <text x="486" y="307" fill="#E5E7EB">Aarav Singh</text>
+    <text x="486" y="307" fill="#E5E7EB">Sample patient</text>
     <text x="646" y="307" fill="#9CA3AF">Complete blood count</text>
     <rect x="806" y="293" width="62" height="18" rx="9" fill="#7C5CFF" fill-opacity="0.14"/>
     <text x="837" y="305" text-anchor="middle" fill="#7C5CFF" font-size="8">Processing</text>
-    <text x="944" y="307" fill="#6B7280">2 min ago</text>
+    <text x="944" y="307" fill="#6B7280">Updated</text>
 
     <rect x="320" y="334" width="760" height="48" rx="7" fill="#11151A" stroke="#252B33"/>
     <text x="338" y="363" fill="#7C5CFF" font-family="JetBrains Mono, monospace" font-size="9">#LAB-1041</text>
-    <text x="486" y="363" fill="#E5E7EB">Neha Kulkarni</text>
+    <text x="486" y="363" fill="#E5E7EB">Sample patient</text>
     <text x="646" y="363" fill="#9CA3AF">Lipid profile</text>
     <rect x="806" y="349" width="50" height="18" rx="9" fill="#7C5CFF" fill-opacity="0.14"/>
     <text x="831" y="361" text-anchor="middle" fill="#7C5CFF" font-size="8">Ready</text>
-    <text x="944" y="363" fill="#6B7280">18 min ago</text>
+    <text x="944" y="363" fill="#6B7280">Updated</text>
 
     <rect x="320" y="390" width="760" height="48" rx="7" fill="#11151A" stroke="#252B33"/>
     <text x="338" y="419" fill="#7C5CFF" font-family="JetBrains Mono, monospace" font-size="9">#LAB-1040</text>
-    <text x="486" y="419" fill="#E5E7EB">Rahul Mehta</text>
+    <text x="486" y="419" fill="#E5E7EB">Sample patient</text>
     <text x="646" y="419" fill="#9CA3AF">Thyroid panel</text>
     <rect x="806" y="405" width="58" height="18" rx="9" fill="#7C5CFF" fill-opacity="0.14"/>
     <text x="835" y="417" text-anchor="middle" fill="#7C5CFF" font-size="8">Collected</text>
-    <text x="944" y="419" fill="#6B7280">31 min ago</text>
+    <text x="944" y="419" fill="#6B7280">Updated</text>
 
     <rect x="320" y="446" width="760" height="48" rx="7" fill="#11151A" stroke="#252B33"/>
     <text x="338" y="475" fill="#7C5CFF" font-family="JetBrains Mono, monospace" font-size="9">#LAB-1039</text>
-    <text x="486" y="475" fill="#E5E7EB">Priya Desai</text>
+    <text x="486" y="475" fill="#E5E7EB">Sample patient</text>
     <text x="646" y="475" fill="#9CA3AF">Urine analysis</text>
     <rect x="806" y="461" width="48" height="18" rx="9" fill="#7C5CFF" fill-opacity="0.14"/>
     <text x="830" y="473" text-anchor="middle" fill="#7C5CFF" font-size="8">Ready</text>
-    <text x="944" y="475" fill="#6B7280">1 hr ago</text>
+    <text x="944" y="475" fill="#6B7280">Updated</text>
   </g>
 
   <rect x="320" y="512" width="470" height="132" rx="10" fill="#11151A" stroke="#252B33"/>
@@ -101,13 +101,13 @@
   <line x1="338" y1="552" x2="772" y2="552" stroke="#252B33"/>
   <circle cx="346" cy="570" r="4" fill="#7C5CFF"/>
   <text x="360" y="574" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="9">Status changed to Processing · admin</text>
-  <text x="738" y="574" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="8">2m</text>
+  <text x="738" y="574" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="8">log</text>
   <circle cx="346" cy="594" r="4" fill="#7C5CFF" fill-opacity="0.6"/>
   <text x="360" y="598" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="9">Report generated · technician</text>
-  <text x="738" y="598" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="8">18m</text>
+  <text x="738" y="598" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="8">log</text>
   <circle cx="346" cy="618" r="4" fill="#7C5CFF" fill-opacity="0.4"/>
   <text x="360" y="622" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="9">Sample registered · reception</text>
-  <text x="738" y="622" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="8">31m</text>
+  <text x="738" y="622" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="8">log</text>
 
   <rect x="810" y="512" width="270" height="132" rx="10" fill="#11151A" stroke="#252B33"/>
   <text x="828" y="536" fill="#E5E7EB" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600">Test volume</text>

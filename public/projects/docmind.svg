@@ -26,7 +26,7 @@
     <rect x="106" y="264" width="28" height="36" rx="4" fill="#7C5CFF" fill-opacity="0.14" stroke="#7C5CFF" stroke-opacity="0.5"/>
     <text x="120" y="287" text-anchor="middle" fill="#7C5CFF" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700">PDF</text>
     <text x="146" y="278" fill="#E5E7EB" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600">Product Handbook</text>
-    <text x="146" y="293" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="9">128 pages · 342 chunks</text>
+    <text x="146" y="293" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="9">PDF · indexed for retrieval</text>
     <rect x="146" y="301" width="40" height="12" rx="6" fill="#7C5CFF" fill-opacity="0.14"/>
     <text x="166" y="310" text-anchor="middle" fill="#7C5CFF" font-family="Inter, Arial, sans-serif" font-size="7">Indexed</text>
   </g>
@@ -36,7 +36,7 @@
     <rect x="106" y="338" width="28" height="36" rx="4" fill="#7C5CFF" fill-opacity="0.1" stroke="#7C5CFF" stroke-opacity="0.3"/>
     <text x="120" y="361" text-anchor="middle" fill="#7C5CFF" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700">PDF</text>
     <text x="146" y="352" fill="#E5E7EB" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600">Security Policy</text>
-    <text x="146" y="367" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="9">42 pages · 96 chunks</text>
+    <text x="146" y="367" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="9">PDF · indexed for retrieval</text>
   </g>
 
   <g>
@@ -44,7 +44,7 @@
     <rect x="106" y="412" width="28" height="36" rx="4" fill="#7C5CFF" fill-opacity="0.1" stroke="#7C5CFF" stroke-opacity="0.3"/>
     <text x="120" y="435" text-anchor="middle" fill="#7C5CFF" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700">PDF</text>
     <text x="146" y="426" fill="#E5E7EB" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600">API Reference</text>
-    <text x="146" y="441" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="9">76 pages · 214 chunks</text>
+    <text x="146" y="441" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="9">PDF · indexed for retrieval</text>
   </g>
 
   <rect x="94" y="490" width="242" height="106" rx="8" fill="#0D1014" stroke="#252B33"/>
@@ -87,7 +87,7 @@
 
   <rect x="456" y="492" width="278" height="14" rx="7" fill="#1C222A"/>
   <rect x="456" y="492" width="190" height="14" rx="7" fill="#7C5CFF" fill-opacity="0.45"/>
-  <text x="454" y="520" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="8">similarity threshold · 0.78</text>
+  <text x="454" y="520" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="8">retrieved by semantic similarity</text>
 
   <path d="M760 386H830" stroke="#7C5CFF" stroke-opacity="0.5" stroke-dasharray="4 4"/>
   <path d="M830 386L820 381M830 386L820 391" stroke="#7C5CFF" stroke-opacity="0.7" stroke-width="1.5"/>
@@ -103,32 +103,32 @@
 
   <g>
     <rect x="850" y="214" width="180" height="44" rx="10" fill="#7C5CFF" fill-opacity="0.14"/>
-    <text x="864" y="232" fill="#7C5CFF" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600">What is the refund window?</text>
+    <text x="864" y="232" fill="#7C5CFF" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600">Ask about an uploaded document</text>
     <text x="864" y="247" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="8">You</text>
   </g>
 
   <g>
     <rect x="912" y="272" width="198" height="118" rx="10" fill="#11151A" stroke="#252B33"/>
-    <text x="926" y="292" fill="#D1D5DB" font-family="Inter, Arial, sans-serif" font-size="9">Refunds are available within</text>
-    <text x="926" y="307" fill="#D1D5DB" font-family="Inter, Arial, sans-serif" font-size="9">14 days of purchase, provided</text>
-    <text x="926" y="322" fill="#D1D5DB" font-family="Inter, Arial, sans-serif" font-size="9">the license has not been used.</text>
+    <text x="926" y="292" fill="#D1D5DB" font-family="Inter, Arial, sans-serif" font-size="9">Responses are grounded in</text>
+    <text x="926" y="307" fill="#D1D5DB" font-family="Inter, Arial, sans-serif" font-size="9">retrieved document passages</text>
+    <text x="926" y="322" fill="#D1D5DB" font-family="Inter, Arial, sans-serif" font-size="9">with source references.</text>
     <rect x="926" y="336" width="160" height="1" fill="#252B33"/>
     <text x="926" y="352" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-size="7" letter-spacing="1.2">SOURCES</text>
     <rect x="926" y="360" width="82" height="18" rx="9" fill="#7C5CFF" fill-opacity="0.14"/>
-    <text x="967" y="372" text-anchor="middle" fill="#7C5CFF" font-family="Inter, Arial, sans-serif" font-size="7">Handbook · p.42</text>
+    <text x="967" y="372" text-anchor="middle" fill="#7C5CFF" font-family="Inter, Arial, sans-serif" font-size="7">Document source</text>
   </g>
 
   <g>
     <rect x="850" y="404" width="170" height="40" rx="10" fill="#7C5CFF" fill-opacity="0.14"/>
-    <text x="864" y="421" fill="#7C5CFF" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600">Does it apply to teams?</text>
+    <text x="864" y="421" fill="#7C5CFF" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600">Ask a follow-up question</text>
     <text x="864" y="435" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="8">You</text>
   </g>
 
   <g>
     <rect x="912" y="458" width="198" height="74" rx="10" fill="#11151A" stroke="#252B33"/>
-    <text x="926" y="478" fill="#D1D5DB" font-family="Inter, Arial, sans-serif" font-size="9">Yes. Team plans follow the</text>
-    <text x="926" y="493" fill="#D1D5DB" font-family="Inter, Arial, sans-serif" font-size="9">same 14-day window, applied</text>
-    <text x="926" y="508" fill="#D1D5DB" font-family="Inter, Arial, sans-serif" font-size="9">per seat.</text>
+    <text x="926" y="478" fill="#D1D5DB" font-family="Inter, Arial, sans-serif" font-size="9">The assistant uses relevant</text>
+    <text x="926" y="493" fill="#D1D5DB" font-family="Inter, Arial, sans-serif" font-size="9">retrieved context and can</text>
+    <text x="926" y="508" fill="#D1D5DB" font-family="Inter, Arial, sans-serif" font-size="9">decline unsupported answers.</text>
     <rect x="926" y="516" width="70" height="10" rx="5" fill="#7C5CFF" fill-opacity="0.14"/>
   </g>
 

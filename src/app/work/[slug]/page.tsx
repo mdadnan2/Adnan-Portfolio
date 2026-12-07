@@ -16,14 +16,14 @@ import { Navigation } from "@/components/sections/navigation";
 import { Footer } from "@/components/sections/footer";
 import { ArchitectureDiagram } from "@/components/case-study/architecture-diagram";
 import { Reveal } from "@/components/reveal";
-import { personalInfo, projects } from "@/data/portfolio";
+import { orderedProjects, personalInfo } from "@/data/portfolio";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return orderedProjects.map((project) => ({ slug: project.slug }));
 }
 
 export const dynamicParams = false;
@@ -32,7 +32,7 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
+  const project = orderedProjects.find((item) => item.slug === slug);
 
   if (!project) {
     return { title: "Case Study Not Found" };
@@ -63,20 +63,27 @@ const tableOfContents = [
   { id: "features", label: "Key Features" },
   { id: "challenges", label: "Challenges & Learnings" },
   { id: "outcome", label: "Outcome" },
+  { id: "stack", label: "Technology" },
 ];
+
+const ownershipLabels = {
+  company: "Company Project",
+  personal: "Personal Project",
+  client: "Client Project",
+} as const;
 
 export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
+  const project = orderedProjects.find((item) => item.slug === slug);
 
   if (!project) {
     notFound();
   }
 
-  const index = projects.findIndex((item) => item.slug === project.slug);
-  const nextProject = projects[(index + 1) % projects.length];
+  const index = orderedProjects.findIndex((item) => item.slug === project.slug);
+  const nextProject = orderedProjects[(index + 1) % orderedProjects.length];
   const previousProject =
-    projects[(index - 1 + projects.length) % projects.length];
+    orderedProjects[(index - 1 + orderedProjects.length) % orderedProjects.length];
 
   const projectSchema = {
     "@context": "https://schema.org",
@@ -105,16 +112,19 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <article>
           <div className="container-page pt-10 sm:pt-14">
             <Link
-              href="/#work"
+              href="/work"
               className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-brand-soft"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Back to Projects
+              Back to Work Catalogue
             </Link>
 
             <div className="mt-6 grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
               <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-soft">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+                  {ownershipLabels[project.ownership]}
+                </p>
+                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-brand-soft">
                   {project.category}
                 </p>
                 <h1 className="heading-xl mt-3 text-balance">{project.title}</h1>
@@ -124,7 +134,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-400">
                   {project.summary}
                 </p>
-                {project.repo || project.demo ? (
+                {project.repo || project.demo || project.apiDocs ? (
                   <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
                     {project.repo ? (
                       <a
@@ -151,27 +161,29 @@ export default async function CaseStudyPage({ params }: PageProps) {
                         Live Demo
                       </a>
                     ) : null}
+                    {project.apiDocs ? (
+                      <a href={project.apiDocs} target="_blank" rel="noreferrer" aria-label={`View API documentation for ${project.title} (opens in a new tab)`} className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white">
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        API Docs
+                      </a>
+                    ) : null}
                   </div>
                 ) : null}
               </div>
 
               <dl className="grid grid-cols-2 gap-4 rounded-xl border border-white/10 bg-ink-card/60 p-5">
-                <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
-                    Role
-                  </dt>
-                  <dd className="mt-1 text-sm font-medium text-white">
-                    {project.role}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
-                    Year
-                  </dt>
-                  <dd className="mt-1 text-sm font-medium text-white">
-                    {project.year}
-                  </dd>
-                </div>
+                {project.role ? (
+                  <div>
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">Role</dt>
+                    <dd className="mt-1 text-sm font-medium text-white">{project.role}</dd>
+                  </div>
+                ) : null}
+                {project.year ? (
+                  <div>
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">Year</dt>
+                    <dd className="mt-1 text-sm font-medium text-white">{project.year}</dd>
+                  </div>
+                ) : null}
                 <div className="col-span-2">
                   <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                     Stack
@@ -238,10 +250,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     <span className="mr-3 font-mono text-sm text-brand-soft">03</span>
                     Architecture
                   </h2>
-                  <p className="mt-4 body-muted">
-                    The system is split into clear layers so each concern stays
-                    independently testable and easy to change.
-                  </p>
+                  <p className="mt-4 body-muted">The diagram and notes below describe the main parts of this project and how they support its core workflows.</p>
                   <div className="mt-6">
                     <ArchitectureDiagram nodes={project.architecture} />
                   </div>
@@ -362,13 +371,23 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 </section>
               </Reveal>
 
-              <div className="mt-12 flex flex-wrap gap-2 border-t border-white/[0.06] pt-8">
-                {project.tech.map((tech) => (
-                  <span key={tech} className="chip">
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              {project.scopeNotes?.length ? (
+                <Reveal>
+                  <section id="scope-notes" aria-labelledby="scope-notes-title" className="mt-12 border-t border-white/[0.06] pt-10">
+                    <h2 id="scope-notes-title" className="heading-md">Scope Notes</h2>
+                    <ul className="mt-5 space-y-3">
+                      {project.scopeNotes.map((note) => <li key={note} className="text-sm leading-6 text-zinc-400">{note}</li>)}
+                    </ul>
+                  </section>
+                </Reveal>
+              ) : null}
+
+              <section id="stack" aria-labelledby="stack-title" className="mt-12 border-t border-white/[0.06] pt-8">
+                <h2 id="stack-title" className="heading-md">Technology Stack</h2>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.tech.map((tech) => <span key={tech} className="chip">{tech}</span>)}
+                </div>
+              </section>
             </div>
 
             <aside className="hidden lg:block">
@@ -381,7 +400,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     On this page
                   </p>
                   <ul className="mt-3 space-y-1">
-                    {tableOfContents.map((item) => (
+                    {[
+                      ...tableOfContents,
+                      ...(project.scopeNotes?.length ? [{ id: "scope-notes", label: "Scope Notes" }] : []),
+                    ].map((item) => (
                       <li key={item.id}>
                         <a
                           href={`#${item.id}`}

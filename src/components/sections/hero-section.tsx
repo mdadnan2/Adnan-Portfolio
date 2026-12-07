@@ -51,7 +51,7 @@ export function HeroSection() {
                 Mohammad Adnan
               </span>
               <span className="mt-3 block font-mono text-xs font-medium uppercase tracking-[0.15em] text-brand-soft sm:text-base sm:tracking-[0.22em]">
-                FULL-STACK DEVELOPER
+                FULL-STACK DEVELOPER · 3+ YEARS
               </span>
             </h1>
 

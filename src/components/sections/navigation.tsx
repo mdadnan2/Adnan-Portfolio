@@ -5,7 +5,9 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Work", href: "/#work" },
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/work" },
+  { label: "GitHub", href: "/github" },
   { label: "Experience", href: "/#experience" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
@@ -124,7 +126,7 @@ export function Navigation() {
           inert={!open}
           className={`overflow-hidden border-white/10 transition-[max-height,opacity] duration-200 motion-reduce:transition-none md:hidden ${
             open
-              ? "max-h-80 border-t pb-4 opacity-100"
+              ? "max-h-96 border-t pb-4 opacity-100"
               : "pointer-events-none max-h-0 border-t-0 pb-0 opacity-0"
           }`}
         >

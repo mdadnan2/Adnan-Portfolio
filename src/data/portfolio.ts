@@ -19,9 +19,11 @@ export type Project = {
   title: string;
   subtitle: string;
   category: string;
-  year: string;
-  role: string;
+  year?: string;
+  role?: string;
   featured: boolean;
+  order: number;
+  ownership: "company" | "personal" | "client";
   summary: string;
   problem: string;
   solution: string;
@@ -36,6 +38,8 @@ export type Project = {
   tags: string[];
   repo?: string;
   demo?: string;
+  apiDocs?: string;
+  scopeNotes?: string[];
 };
 
 export const personalInfo = {
@@ -54,11 +58,11 @@ export const personalInfo = {
 
 export const skillChips = [
   "Node.js",
-  "TypeScript",
   "React",
   "Next.js",
+  "TypeScript",
   "NestJS",
-  "PostgreSQL",
+  "GenAI",
   "AWS",
 ] as const;
 
@@ -123,6 +127,8 @@ export const projects: Project[] = [
     year: "2024",
     role: "Full-Stack Developer",
     featured: true,
+    order: 1,
+    ownership: "company",
     summary:
       "A role-based appointment platform connecting patients, doctors, and clinic administrators.",
     problem:
@@ -151,7 +157,7 @@ export const projects: Project[] = [
     features: [
       "Immediate consultation requests and scheduled appointments",
       "Slot availability and service-aware booking validation",
-      "Patient, doctor, and admin authentication with RBAC",
+      "Distinct patient, provider, and administrator appointment workflows",
       "React Hook Form and Zod validation in the booking UI",
       "Backend-driven pricing and appointment availability",
       "Payment proof submission, admin verification, and confirmation workflow",
@@ -190,163 +196,15 @@ export const projects: Project[] = [
     tags: ["RBAC", "JWT Auth", "Booking APIs"],
   },
   {
-    slug: "slot-optimizer",
-    title: "IntelliSlot",
-    subtitle: "Appointment Scheduling System",
-    category: "Backend · Scheduling Engine",
-    year: "2024",
-    role: "Full-Stack / Backend Developer",
-    featured: true,
-    summary:
-      "An appointment scheduling system with dynamic slot generation, transaction-safe booking, and utilization analytics.",
-    problem:
-      "Static schedules caused double bookings, underused capacity, and avoidable booking conflicts.",
-    solution:
-      "A scheduling engine that generates slots from availability rules, protects booking consistency under concurrent requests, and exposes analytics through focused APIs.",
-    architecture: [
-      {
-        label: "Scheduling API",
-        detail: "NestJS service exposing availability, booking, and analytics endpoints.",
-      },
-      {
-        label: "Rules Engine",
-        detail: "Reusable validation for availability, booking conflicts, and capacity rules.",
-      },
-      {
-        label: "Data Layer",
-        detail: "PostgreSQL with Prisma, unique constraints, and indexed slot queries.",
-      },
-    ],
-    architectureNotes: [
-      "Slot generation is deterministic, so the same inputs always produce the same available windows.",
-      "Booking writes run in a transaction with uniqueness guarantees to prevent double booking.",
-      "Analytics endpoints aggregate utilization from indexed, narrow queries.",
-    ],
-    features: [
-      "Dynamic slot generation from availability rules",
-      "Transaction-safe booking workflows",
-      "Conflict and capacity handling",
-      "PostgreSQL query optimization",
-      "Slot utilization analytics APIs",
-      "Reusable request validation",
-      "Centralized exception handling",
-    ],
-    tech: ["Node.js", "TypeScript", "NestJS", "JWT", "PostgreSQL", "Prisma", "Jest", "Swagger", "AWS"],
-    challenges: [
-      {
-        challenge: "Double bookings under concurrent requests.",
-        solution:
-          "Combined unique constraints with serializable transactions around booking writes.",
-      },
-      {
-        challenge: "Slot queries slowing down as booking history grew.",
-        solution:
-          "Added composite indexes and returned only the fields the availability view needed.",
-      },
-      {
-        challenge: "Rule combinations becoming hard to reason about.",
-        solution:
-          "Extracted scheduling rules into pure functions covered by focused unit tests.",
-      },
-    ],
-    learnings: [
-      "Concurrency correctness belongs in the database as well as the service layer.",
-      "Small, pure scheduling functions are far easier to test than one large booking routine.",
-    ],
-    outcome: [
-      "Centralized availability rules and booking constraints in a consistent scheduling workflow.",
-      "Exposed slot utilization through reporting APIs.",
-    ],
-    image: {
-      src: "/projects/slot-optimizer.svg",
-      alt: "IntelliSlot scheduling timeline with available appointment slots and utilization bars.",
-      caption: "IntelliSlot — dynamic appointment availability with utilization analytics.",
-    },
-    tags: ["Concurrency-safe", "Query Optimization", "Analytics API"],
-    repo: "https://github.com/mdadnan2/IntelliSlot.git",
-  },
-  {
-    slug: "docmind",
-    title: "DocMind",
-    subtitle: "RAG-powered Document Chatbot",
-    category: "AI / GenAI · Backend",
-    year: "2025",
-    role: "GenAI / Backend Developer",
-    featured: true,
-    summary:
-      "Chat with your PDFs using semantic search, pgvector embeddings, and grounded Gemini answers.",
-    problem:
-      "Teams stored critical knowledge in long PDFs that were slow to search, hard to cite, and easy to misquote.",
-    solution:
-      "A FastAPI service that ingests documents, chunks and embeds text into pgvector, then answers questions with retrieval-augmented generation grounded in the user's own documents.",
-    architecture: [
-      {
-        label: "Ingestion",
-        detail: "FastAPI handles multi-user document upload, text extraction, chunking, and embedding generation.",
-      },
-      {
-        label: "Retrieval",
-        detail: "PostgreSQL and pgvector run ownership-scoped vector similarity search with context reranking.",
-      },
-      {
-        label: "Generation",
-        detail: "Google Gemini receives the relevant context to produce grounded conversational responses.",
-      },
-    ],
-    architectureNotes: [
-      "Documents are chunked with overlap so answers keep the surrounding context.",
-      "Embeddings live next to relational metadata, keeping access control and search in one place.",
-      "The model is instructed to answer only from retrieved context and admit when it cannot.",
-    ],
-    features: [
-      "Multi-user document ingestion, text extraction, and chunking",
-      "Embedding generation and vector storage with pgvector",
-      "Ownership-scoped semantic search and context reranking",
-      "Grounded conversational generation with Google Gemini",
-      "JWT authentication and document ownership validation",
-      "Document CRUD and Swagger/OpenAPI documentation",
-    ],
-    tech: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "pgvector", "Google Gemini"],
-    challenges: [
-      {
-        challenge: "Hallucinated answers that were not in the documents.",
-        solution:
-          "Grounded prompts in retrieved chunks and added an explicit insufficient-context response.",
-      },
-      {
-        challenge: "Irrelevant retrieval for broad questions.",
-        solution:
-          "Tuned chunk size, overlap, and similarity parameters against real question sets.",
-      },
-      {
-        challenge: "Keeping documents private between users.",
-        solution:
-          "Enforced JWT auth and per-user scoping at the query layer, not just in the UI.",
-      },
-    ],
-    learnings: [
-      "Retrieval quality matters more than prompt cleverness in RAG systems.",
-      "Grounding answers in retrieved text is the most effective anti-hallucination tool.",
-    ],
-    outcome: [
-      "Made large document sets queryable in natural language.",
-      "Kept every answer tied to retrieved source text, improving trust in the results.",
-    ],
-    image: {
-      src: "/projects/docmind.svg",
-      alt: "Illustration of a document being chunked into vectors and answered by a chat interface.",
-      caption: "DocMind — document ingestion, vector retrieval, and grounded chat.",
-    },
-    tags: ["RAG", "pgvector", "Semantic Search"],
-  },
-  {
     slug: "labnexa",
     title: "LabNexa",
     subtitle: "Pathology Lab Management",
     category: "Backend · Healthcare",
     year: "2023",
     role: "Backend Developer",
-    featured: false,
+    featured: true,
+    order: 2,
+    ownership: "company",
     summary:
       "Backend architecture for lab operations with role-based access and audit trails.",
     problem:
@@ -404,58 +262,290 @@ export const projects: Project[] = [
     image: {
       src: "/projects/labnexa.svg",
       alt: "Illustration of lab sample flow with test tubes, reports, and audit checkpoints.",
-      caption: "LabNexa — sample lifecycle, reports, and audit checkpoints.",
+      caption: "Illustrative LabNexa dashboard with sample records for pathology workflows.",
     },
     tags: ["Backend Architecture", "RBAC", "Audit Trails"],
   },
   {
-    slug: "leadflow",
-    title: "LeadFlow",
-    subtitle: "Sales Lead Management",
-    category: "Full-Stack · Sales Ops",
-    year: "2023",
+    slug: "slot-optimizer",
+    title: "IntelliSlot",
+    subtitle: "Appointment Scheduling System",
+    category: "Backend · Scheduling Engine",
+    year: "2024",
     role: "Full-Stack / Backend Developer",
     featured: false,
+    order: 5,
+    ownership: "personal",
     summary:
-      "Full-stack lead pipeline with ownership rules and automated follow-up workflows.",
+      "An appointment scheduling system that calculates availability from provider schedules and existing bookings, with utilization analytics.",
     problem:
-      "Sales teams tracked leads in spreadsheets, losing ownership, follow-ups, and any reliable view of the pipeline.",
+      "Static schedules caused double bookings, underused capacity, and avoidable booking conflicts.",
     solution:
-      "A React, Node.js, and MongoDB application with pipeline stages, assignment rules, and automated follow-up workflows.",
+      "A scheduling application that calculates available appointments from provider schedules, breaks, holidays, and existing bookings, with dashboard analytics for provider and patient workflows.",
     architecture: [
       {
-        label: "UI",
-        detail: "React dashboard for pipeline stages, activity, and lead detail.",
+        label: "Scheduling API",
+        detail: "NestJS API for provider services, availability, appointments, and dashboard workflows.",
       },
       {
-        label: "API",
-        detail: "Node.js endpoints for leads, ownership, and workflow automation.",
+        label: "Rules Engine",
+        detail: "Reusable date and interval calculations for appointment availability and conflict checks.",
       },
       {
-        label: "Data",
-        detail: "MongoDB with indexed pipeline queries and activity history.",
+        label: "Data Layer",
+        detail: "PostgreSQL with Prisma, unique constraints, and indexed slot queries.",
       },
     ],
     architectureNotes: [
-      "Workflow transitions are explicit so automation stays predictable.",
-      "Follow-up jobs are idempotent, preventing duplicate reminders.",
-      "Pipeline views use paginated, indexed queries to stay fast.",
+      "Slot generation is deterministic, so the same inputs always produce the same available windows.",
+      "Availability calculation accounts for configured schedules and existing appointments.",
+      "Analytics endpoints aggregate utilization from indexed, narrow queries.",
     ],
     features: [
-      "Lead capture and pipeline stages",
-      "Ownership and assignment rules",
-      "Automated follow-up workflows",
-      "Contacts, activity tracking, and status transitions",
-      "Search, filtering, and pagination",
-      "Reporting and frontend API integration",
-      "Reusable backend services with validation",
+      "Dynamic slot generation from availability rules",
+      "Appointment booking, history, and status management",
+      "Provider service and working-hour configuration",
+      "Break and holiday management",
+      "Timezone-aware availability calculations",
+      "PostgreSQL query optimization",
+      "Slot utilization analytics APIs",
+      "Reusable request validation",
+      "Centralized exception handling",
     ],
-    tech: ["Node.js", "TypeScript", "Express.js", "MongoDB", "Mongoose", "React.js", "REST APIs"],
+    tech: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Passport JWT", "date-fns", "date-fns-tz"],
     challenges: [
       {
-        challenge: "Automation firing unpredictably.",
+        challenge: "Availability needed to reflect requested intervals and existing appointments.",
         solution:
-          "Defined explicit state transitions and made workflow jobs idempotent.",
+          "Modeled availability as date intervals and checked requested slots against existing appointments.",
+      },
+      {
+        challenge: "Slot queries slowing down as booking history grew.",
+        solution:
+          "Added composite indexes and returned only the fields the availability view needed.",
+      },
+      {
+        challenge: "Rule combinations becoming hard to reason about.",
+        solution:
+          "Extracted scheduling rules into pure functions covered by focused unit tests.",
+      },
+    ],
+    learnings: [
+      "Timezone-aware date handling is essential when provider schedules and patient requests cross local boundaries.",
+      "Small, pure scheduling functions are far easier to test than one large booking routine.",
+    ],
+    outcome: [
+      "Brings provider availability, appointment management, and patient booking history into one scheduling workflow.",
+      "Exposes dashboard analytics for scheduling activity.",
+    ],
+    image: {
+      src: "/projects/slot-optimizer.svg",
+      alt: "IntelliSlot scheduling timeline with available appointment slots and utilization bars.",
+      caption: "IntelliSlot — dynamic appointment availability with utilization analytics.",
+    },
+    tags: ["Availability Rules", "Query Optimization", "Analytics API"],
+    repo: "https://github.com/mdadnan2/IntelliSlot.git",
+  },
+  {
+    slug: "docmind",
+    title: "DocMind",
+    subtitle: "RAG-powered Document Chatbot",
+    category: "AI / GenAI · Backend",
+    year: "2025",
+    role: "GenAI / Backend Developer",
+    featured: true,
+    order: 3,
+    ownership: "company",
+    summary:
+      "A multi-agent document question-answering application that combines PDF processing, semantic retrieval, reranking, and grounded responses with claim-level verification.",
+    problem:
+      "Teams stored critical knowledge in long PDFs that were slow to search, hard to cite, and easy to misquote.",
+    solution:
+      "A FastAPI application that ingests PDFs, retrieves relevant passages from PostgreSQL and pgvector, and coordinates provider-independent AI execution with evidence-aware answer checks.",
+    architecture: [
+      {
+        label: "Ingestion",
+        detail: "FastAPI handles PDF ingestion, text extraction, chunking, and embedding generation.",
+      },
+      {
+        label: "Retrieval",
+        detail: "PostgreSQL and pgvector support semantic retrieval and reranking of relevant document passages.",
+      },
+      {
+        label: "Generation",
+        detail: "An orchestration layer coordinates generation and claim-level verification using retrieved context.",
+      },
+    ],
+    architectureNotes: [
+      "Documents are chunked with overlap so answers keep the surrounding context.",
+      "Embeddings live next to relational metadata, keeping access control and search in one place.",
+      "Claim checks distinguish supported, unsupported, and insufficient-evidence outcomes.",
+      "Provider-independent interfaces keep generation and reranking behind shared execution policies.",
+    ],
+    features: [
+      "Multi-user document ingestion, text extraction, and chunking",
+      "Embedding generation and vector storage with pgvector",
+      "Ownership-scoped semantic search and context reranking",
+      "Grounded conversational generation with Google Gemini",
+      "JWT authentication and document ownership validation",
+      "Document CRUD and Swagger/OpenAPI documentation",
+      "Multi-agent execution with shared context and execution metadata",
+      "Claim-level verification outcomes for supported, unsupported, or insufficient evidence",
+    ],
+    tech: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Gemini", "Reranking", "AI Orchestration"],
+    challenges: [
+      {
+        challenge: "Hallucinated answers that were not in the documents.",
+        solution:
+          "Grounded prompts in retrieved chunks and added an explicit insufficient-context response.",
+      },
+      {
+        challenge: "Irrelevant retrieval for broad questions.",
+        solution:
+          "Tuned chunk size, overlap, and similarity parameters against real question sets.",
+      },
+      {
+        challenge: "Keeping documents private between users.",
+        solution:
+          "Enforced JWT auth and per-user scoping at the query layer, not just in the UI.",
+      },
+    ],
+    learnings: [
+      "Retrieval quality matters more than prompt cleverness in RAG systems.",
+      "Grounding answers in retrieved text is the most effective anti-hallucination tool.",
+    ],
+    outcome: [
+      "Combines document ingestion, retrieval, generation, and claim verification in one question-answering flow.",
+      "Reports evidence status so users can distinguish supported claims from missing or conflicting evidence.",
+    ],
+    image: {
+      src: "/projects/docmind.svg",
+      alt: "Illustration of a document being chunked into vectors and answered by a chat interface.",
+      caption: "DocMind — document ingestion, vector retrieval, and grounded chat.",
+    },
+    tags: ["RAG", "pgvector", "Semantic Search"],
+  },
+  {
+    slug: "tiffin360",
+    title: "Tiffin360",
+    subtitle: "Tiffin & Meal Management",
+    category: "Full-Stack · Meal Management",
+    featured: true,
+    order: 4,
+    ownership: "personal",
+    summary:
+      "A meal-management platform for scheduling meals, managing cancellations, and tracking per-user pricing and spend.",
+    problem:
+      "Meal providers need a clear way to coordinate meal schedules and bulk changes while users need visibility into their own meal history and costs.",
+    solution:
+      "A Next.js and NestJS application backed by PostgreSQL and Prisma, with meal-management workflows and user and administrator views.",
+    architecture: [
+      {
+        label: "Web App",
+        detail: "Next.js and React interface for meal schedules and account workflows.",
+      },
+      {
+        label: "API",
+        detail: "NestJS services for meal operations, administration, and account access.",
+      },
+      {
+        label: "Data",
+        detail: "PostgreSQL and Prisma models for meals, users, and price history.",
+      },
+    ],
+    architectureNotes: [
+      "Meal records support individual changes and bulk scheduling operations.",
+      "Per-user pricing and price history keep meal totals tied to the applicable rate.",
+      "Separate user and administrator workflows expose the actions each role needs.",
+    ],
+    features: [
+      "Meal management and scheduling",
+      "Meal cancellation and bulk operations",
+      "User and administrator workflows",
+      "JWT access and refresh authentication",
+      "Per-user pricing with price history",
+      "Spending analytics and an administrative dashboard",
+    ],
+    tech: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Tailwind CSS"],
+    challenges: [
+      {
+        challenge: "Keeping bulk scheduling actions aligned with individual meal updates.",
+        solution:
+          "The application groups meal operations around shared API workflows and persisted meal records.",
+      },
+      {
+        challenge: "Showing useful totals when user prices can differ and change over time.",
+        solution:
+          "Price history accompanies the per-user pricing model used by meal and spending views.",
+      },
+    ],
+    learnings: [
+      "Bulk actions need the same validation and visible outcomes as single-record workflows.",
+      "Keeping price history with user-specific pricing makes cost summaries explainable.",
+    ],
+    outcome: [
+      "Brings meal scheduling, cancellation, pricing, and spend views into one application.",
+      "Provides distinct workflows for users and administrators.",
+    ],
+    image: {
+      src: "/projects/tiffin360.svg",
+      alt: "Illustrative meal calendar showing scheduled meals and a weekly meal plan.",
+      caption: "Tiffin360 — meal scheduling and per-user meal management.",
+    },
+    tags: ["Meal Scheduling", "Price History", "NestJS"],
+    repo: "https://github.com/mdadnan2/Tiffin-Management-Service",
+    demo: "https://tiffin360.vercel.app/",
+    apiDocs: "https://tiffin-management-system-4uoa.onrender.com/api/docs#/",
+  },
+  {
+    slug: "leadflow",
+    title: "LeadFlow",
+    subtitle: "Business Lead Generation & Enrichment",
+    category: "Full-Stack · Data Enrichment",
+    year: "2023",
+    role: "Full-Stack / Backend Developer",
+    featured: false,
+    order: 6,
+    ownership: "personal",
+    summary:
+      "A business lead collection and enrichment application for category and location-based discovery, manual entry, and structured exports.",
+    problem:
+      "Business research can leave contact data scattered across sources, inconsistent in format, and difficult to review or export.",
+    solution:
+      "A React and Vite interface backed by Node.js, Express, and MongoDB, with Apify and Puppeteer integrations for business discovery and lead enrichment.",
+    architecture: [
+      {
+        label: "UI",
+        detail: "React and Vite interface for lead entry, discovery, search, and review.",
+      },
+      {
+        label: "API",
+        detail: "Express endpoints for collection, normalization, enrichment, filtering, and export workflows.",
+      },
+      {
+        label: "Data",
+        detail: "MongoDB and Mongoose store normalized lead records for paginated queries.",
+      },
+    ],
+    architectureNotes: [
+      "Lead records can be collected by category and location or added manually and through file import.",
+      "Normalization and duplicate checks help keep imported and collected records consistent.",
+      "The application does not include authentication or scheduled background processing.",
+    ],
+    features: [
+      "Category and location-based business discovery",
+      "Manual lead creation and CSV or JSON import",
+      "Data normalization and duplicate detection",
+      "Publicly available email extraction when found",
+      "Search, filtering, and pagination",
+      "CSV export",
+    ],
+    tech: ["React", "Vite", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "Mongoose", "Apify", "Puppeteer", "Axios", "Zod"],
+    challenges: [
+      {
+        challenge: "Records collected from different sources can have inconsistent fields.",
+        solution:
+          "Normalize the lead data before storage so search and export can work from a consistent shape.",
       },
       {
         challenge: "Slow pipeline views as lead volume grew.",
@@ -464,24 +554,183 @@ export const projects: Project[] = [
       },
     ],
     learnings: [
-      "Predictable automation starts with a small, explicit state machine.",
-      "Ownership rules need to be visible in the UI, not just enforced in code.",
+      "Import and scraping workflows need explicit validation and duplicate handling at the data boundary.",
+      "External data collection should be represented with its source and limitations clearly.",
     ],
     outcome: [
-      "Replaced spreadsheet tracking with a single lead pipeline.",
-      "Centralized ownership and follow-ups, improving pipeline visibility.",
+      "Brings lead discovery, enrichment, review, and export into one workflow.",
+      "Supports manual and imported records alongside source-based business discovery.",
     ],
     image: {
       src: "/projects/leadflow.svg",
-      alt: "Illustration of a sales pipeline with lead cards moving through stages.",
-      caption: "LeadFlow — pipeline stages, ownership, and automated follow-ups.",
+      alt: "Illustration of a business lead workspace for discovery, review, and export.",
+      caption: "LeadFlow — business lead collection and enrichment workflows.",
     },
-    tags: ["Full-Stack", "Workflow Automation", "MongoDB"],
+    tags: ["Lead Enrichment", "Deduplication", "CSV Export"],
+  },
+  {
+    slug: "coaching-management-system",
+    title: "Coaching Management System",
+    subtitle: "Student & Course Management",
+    category: "Full-Stack · Education",
+    featured: false,
+    order: 7,
+    ownership: "client",
+    summary:
+      "A coaching administration system for student records, courses, chapters, profiles, and notification preferences.",
+    problem:
+      "Coaching operations need connected student, course, and chapter records alongside administrative views and account workflows.",
+    solution:
+      "A React application backed by Redux Toolkit and Material UI, integrated with an Express and MongoDB API for student and course management.",
+    architecture: [
+      { label: "Web App", detail: "React, Redux Toolkit, and Material UI power student and administration interfaces." },
+      { label: "API", detail: "Express and Node.js provide REST endpoints and JWT-based account flows." },
+      { label: "Data", detail: "MongoDB and Mongoose model student, course, and chapter records." },
+    ],
+    architectureNotes: [
+      "The frontend integrates with REST endpoints for student, course, and chapter workflows.",
+      "Redux Toolkit manages shared client state across related screens.",
+      "The API includes account, notification preference, and administrative statistics endpoints.",
+    ],
+    features: [
+      "Student registration and account workflows",
+      "Student profiles and management",
+      "Course and chapter management",
+      "Notification settings",
+      "Administrative statistics",
+      "Email service integration",
+      "Swagger API documentation",
+    ],
+    tech: ["React", "Redux Toolkit", "Material UI", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Swagger"],
+    challenges: [
+      { challenge: "Keeping student and course workflows connected across the UI and API.", solution: "Integrated React views with REST endpoints and organized shared client state with Redux Toolkit." },
+      { challenge: "Supporting account settings and administration tasks around the same student records.", solution: "Separated the relevant interface and API workflows while preserving shared student data." },
+    ],
+    learnings: [
+      "Client state is easier to maintain when related student and course data has clear ownership.",
+      "Administrative views should communicate the same source data used by day-to-day workflows.",
+    ],
+    outcome: [
+      "Connects student and course management workflows through an integrated web application and API.",
+      "Provides administration views for student records and system activity.",
+    ],
+    image: {
+      src: "/projects/coaching-management.svg",
+      alt: "Illustrative education management layout connecting student, course, and chapter records.",
+      caption: "Coaching Management System — student and course administration workflows.",
+    },
+    tags: ["Student Management", "REST API", "MongoDB"],
+    repo: "https://github.com/mdadnan2/Coaching-Management-System",
+    demo: "https://coaching360.vercel.app/",
+  },
+  {
+    slug: "al-kadir-travel-agency",
+    title: "Al-Kadir Travel Agency",
+    subtitle: "Travel Website & Enquiry Management",
+    category: "Full-Stack · Travel",
+    featured: false,
+    order: 8,
+    ownership: "client",
+    summary:
+      "A public travel website paired with administrative tools for managing packages and customer enquiries.",
+    problem:
+      "A travel business needs a public destination for packages and a separate workflow to review and follow up on enquiries.",
+    solution:
+      "A monorepo with a Next.js public website, an administration interface, and an Express API backed by PostgreSQL.",
+    architecture: [
+      { label: "Public Web", detail: "Next.js and React pages present travel packages and collect enquiries." },
+      { label: "Admin Web", detail: "Administrative screens support package management and enquiry follow-up workflows." },
+      { label: "API & Data", detail: "Express endpoints and PostgreSQL support package, service, and enquiry records." },
+    ],
+    architectureNotes: [
+      "The repository separates the public site, administration interface, and API applications.",
+      "Zod validates request data at application boundaries.",
+      "The API models enquiry status, notes, and follow-up activity for administrative review.",
+    ],
+    features: [
+      "Public travel website and package pages",
+      "Package and service management APIs",
+      "Enquiry submission and administration",
+      "Enquiry listing, filtering, and status updates",
+      "Notes and follow-up workflows",
+      "Administrative dashboard statistics",
+    ],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Express.js", "PostgreSQL", "JWT", "Zod"],
+    challenges: [
+      { challenge: "Coordinating public browsing with administrative enquiry handling across separate apps.", solution: "Organized the work as distinct web, admin, and API applications in a monorepo." },
+      { challenge: "Making follow-up work visible after an enquiry arrives.", solution: "Modeled status changes and notes as part of the enquiry management workflow." },
+    ],
+    learnings: [
+      "Separate public and administrative surfaces can share a domain model while serving different tasks.",
+      "Enquiry records need a clear status and follow-up history to support ongoing work.",
+    ],
+    outcome: [
+      "Pairs a public travel presence with enquiry and package administration workflows.",
+      "Centralizes enquiry review, notes, and status management for follow-up.",
+    ],
+    image: {
+      src: "/projects/al-kadir-travel.svg",
+      alt: "Illustrative travel enquiry flow connecting a public destination page to an admin follow-up view.",
+      caption: "Al-Kadir Travel Agency — public discovery and enquiry administration.",
+    },
+    tags: ["Monorepo", "PostgreSQL", "Enquiry Workflow"],
+    repo: "https://github.com/mdadnan2/Al-Kadir-Travel-Agency",
+    scopeNotes: [
+      "The admin enquiry service can use an explicitly isolated mock data source; mock records should not be presented as live API data.",
+      "The repository documents an API-ready login boundary, but does not claim a production authentication implementation.",
+    ],
   },
 ];
 
-export const featuredProjects = projects.filter((project) => project.featured);
-export const secondaryProjects = projects.filter((project) => !project.featured);
+export const orderedProjects = [...projects].sort((a, b) => a.order - b.order);
+export const featuredProjects = [...projects]
+  .filter((project) => project.featured)
+  .sort((a, b) => a.order - b.order);
+export const secondaryProjects = [...projects]
+  .filter((project) => !project.featured)
+  .sort((a, b) => a.order - b.order);
+export const companyProjects = [...projects]
+  .filter((project) => project.ownership === "company")
+  .sort((a, b) => a.order - b.order);
+export const personalProjects = [...projects]
+  .filter((project) => project.ownership === "personal")
+  .sort((a, b) => a.order - b.order);
+export const clientProjects = [...projects]
+  .filter((project) => project.ownership === "client")
+  .sort((a, b) => a.order - b.order);
+export type GithubRepository = {
+  name: string;
+  description: string;
+  tech: string[];
+  url: string;
+};
+
+export const githubRepositories: GithubRepository[] = [
+  {
+    name: "Tiffin-Management-Service",
+    description: "Meal-management monorepo using NestJS services, Prisma, PostgreSQL, and a Next.js frontend.",
+    tech: ["TypeScript", "NestJS", "Next.js", "Prisma"],
+    url: "https://github.com/mdadnan2/Tiffin-Management-Service",
+  },
+  {
+    name: "IntelliSlot",
+    description: "Appointment scheduling application with provider availability and patient booking workflows.",
+    tech: ["TypeScript", "NestJS", "Next.js", "PostgreSQL"],
+    url: "https://github.com/mdadnan2/IntelliSlot",
+  },
+  {
+    name: "Coaching-Management-System",
+    description: "Student and course management application with a React client and Node.js API.",
+    tech: ["JavaScript", "React", "Express", "MongoDB"],
+    url: "https://github.com/mdadnan2/Coaching-Management-System",
+  },
+  {
+    name: "Al-Kadir-Travel-Agency",
+    description: "Travel website and enquiry-management system organized as a web, admin, and API monorepo.",
+    tech: ["TypeScript", "Next.js", "Express", "PostgreSQL"],
+    url: "https://github.com/mdadnan2/Al-Kadir-Travel-Agency",
+  },
+];
 
 export const experience = {
   company: "Broadstairs IT Solutions",
