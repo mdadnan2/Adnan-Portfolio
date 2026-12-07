@@ -1,137 +1,116 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 
-const navItems = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Experience", href: "#experience" },
-  { name: "Expertise", href: "#expertise" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
+const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/#about" },
+  { label: "Skills", href: "/#capabilities" },
+  { label: "Projects", href: "/#work" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-  const [mounted, setMounted] = useState(false);
+  const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMounted(true);
-
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-
-    const sectionIds = navItems.map((item) => item.href.replace("#", ""));
-    const observers: IntersectionObserver[] = [];
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setActiveSection(id);
-        },
-        { rootMargin: "-50% 0px -50% 0px", threshold: 0 }
-      );
-      observer.observe(el);
-      observers.push(observer);
-    });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      observers.forEach((o) => o.disconnect());
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
-  }, []);
+    window.addEventListener("keydown", onKeyDown);
+    menuRef.current?.querySelector<HTMLElement>("a")?.focus();
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  function closeMenu() {
+    setOpen(false);
+    menuButtonRef.current?.focus();
+  }
 
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        mounted && isScrolled
-          ? "border-b border-white/10 bg-slate-950/75 shadow-[0_0_0_1px_rgba(14,165,233,0.04),0_20px_80px_-40px_rgba(14,165,233,0.6)] backdrop-blur-xl"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="w-full py-4">
-        <div className="site-container flex items-center justify-between">
-          {/* MA Logo */}
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-background">
+      <nav aria-label="Primary" className="container-page">
+        <div className="flex h-16 items-center justify-between gap-4">
           <Link
-            href="#home"
-            className="text-2xl font-extrabold text-sky-300"
+            href="/"
+            className="flex min-h-[44px] shrink-0 items-center rounded-sm text-base font-semibold tracking-tight text-white"
+            aria-label="Mohammad Adnan — home"
           >
-            MA
+            Mohammad Adnan
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8 ml-auto">
-            {navItems.map((item) => {
-              const sectionId = item.href.replace("#", "");
-              const isActive = activeSection === sectionId;
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="relative text-lg font-semibold tracking-[0.04em] transition-colors"
-                  style={{ color: isActive ? "#38bdf8" : "rgba(255,255,255,0.85)" }}
-                >
-                  {item.name}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-sky-300 to-cyan-200"
-                    />
-                  )}
-                </Link>
-              );
-            })}
+          <div className="hidden items-center gap-1 lg:flex">
+            {navLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="flex min-h-[44px] items-center px-3 text-sm font-medium text-zinc-300 transition-colors hover:text-brand-soft"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden rounded-lg p-2 text-white transition-colors hover:bg-white/10"
-          >
-            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
+            <ThemeSwitcher />
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+              className="grid h-11 w-11 place-items-center rounded-sm border border-white/15 text-white transition-colors hover:bg-white/5 focus-visible:outline-offset-2 lg:hidden"
+            >
+              {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-              className="site-container md:hidden overflow-hidden"
-            >
-              <div className="py-4 space-y-2">
-                {navItems.map((item) => {
-                  const sectionId = item.href.replace("#", "");
-                  const isActive = activeSection === sectionId;
-                  return (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block rounded-lg px-4 py-2 text-base font-semibold tracking-[0.04em] transition-colors hover:bg-white/5"
-                      style={{ color: isActive ? "#38bdf8" : "rgba(255,255,255,0.85)" }}
-                    >
-                      {item.name}
-                    </Link>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <div
+          ref={menuRef}
+          id="mobile-menu"
+          aria-hidden={!open}
+          inert={!open}
+          className={`overflow-hidden border-white/10 transition-[max-height,opacity] duration-200 motion-reduce:transition-none lg:hidden ${
+            open ? "max-h-[26rem] border-t pb-3 opacity-100" : "pointer-events-none max-h-0 border-t-0 pb-0 opacity-0"
+          }`}
+        >
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-1 pt-3 sm:grid-cols-3">
+            {navLinks.map((link) => (
+              <li key={link.label}>
+                <Link
+                  href={link.href}
+                  onClick={closeMenu}
+                  className="flex min-h-[48px] items-center px-3 text-sm font-medium text-zinc-200 transition-colors hover:text-brand-soft"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/work" onClick={closeMenu} className="flex min-h-[48px] items-center px-3 text-sm font-medium text-zinc-200 transition-colors hover:text-brand-soft">
+                All Work
+              </Link>
+            </li>
+            <li>
+              <Link href="/github" onClick={closeMenu} className="flex min-h-[48px] items-center px-3 text-sm font-medium text-zinc-200 transition-colors hover:text-brand-soft">
+                GitHub
+              </Link>
+            </li>
+          </ul>
+        </div>
       </nav>
-    </motion.header>
+    </header>
   );
 }

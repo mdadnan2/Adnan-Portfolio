@@ -1,70 +1,81 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { DM_Serif_Display, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "sonner";
-import { SmoothScrollProvider } from "@/components/ui/smooth-scroll-provider";
+import { personalInfo } from "@/data/portfolio";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 
-const geist = Geist({
+const dmSerif = DM_Serif_Display({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  weight: "400",
+  variable: "--font-display",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-inter",
   display: "swap",
 });
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const siteUrl = "https://www.mdadnan.site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mdadnan.vercel.app"),
+  metadataBase: new URL(siteUrl),
+  icons: {
+    icon: "/favicon.svg",
+  },
   title: {
-    default: "Mohammad Adnan | Backend Engineer",
+    default: "Mohammad Adnan — Full-Stack Developer",
     template: "%s | Mohammad Adnan",
   },
-  description: "Backend Engineer with 3 years of experience building scalable backend systems, microservices, APIs, and cloud-native products with Node.js, TypeScript, NestJS, PostgreSQL, MongoDB, Docker, and AWS.",
+  description:
+    "Full-Stack Developer specializing in Node.js, React, Next.js, backend engineering, AI/GenAI, PostgreSQL, and AWS.",
   keywords: [
     "Mohammad Adnan",
-    "Backend Engineer",
+    "Full-Stack Developer",
+    "Full Stack Engineer",
+    "Backend Developer",
     "Node.js Developer",
-    "TypeScript",
-    "NestJS",
-    "REST API",
-    "Microservices",
+    "TypeScript Developer",
+    "NestJS Developer",
+    "React Developer",
+    "Next.js Developer",
     "PostgreSQL",
-    "MongoDB",
-    "Docker",
+    "AI Integration",
+    "RAG",
+    "pgvector",
+    "Google Gemini",
     "AWS",
-    "System Design",
-    "Backend Development",
+    "Docker",
+    "Cloud Deployment",
+    "Portfolio",
   ],
-  authors: [{ name: "Mohammad Adnan" }],
-  creator: "Mohammad Adnan",
+  authors: [{ name: personalInfo.name }],
+  creator: personalInfo.name,
   applicationName: "Mohammad Adnan Portfolio",
   alternates: {
-    canonical: "https://mdadnan.vercel.app",
+    canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://mdadnan.vercel.app",
-    title: "Mohammad Adnan | Backend Engineer",
-    description: "Senior backend engineer crafting scalable systems, API platforms, and cloud-native services.",
+    url: "/",
     siteName: "Mohammad Adnan Portfolio",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "Mohammad Adnan - Backend Engineer",
-      },
-    ],
+    title: "Mohammad Adnan — Full-Stack Developer",
+    description:
+      "Full-Stack Developer specializing in Node.js, React, Next.js, backend engineering, AI/GenAI, PostgreSQL, and AWS.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohammad Adnan | Backend Engineer",
-    description: "Backend engineer with 3 years of experience building resilient APIs and cloud-native platforms.",
-    images: ["/og-image.svg"],
+    title: "Mohammad Adnan — Full-Stack Developer",
+    description:
+      "Full-Stack Developer building scalable applications with robust backend architecture, AI integration, and cloud deployment.",
   },
   robots: {
     index: true,
@@ -72,44 +83,113 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const jsonLd = {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#151614" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F4EF" },
+  ],
+  colorScheme: "dark light",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Mohammad Adnan",
-    jobTitle: "Backend Engineer",
-    description: "Backend engineer specializing in scalable APIs, microservices, and cloud-native systems.",
-    url: "https://mdadnan.vercel.app",
-    sameAs: [
-      "https://github.com/mdadnan2",
-      "https://www.linkedin.com/in/mohammadadnan01/",
-    ],
-    email: "adnanmd2410@gmail.com",
+    "@id": `${siteUrl}/#person`,
+    name: personalInfo.name,
+    jobTitle: personalInfo.title,
+    description:
+      "Full-Stack Developer with 3+ years of experience building scalable applications with robust backend architecture, AI integration, and cloud deployment.",
+    url: siteUrl,
+    email: personalInfo.email,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Pune",
       addressRegion: "Maharashtra",
       addressCountry: "India",
     },
+    sameAs: [personalInfo.social.github, personalInfo.social.linkedin],
+    knowsAbout: [
+      "Full-Stack Development",
+      "Node.js",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "NestJS",
+      "PostgreSQL",
+      "Prisma",
+      "AI Integration",
+      "Retrieval-Augmented Generation",
+      "pgvector",
+      "Google Gemini",
+      "AWS",
+      "Docker",
+      "CI/CD",
+    ],
+  };
+
+  const profilePageSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: siteUrl,
+    mainEntity: { "@id": `${siteUrl}/#person` },
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    name: "Mohammad Adnan Portfolio",
+    url: siteUrl,
+    description:
+      "Portfolio of Mohammad Adnan, a Full-Stack Developer building scalable applications with backend depth, AI integration, and cloud deployment.",
+    publisher: { "@id": `${siteUrl}/#person` },
   };
 
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}>
-        <SmoothScrollProvider />
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var k="adnan-portfolio-theme",m=localStorage.getItem(k),mode=m==="light"||m==="system"?m:"dark",dark=mode==="system"?matchMedia("(prefers-color-scheme: dark)").matches:mode==="dark",r=document.documentElement;r.classList.toggle("dark",dark);r.classList.toggle("light",!dark);r.dataset.theme=mode}catch(e){document.documentElement.classList.add("dark")}})();`,
+          }}
+        />
+      </head>
+      <body className={`${dmSerif.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
+        >
+          Skip to content
+        </a>
+
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
+        />
+
         {children}
-        <Toaster position="top-right" richColors />
       </body>
     </html>
   );

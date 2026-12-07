@@ -12,7 +12,6 @@ const config = {
     extend: {
       colors: {
         background: "rgb(var(--background) / <alpha-value>)",
-        border: "hsl(var(--border) / <alpha-value>)",
         surface: "rgb(var(--surface) / <alpha-value>)",
         "surface-raised": "rgb(var(--surface-raised) / <alpha-value>)",
         ink: {
@@ -41,12 +40,12 @@ const config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
-        display: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "Times", "serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+        display: ["var(--font-display)", "Georgia", "serif"],
       },
       maxWidth: {
-        content: "100rem",
+        content: "72rem",
       },
       keyframes: {
         float: {
