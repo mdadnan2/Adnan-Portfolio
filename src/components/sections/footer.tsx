@@ -1,58 +1,85 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
 import Link from "next/link";
-import { Github, Linkedin, Mail } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
 
-const footerLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/#about" },
-  { label: "Skills", href: "/#capabilities" },
-  { label: "Projects", href: "/#work" },
-  { label: "Experience", href: "/#experience" },
-  { label: "All work", href: "/work" },
-  { label: "GitHub", href: "/github" },
-  { label: "Contact", href: "/#contact" },
+const quickLinks = [
+  { name: "About",      href: "#about" },
+  { name: "Experience", href: "#experience" },
+  { name: "Expertise",  href: "#expertise" },
+  { name: "Projects",   href: "#projects" },
+  { name: "GitHub",     href: "#github" },
+  { name: "Contact",    href: "#contact" },
 ];
 
 export function Footer() {
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
   return (
-    <footer className="border-t border-white/10">
-      <div className="container-page py-9 sm:py-11">
-        <div className="grid gap-9 md:grid-cols-[1fr_1.2fr_1fr] md:gap-8">
+    <footer className="relative border-t border-white/10 pt-12 pb-6">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,rgba(14,165,233,0.06),transparent_50%)]" />
+
+      <div className="px-6">
+        <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_auto] mb-10">
+          {/* Brand */}
           <div>
-            <Link href="/" className="font-display text-2xl text-white">Mohammad Adnan</Link>
-            <p className="mt-2 text-sm text-zinc-500">Full-Stack Developer · {personalInfo.location}</p>
+            <Link href="#home" className="text-2xl font-extrabold text-sky-300">
+              MA
+            </Link>
+            <p className="mt-1 text-sm font-semibold text-white">Mohammad Adnan</p>
+            <p className="text-xs text-sky-300/80">Backend Engineer</p>
+            <p className="mt-3 max-w-xs text-xs leading-5 text-slate-400">
+              Building scalable backend systems with Node.js, NestJS, PostgreSQL, MongoDB, Docker, and AWS.
+            </p>
+            <div className="mt-4 flex items-center gap-2">
+              <Link href={personalInfo.social.github} target="_blank" rel="noreferrer"
+                className="rounded-xl border border-white/10 bg-white/5 p-2 text-slate-400 transition hover:border-sky-400/40 hover:text-white">
+                <Github className="h-4 w-4" />
+              </Link>
+              <Link href={personalInfo.social.linkedin} target="_blank" rel="noreferrer"
+                className="rounded-xl border border-white/10 bg-white/5 p-2 text-slate-400 transition hover:border-sky-400/40 hover:text-white">
+                <Linkedin className="h-4 w-4" />
+              </Link>
+              <Link href={`mailto:${personalInfo.email}`}
+                className="rounded-xl border border-white/10 bg-white/5 p-2 text-slate-400 transition hover:border-sky-400/40 hover:text-white">
+                <Mail className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-5 gap-y-1 sm:grid-cols-4">
-            {footerLinks.map((link) => (
-              <Link key={link.label} href={link.href} className="flex min-h-9 items-center text-sm text-zinc-400 transition-colors hover:text-brand-soft">
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          {/* Quick links */}
+          <div>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Quick Links</p>
+            <ul className="space-y-2">
+              {quickLinks.map((link) => (
+                <li key={link.name}>
+                  <Link href={link.href} className="text-sm text-slate-400 transition hover:text-sky-300">
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <ul aria-label="Social links" className="flex flex-wrap gap-2 md:justify-end">
-            <li>
-              <a href={personalInfo.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn (opens in a new tab)" className="grid h-11 w-11 place-items-center rounded-sm text-zinc-400 transition-colors hover:bg-white/5 hover:text-brand-soft">
-                <Linkedin className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href={personalInfo.social.github} target="_blank" rel="noreferrer" aria-label="GitHub (opens in a new tab)" className="grid h-11 w-11 place-items-center rounded-sm text-zinc-400 transition-colors hover:bg-white/5 hover:text-brand-soft">
-                <Github className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${personalInfo.email}`} aria-label="Email Mohammad Adnan" className="grid h-11 w-11 place-items-center rounded-sm text-zinc-400 transition-colors hover:bg-white/5 hover:text-brand-soft">
-                <Mail className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </li>
-          </ul>
+          {/* Back to top */}
+          <div className="flex items-start justify-end">
+            <motion.button
+              onClick={scrollToTop}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.95 }}
+              className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-sky-400/30 hover:text-white"
+            >
+              <ArrowUp className="h-3.5 w-3.5" /> Back to Top
+            </motion.button>
+          </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Mohammad Adnan</p>
-          <p>Designed around the work.</p>
+        {/* Bottom bar */}
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
+          <span>© {new Date().getFullYear()} Mohammad Adnan. All rights reserved.</span>
+          <span>Built with Next.js, TypeScript &amp; thoughtful systems design.</span>
         </div>
       </div>
     </footer>

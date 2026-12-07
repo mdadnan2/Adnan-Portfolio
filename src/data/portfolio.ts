@@ -1,818 +1,387 @@
-export type ProjectImage = {
-  src: string;
-  alt: string;
-  caption: string;
-};
-
-export type ArchitectureNode = {
-  label: string;
-  detail: string;
-};
-
-export type Challenge = {
-  challenge: string;
-  solution: string;
-};
-
-export type Project = {
-  slug: string;
-  title: string;
-  subtitle: string;
-  category: string;
-  year?: string;
-  role?: string;
-  featured: boolean;
-  order: number;
-  ownership: "company" | "personal" | "client";
-  summary: string;
-  problem: string;
-  solution: string;
-  architecture: ArchitectureNode[];
-  architectureNotes: string[];
-  features: string[];
-  tech: string[];
-  challenges: Challenge[];
-  learnings: string[];
-  outcome: string[];
-  image: ProjectImage;
-  tags: string[];
-  repo?: string;
-  demo?: string;
-  apiDocs?: string;
-  scopeNotes?: string[];
-};
-
 export const personalInfo = {
   name: "Mohammad Adnan",
-  title: "Full-Stack Developer",
-  tagline:
-    "Building scalable full-stack applications with 3+ years of experience across backend architecture, AI integration, and cloud deployment.",
+  title: "Backend Engineer",
+  yearsOfExperience: 3,
+  location: "Pune, Maharashtra, India",
   email: "adnanmd2410@gmail.com",
-  location: "Pune, India",
-  resumeUrl: "/Mohammad_Adnan.pdf",
+  phone: "+91 9356576610",
+  tagline: "I design and build scalable backend systems, secure REST APIs, cloud-native services, and production-ready software using Node.js, TypeScript, NestJS, PostgreSQL, MongoDB, Docker, and AWS.",
   social: {
     github: "https://github.com/mdadnan2",
     linkedin: "https://www.linkedin.com/in/mohammadadnan01/",
+    portfolio: "https://mdadnan.vercel.app/",
   },
-} as const;
-
-export const skillChips = [
-  "Node.js",
-  "React",
-  "Next.js",
-  "TypeScript",
-  "NestJS",
-  "GenAI",
-  "AWS",
-] as const;
-
-export type Capability = {
-  icon: "backend" | "fullstack" | "systems" | "database" | "ai" | "cloud";
-  title: string;
-  description: string;
-  practice: string;
+  resumeUrl: "/Mohammad_Adnan.pdf",
 };
 
-export const capabilities: Capability[] = [
+export const experiences = [
   {
-    icon: "backend",
-    title: "Backend Architecture",
-    description:
-      "I shape API and service boundaries around business rules, with validation before requests change data.",
-    practice: "Contracts · policy checks · predictable errors",
+    id: 1,
+    title: "Backend Developer",
+    company: "Broadstairs IT Solutions",
+    type: "Full-time",
+    location: "Pune, India",
+    startDate: "Jan 2024",
+    endDate: "",
+    current: true,
+    description: [
+      "Developed scalable REST APIs using Node.js, Express.js, NestJS, and Hono.js for production applications.",
+      "Designed secure authentication systems using JWT and Firebase Authentication with RBAC.",
+      "Optimized MongoDB and PostgreSQL queries, improving response times by 30%.",
+      "Containerized backend services using Docker for consistent deployments across environments.",
+      "Wrote unit tests with Jest and documented APIs using Swagger and Postman.",
+    ],
+    achievements: [
+      { value: 30, suffix: "%", label: "Performance Boost" },
+      { value: 25, suffix: "+", label: "REST APIs Built" },
+      { value: 3,  suffix: "+", label: "Projects Delivered" },
+    ],
+    projects: ["UmmahBook", "Aidventory", "MemonID"],
+    technologies: ["Node.js", "TypeScript", "NestJS", "Express.js", "Hono.js", "MongoDB", "PostgreSQL", "Docker", "AWS", "JWT", "Firebase", "Jest", "Swagger"],
   },
   {
-    icon: "fullstack",
-    title: "Full-Stack Development",
-    description:
-      "I carry a product workflow through the interface, API, and stored state so each step reflects what the service accepted.",
-    practice: "Form states · API integration · confirmation flows",
-  },
-  {
-    icon: "systems",
-    title: "API & System Engineering",
-    description:
-      "I keep authentication, permissions, and request checks consistent across protected workflows.",
-    practice: "Role boundaries · request validation · error paths",
-  },
-  {
-    icon: "database",
-    title: "Database Engineering",
-    description:
-      "I use constraints, transactions, and focused queries to keep data correct and workflows responsive.",
-    practice: "Data integrity · indexing · query selection",
-  },
-  {
-    icon: "ai",
-    title: "AI / GenAI",
-    description:
-      "I build document question-answering flows that retrieve permitted context and keep responses grounded in source material.",
-    practice: "Ownership scope · retrieval quality · insufficient-context handling",
-  },
-  {
-    icon: "cloud",
-    title: "Cloud & DevOps",
-    description:
-      "I package services and make deployment steps repeatable across environments.",
-    practice: "Container builds · release workflows · cloud delivery",
+    id: 2,
+    title: "Software Developer Intern",
+    company: "Broadstairs IT Solutions",
+    type: "Internship",
+    location: "Pune, India",
+    startDate: "Jul 2023",
+    endDate: "Dec 2023",
+    current: false,
+    description: [
+      "Built backend modules for web applications using Node.js and Express.js.",
+      "Implemented RESTful API endpoints with MongoDB as the primary database.",
+      "Integrated third-party APIs and payment gateways with error handling.",
+      "Collaborated in Agile sprints, code reviews, and technical discussions.",
+      "Gained hands-on experience with Docker and cloud deployment workflows.",
+    ],
+    achievements: [
+      { value: 10, suffix: "+", label: "APIs Built" },
+      { value: 2,  suffix: "+", label: "Projects" },
+      { value: 6,  suffix: "mo", label: "Duration" },
+    ],
+    projects: ["EduSphere", "IntelliSlot"],
+    technologies: ["Node.js", "Express.js", "MongoDB", "JWT", "Docker", "Postman"],
   },
 ];
 
-export const projects: Project[] = [
+export const projects = [
   {
-    slug: "mediconnect",
-    title: "MediConnect",
-    subtitle: "Home Healthcare Booking & Operations",
-    category: "Full-Stack · Healthcare",
-    year: "2024",
-    role: "Full-Stack Developer",
-    featured: true,
-    order: 1,
-    ownership: "company",
-    summary:
-      "A home healthcare platform for browsing services, requesting appointments, submitting UPI payment proof, and managing bookings through a separate admin application.",
-    problem:
-      "Home healthcare bookings require service, service-area, appointment, and pricing checks, followed by a clear process for staff to review submitted payment proof.",
-    solution:
-      "Patients browse care services and submit immediate or scheduled appointment requests. A separate admin app manages bookings and verifies UPI payment proof, with a NestJS API handling validation and persistence.",
-    architecture: [
-      {
-        label: "Public Web",
-        detail: "Next.js service pages and a multi-step booking flow with payment instructions and proof submission.",
-      },
-      {
-        label: "API",
-        detail: "NestJS REST API validates service and booking data; JWT protection applies to admin routes.",
-      },
-      {
-        label: "Data",
-        detail: "PostgreSQL and Prisma store services, service areas, patients, slots, bookings, and payment records.",
-      },
-    ],
-    architectureNotes: [
-      "The public site and separate admin app use the NestJS API; the apps do not access the database directly.",
-      "The API validates service coverage and appointment slots and calculates booking prices from active service data.",
-      "Booking and payment state changes use Prisma transactions; a database uniqueness constraint protects slot assignment.",
-    ],
-    features: [
-      "Public service listings, details, service areas, and FAQs",
-      "Immediate or scheduled booking requests with service-specific items",
-      "Backend validation for service-area coverage, slots, and prices",
-      "UPI payment instructions and payment-proof upload",
-      "Admin verification or rejection of submitted payment proof",
-      "Admin workflows for bookings, services, slots, and patient records",
-    ],
-    tech: ["Next.js", "React.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS"],
-    challenges: [
-      {
-        challenge: "Booking details and prices must be validated against current service data.",
-        solution:
-          "The API validates service coverage and availability and calculates totals from active service records.",
-      },
-      {
-        challenge: "Preventing slot conflicts while booking and payment state changes are processed.",
-        solution:
-          "Booking writes use database transactions, and a unique slot assignment constraint guards against reuse.",
-      },
-      {
-        challenge: "Separating public booking from staff operations and payment review.",
-        solution:
-          "A public web app handles service discovery and booking, while staff use a separate admin app with protected API routes.",
-      },
-    ],
-    learnings: [
-      "Booking totals should come from service data on the server rather than from a client-supplied amount.",
-      "Manual UPI proof review is a distinct workflow from online payment processing.",
-    ],
-    outcome: [
-      "Connects public service discovery and appointment requests to staff booking operations.",
-      "Supports UPI proof submission with administrator verification or rejection.",
-    ],
-    image: {
-      src: "/projects/mediconnect.svg",
-      alt: "Illustrative MediConnect flow from service selection and appointment request to UPI proof review by staff.",
-      caption: "MediConnect — public booking and administrator payment verification.",
-    },
-    tags: ["Service Booking", "UPI Verification", "Admin Operations"],
-    repo: "https://github.com/mdadnan2/Pune-Caring-Hands",
-  },
-  {
-    slug: "labnexa",
-    title: "LabNexa",
-    subtitle: "Pathology Lab Management",
-    category: "Backend · Healthcare",
-    year: "2023",
-    role: "Backend Developer",
-    featured: true,
-    order: 2,
-    ownership: "company",
-    summary:
-      "Backend architecture for lab operations with role-based access and audit trails.",
-    problem:
-      "Pathology labs needed reliable tracking for samples, tests, reports, and staff roles without a unified backend.",
-    solution:
-      "A Node.js and Express backend with MongoDB that models lab workflows, enforces role-based access, and records audit trails for critical actions.",
-    architecture: [
-      {
-        label: "API",
-        detail: "Node.js and Express REST endpoints with validation middleware.",
-      },
-      {
-        label: "Services",
-        detail: "Sample, test, and report workflows with role checks and audit hooks.",
-      },
-      {
-        label: "Data",
-        detail: "MongoDB collections scoped by role and indexed for lab queries.",
-      },
-    ],
-    architectureNotes: [
-      "The API layer delegates test, pricing, billing, and staff workflows to modular business services.",
-      "Centralized permission policies and guards enforce granular access for laboratory and clinical actions.",
-      "MongoDB and Mongoose support persistence while append-only audit records preserve permission history.",
-    ],
-    features: [
-      "Test management, pricing, and billing workflows",
-      "Staff, technician, and multi-admin access roles",
-      "Granular RBAC with centralized permission policies",
-      "Permission guards and decorators for protected operations",
-      "Clinical permissions and append-only permission audit",
-      "Centralized validation and Docker deployment workflow",
-    ],
-    tech: ["Node.js", "JavaScript", "Express.js", "MongoDB", "Mongoose", "JWT", "Docker"],
-    challenges: [
-      {
-        challenge: "Protecting sensitive lab data.",
-        solution:
-          "Scoped queries by role and recorded audit logs for every state change.",
-      },
-      {
-        challenge: "Workflow models that kept evolving with lab processes.",
-        solution:
-          "Used flexible MongoDB schemas with strict service-layer validation.",
-      },
-    ],
-    learnings: [
-      "Audit trails are a product feature in healthcare, not an afterthought.",
-      "Flexible schemas still need disciplined validation at the service boundary.",
-    ],
-    outcome: [
-      "Gave lab teams a consistent backend for sample and report workflows.",
-      "Made access to sensitive records traceable through audit logs.",
-    ],
-    image: {
-      src: "/projects/labnexa.svg",
-      alt: "Illustration of lab sample flow with test tubes, reports, and audit checkpoints.",
-      caption: "Illustrative LabNexa dashboard with sample records for pathology workflows.",
-    },
-    tags: ["Backend Architecture", "RBAC", "Audit Trails"],
-  },
-  {
-    slug: "slot-optimizer",
-    title: "IntelliSlot",
-    subtitle: "Appointment Scheduling System",
-    category: "Backend · Scheduling Engine",
-    year: "2024",
-    role: "Full-Stack / Backend Developer",
-    featured: false,
-    order: 5,
-    ownership: "personal",
-    summary:
-      "An appointment scheduling system that calculates availability from provider schedules and existing bookings, with utilization analytics.",
-    problem:
-      "Static schedules caused double bookings, underused capacity, and avoidable booking conflicts.",
-    solution:
-      "A scheduling application that calculates available appointments from provider schedules, breaks, holidays, and existing bookings, with dashboard analytics for provider and patient workflows.",
-    architecture: [
-      {
-        label: "Scheduling API",
-        detail: "NestJS API for provider services, availability, appointments, and dashboard workflows.",
-      },
-      {
-        label: "Rules Engine",
-        detail: "Reusable date and interval calculations for appointment availability and conflict checks.",
-      },
-      {
-        label: "Data Layer",
-        detail: "PostgreSQL with Prisma, unique constraints, and indexed slot queries.",
-      },
-    ],
-    architectureNotes: [
-      "Slot generation is deterministic, so the same inputs always produce the same available windows.",
-      "Availability calculation accounts for configured schedules and existing appointments.",
-      "Analytics endpoints aggregate utilization from indexed, narrow queries.",
-    ],
-    features: [
-      "Dynamic slot generation from availability rules",
-      "Appointment booking, history, and status management",
-      "Provider service and working-hour configuration",
-      "Break and holiday management",
-      "Timezone-aware availability calculations",
-      "PostgreSQL query optimization",
-      "Slot utilization analytics APIs",
-      "Reusable request validation",
-      "Centralized exception handling",
-    ],
-    tech: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Passport JWT", "date-fns", "date-fns-tz"],
-    challenges: [
-      {
-        challenge: "Availability needed to reflect requested intervals and existing appointments.",
-        solution:
-          "Modeled availability as date intervals and checked requested slots against existing appointments.",
-      },
-      {
-        challenge: "Slot queries slowing down as booking history grew.",
-        solution:
-          "Added composite indexes and returned only the fields the availability view needed.",
-      },
-      {
-        challenge: "Rule combinations becoming hard to reason about.",
-        solution:
-          "Extracted scheduling rules into pure functions covered by focused unit tests.",
-      },
-    ],
-    learnings: [
-      "Timezone-aware date handling is essential when provider schedules and patient requests cross local boundaries.",
-      "Small, pure scheduling functions are far easier to test than one large booking routine.",
-    ],
-    outcome: [
-      "Brings provider availability, appointment management, and patient booking history into one scheduling workflow.",
-      "Exposes dashboard analytics for scheduling activity.",
-    ],
-    image: {
-      src: "/projects/slot-optimizer.svg",
-      alt: "IntelliSlot scheduling timeline with available appointment slots and utilization bars.",
-      caption: "IntelliSlot — dynamic appointment availability with utilization analytics.",
-    },
-    tags: ["Availability Rules", "Query Optimization", "Analytics API"],
-    repo: "https://github.com/mdadnan2/IntelliSlot.git",
-  },
-  {
-    slug: "docmind",
-    title: "DocMind",
-    subtitle: "RAG-powered Document Chatbot",
-    category: "AI / GenAI · Backend",
-    year: "2025",
-    role: "GenAI / Backend Developer",
-    featured: true,
-    order: 3,
-    ownership: "company",
-    summary:
-      "A multi-agent document question-answering application that combines PDF processing, semantic retrieval, reranking, and grounded responses with claim-level verification.",
-    problem:
-      "Teams stored critical knowledge in long PDFs that were slow to search, hard to cite, and easy to misquote.",
-    solution:
-      "A FastAPI application that ingests PDFs, retrieves relevant passages from PostgreSQL and pgvector, and coordinates provider-independent AI execution with evidence-aware answer checks.",
-    architecture: [
-      {
-        label: "Ingestion",
-        detail: "FastAPI handles PDF ingestion, text extraction, chunking, and embedding generation.",
-      },
-      {
-        label: "Retrieval",
-        detail: "PostgreSQL and pgvector support semantic retrieval and reranking of relevant document passages.",
-      },
-      {
-        label: "Generation",
-        detail: "An orchestration layer coordinates generation and claim-level verification using retrieved context.",
-      },
-    ],
-    architectureNotes: [
-      "Documents are chunked with overlap so answers keep the surrounding context.",
-      "Embeddings live next to relational metadata, keeping access control and search in one place.",
-      "Claim checks distinguish supported, unsupported, and insufficient-evidence outcomes.",
-      "Provider-independent interfaces keep generation and reranking behind shared execution policies.",
-    ],
-    features: [
-      "Multi-user document ingestion, text extraction, and chunking",
-      "Embedding generation and vector storage with pgvector",
-      "Ownership-scoped semantic search and context reranking",
-      "Grounded conversational generation with Google Gemini",
-      "JWT authentication and document ownership validation",
-      "Document CRUD and Swagger/OpenAPI documentation",
-      "Multi-agent execution with shared context and execution metadata",
-      "Claim-level verification outcomes for supported, unsupported, or insufficient evidence",
-    ],
-    tech: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Gemini", "Reranking", "AI Orchestration"],
-    challenges: [
-      {
-        challenge: "Hallucinated answers that were not in the documents.",
-        solution:
-          "Grounded prompts in retrieved chunks and added an explicit insufficient-context response.",
-      },
-      {
-        challenge: "Irrelevant retrieval for broad questions.",
-        solution:
-          "Tuned chunk size, overlap, and similarity parameters against real question sets.",
-      },
-      {
-        challenge: "Keeping documents private between users.",
-        solution:
-          "Enforced JWT auth and per-user scoping at the query layer, not just in the UI.",
-      },
-    ],
-    learnings: [
-      "Retrieval quality matters more than prompt cleverness in RAG systems.",
-      "Grounding answers in retrieved text is the most effective anti-hallucination tool.",
-    ],
-    outcome: [
-      "Combines document ingestion, retrieval, generation, and claim verification in one question-answering flow.",
-      "Reports evidence status so users can distinguish supported claims from missing or conflicting evidence.",
-    ],
-    image: {
-      src: "/projects/docmind.svg",
-      alt: "Illustration of a document being chunked into vectors and answered by a chat interface.",
-      caption: "DocMind — document ingestion, vector retrieval, and grounded chat.",
-    },
-    tags: ["RAG", "pgvector", "Semantic Search"],
-  },
-  {
-    slug: "tiffin360",
+    id: 1,
     title: "Tiffin360",
-    subtitle: "Tiffin & Meal Management",
-    category: "Full-Stack · Meal Management",
-    featured: true,
-    order: 4,
-    ownership: "personal",
-    summary:
-      "A meal-management platform for scheduling meals, managing cancellations, and tracking per-user pricing and spend.",
-    problem:
-      "Meal providers need a clear way to coordinate meal schedules and bulk changes while users need visibility into their own meal history and costs.",
-    solution:
-      "A Next.js and NestJS application backed by PostgreSQL and Prisma, with meal-management workflows and user and administrator views.",
-    architecture: [
-      {
-        label: "Web App",
-        detail: "Next.js and React interface for meal schedules and account workflows.",
-      },
-      {
-        label: "API",
-        detail: "NestJS services for meal operations, administration, and account access.",
-      },
-      {
-        label: "Data",
-        detail: "PostgreSQL and Prisma models for meals, users, and price history.",
-      },
+    category: "Full Stack Platform",
+    tagline: "Full-stack meal management platform with subscription billing, delivery tracking, and real-time analytics.",
+    description: "End-to-end tiffin service management system handling meal subscriptions, delivery scheduling, customer management, and business analytics with a modern full-stack architecture.",
+    architecture: "MVC with REST API, modular service layer, and real-time event processing",
+    metrics: [
+      { label: "Auth", value: "JWT + RBAC" },
+      { label: "Database", value: "MongoDB" },
+      { label: "Validation", value: "Zod" },
+      { label: "Deployment", value: "Docker" },
     ],
-    architectureNotes: [
-      "Meal records support individual changes and bulk scheduling operations.",
-      "Per-user pricing and price history keep meal totals tied to the applicable rate.",
-      "Separate user and administrator workflows expose the actions each role needs.",
-    ],
-    features: [
-      "Meal management and scheduling",
-      "Meal cancellation and bulk operations",
-      "User and administrator workflows",
-      "JWT access and refresh authentication",
-      "Per-user pricing with price history",
-      "Spending analytics and an administrative dashboard",
-    ],
-    tech: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Tailwind CSS"],
-    challenges: [
-      {
-        challenge: "Keeping bulk scheduling actions aligned with individual meal updates.",
-        solution:
-          "The application groups meal operations around shared API workflows and persisted meal records.",
-      },
-      {
-        challenge: "Showing useful totals when user prices can differ and change over time.",
-        solution:
-          "Price history accompanies the per-user pricing model used by meal and spending views.",
-      },
-    ],
-    learnings: [
-      "Bulk actions need the same validation and visible outcomes as single-record workflows.",
-      "Keeping price history with user-specific pricing makes cost summaries explainable.",
-    ],
-    outcome: [
-      "Brings meal scheduling, cancellation, pricing, and spend views into one application.",
-      "Provides distinct workflows for users and administrators.",
-    ],
-    image: {
-      src: "/projects/tiffin360.svg",
-      alt: "Illustrative meal calendar showing scheduled meals and a weekly meal plan.",
-      caption: "Tiffin360 — meal scheduling and per-user meal management.",
+    technologies: ["Node.js", "TypeScript", "Express.js", "MongoDB", "JWT", "Zod", "Docker", "Swagger"],
+    badges: ["REST APIs", "RBAC", "JWT Auth", "Docker", "Swagger", "Validation"],
+    github: "https://github.com/mdadnan2/Tiffin-Management-Service",
+    liveDemo: "https://tiffin360.vercel.app",
+    border: "hover:border-orange-400/40",
+    glow: "rgba(251,146,60,0.18)",
+    accent: "#fb923c",
+    icon: "🍱",
+    professional: false,
+    caseStudy: {
+      problem: "Tiffin service businesses lacked a unified platform to manage subscriptions, deliveries, and customer billing efficiently.",
+      architecture: "Built with Node.js and Express.js following MVC pattern. MongoDB handles flexible meal plan schemas. JWT + RBAC secures customer, delivery, and admin roles.",
+      stack: ["Node.js", "TypeScript", "Express.js", "MongoDB", "JWT", "Zod", "Docker", "Swagger"],
+      challenges: ["Designing flexible subscription billing cycles", "Real-time delivery status tracking", "Multi-role access control for customers, delivery agents, and admins"],
+      decisions: ["MongoDB for flexible meal plan document structure", "Zod for strict API input validation", "Docker for consistent deployment"],
     },
-    tags: ["Meal Scheduling", "Price History", "NestJS"],
-    repo: "https://github.com/mdadnan2/Tiffin-Management-Service",
-    demo: "https://tiffin360.vercel.app/",
-    apiDocs: "https://tiffin-management-system-4uoa.onrender.com/api/docs#/",
   },
   {
-    slug: "leadflow",
-    title: "LeadFlow",
-    subtitle: "Business Lead Generation & Enrichment",
-    category: "Full-Stack · Data Enrichment",
-    year: "2023",
-    role: "Full-Stack / Backend Developer",
-    featured: false,
-    order: 6,
-    ownership: "personal",
-    summary:
-      "A business lead collection and enrichment application for category and location-based discovery, manual entry, and structured exports.",
-    problem:
-      "Business research can leave contact data scattered across sources, inconsistent in format, and difficult to review or export.",
-    solution:
-      "A React and Vite interface backed by Node.js, Express, and MongoDB, with Apify and Puppeteer integrations for business discovery and lead enrichment.",
-    architecture: [
-      {
-        label: "UI",
-        detail: "React and Vite interface for lead entry, discovery, search, and review.",
-      },
-      {
-        label: "API",
-        detail: "Express endpoints for collection, normalization, enrichment, filtering, and export workflows.",
-      },
-      {
-        label: "Data",
-        detail: "MongoDB and Mongoose store normalized lead records for paginated queries.",
-      },
+    id: 2,
+    title: "IntelliSlot",
+    category: "Scheduling Engine",
+    tagline: "Smart appointment slot optimizer with real-time availability, conflict detection, and automated reminders.",
+    description: "Intelligent slot booking system with automated scheduling, conflict resolution, timezone-aware bookings, and cron-based reminder notifications for enterprise scheduling needs.",
+    architecture: "RESTful API with TypeScript, PostgreSQL, and Prisma ORM",
+    metrics: [
+      { label: "Database", value: "PostgreSQL" },
+      { label: "ORM", value: "Prisma" },
+      { label: "Auth", value: "JWT" },
+      { label: "Jobs", value: "Cron" },
     ],
-    architectureNotes: [
-      "Lead records can be collected by category and location or added manually and through file import.",
-      "Normalization and duplicate checks help keep imported and collected records consistent.",
-      "The application does not include authentication or scheduled background processing.",
-    ],
-    features: [
-      "Category and location-based business discovery",
-      "Manual lead creation and CSV or JSON import",
-      "Data normalization and duplicate detection",
-      "Publicly available email extraction when found",
-      "Search, filtering, and pagination",
-      "CSV export",
-    ],
-    tech: ["React", "Vite", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "Mongoose", "Apify", "Puppeteer", "Axios", "Zod"],
-    challenges: [
-      {
-        challenge: "Records collected from different sources can have inconsistent fields.",
-        solution:
-          "Normalize the lead data before storage so search and export can work from a consistent shape.",
-      },
-      {
-        challenge: "Slow pipeline views as lead volume grew.",
-        solution:
-          "Added compound indexes and paginated the pipeline endpoints.",
-      },
-    ],
-    learnings: [
-      "Import and scraping workflows need explicit validation and duplicate handling at the data boundary.",
-      "External data collection should be represented with its source and limitations clearly.",
-    ],
-    outcome: [
-      "Brings lead discovery, enrichment, review, and export into one workflow.",
-      "Supports manual and imported records alongside source-based business discovery.",
-    ],
-    image: {
-      src: "/projects/leadflow.svg",
-      alt: "Illustration of a business lead workspace for discovery, review, and export.",
-      caption: "LeadFlow — business lead collection and enrichment workflows.",
+    technologies: ["Node.js", "TypeScript", "Express.js", "PostgreSQL", "Prisma", "JWT", "Cron Jobs", "Swagger"],
+    badges: ["REST APIs", "JWT Auth", "PostgreSQL", "Prisma", "Cron Jobs", "Swagger"],
+    github: "https://github.com/mdadnan2/Smart-Appointment-Slot-Optimizer",
+    liveDemo: "https://getsmartslots.vercel.app/",
+    border: "hover:border-sky-400/40",
+    glow: "rgba(14,165,233,0.18)",
+    accent: "#38bdf8",
+    icon: "📅",
+    professional: false,
+    caseStudy: {
+      problem: "Manual appointment scheduling caused double bookings, missed reminders, and poor resource utilization.",
+      architecture: "TypeScript REST API with PostgreSQL via Prisma ORM. Cron jobs handle automated reminders. Conflict detection runs at the service layer before DB writes.",
+      stack: ["Node.js", "TypeScript", "Express.js", "PostgreSQL", "Prisma", "JWT", "Cron Jobs"],
+      challenges: ["Atomic conflict detection to prevent double bookings", "Timezone-aware slot generation", "Automated reminder scheduling with cron"],
+      decisions: ["PostgreSQL for ACID-compliant booking transactions", "Prisma for type-safe database access", "Cron jobs for reliable reminder delivery"],
     },
-    tags: ["Lead Enrichment", "Deduplication", "CSV Export"],
-    repo: "https://github.com/mdadnan2/business-lead-management-platform.git",
   },
   {
-    slug: "coaching-management-system",
-    title: "Coaching Management System",
-    subtitle: "Student & Course Management",
-    category: "Full-Stack · Education",
-    featured: false,
-    order: 7,
-    ownership: "client",
-    summary:
-      "A coaching administration system for student records, courses, chapters, profiles, and notification preferences.",
-    problem:
-      "Coaching operations need connected student, course, and chapter records alongside administrative views and account workflows.",
-    solution:
-      "A React application backed by Redux Toolkit and Material UI, integrated with an Express and MongoDB API for student and course management.",
-    architecture: [
-      { label: "Web App", detail: "React, Redux Toolkit, and Material UI power student and administration interfaces." },
-      { label: "API", detail: "Express and Node.js provide REST endpoints and JWT-based account flows." },
-      { label: "Data", detail: "MongoDB and Mongoose model student, course, and chapter records." },
+    id: 3,
+    title: "Aidventory",
+    category: "Inventory Platform",
+    tagline: "Community distribution management system with ledger architecture, RBAC, and real-time inventory tracking.",
+    description: "Robust backend system for inventory tracking, supplier management, automated reporting, and multi-role access control built for community distribution operations.",
+    architecture: "Modular monolithic architecture with clean separation of concerns and ledger-based transactions",
+    metrics: [
+      { label: "Auth", value: "JWT + RBAC" },
+      { label: "Database", value: "MongoDB" },
+      { label: "Validation", value: "Zod" },
+      { label: "Deployment", value: "Docker" },
     ],
-    architectureNotes: [
-      "The frontend integrates with REST endpoints for student, course, and chapter workflows.",
-      "Redux Toolkit manages shared client state across related screens.",
-      "The API includes account, notification preference, and administrative statistics endpoints.",
-    ],
-    features: [
-      "Student registration and account workflows",
-      "Student profiles and management",
-      "Course and chapter management",
-      "Notification settings",
-      "Administrative statistics",
-      "Email service integration",
-      "Swagger API documentation",
-    ],
-    tech: ["React", "Redux Toolkit", "Material UI", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Swagger"],
-    challenges: [
-      { challenge: "Keeping student and course workflows connected across the UI and API.", solution: "Integrated React views with REST endpoints and organized shared client state with Redux Toolkit." },
-      { challenge: "Supporting account settings and administration tasks around the same student records.", solution: "Separated the relevant interface and API workflows while preserving shared student data." },
-    ],
-    learnings: [
-      "Client state is easier to maintain when related student and course data has clear ownership.",
-      "Administrative views should communicate the same source data used by day-to-day workflows.",
-    ],
-    outcome: [
-      "Connects student and course management workflows through an integrated web application and API.",
-      "Provides administration views for student records and system activity.",
-    ],
-    image: {
-      src: "/projects/coaching-management.svg",
-      alt: "Illustrative education management layout connecting student, course, and chapter records.",
-      caption: "Coaching Management System — student and course administration workflows.",
+    technologies: ["Node.js", "TypeScript", "Express.js", "MongoDB", "Firebase", "Zod", "Docker", "Jest"],
+    badges: ["REST APIs", "RBAC", "Ledger Architecture", "Docker", "Jest", "Validation"],
+    github: "https://github.com/mdadnan2/Trackventory",
+    liveDemo: "",
+    color: "from-green-500/20 to-emerald-600/10",
+    border: "hover:border-green-400/40",
+    glow: "rgba(74,222,128,0.18)",
+    accent: "#4ade80",
+    icon: "📦",
+    professional: false,
+    caseStudy: {
+      problem: "Community distribution organizations struggled with manual inventory tracking, leading to stock discrepancies and poor supplier coordination.",
+      architecture: "Modular Node.js backend with MongoDB. Ledger-based transaction model ensures audit trails. RBAC controls access for admins, managers, and distributors.",
+      stack: ["Node.js", "TypeScript", "Express.js", "MongoDB", "Firebase", "Zod", "Docker", "Jest"],
+      challenges: ["Ledger architecture for tamper-proof inventory records", "Multi-tenant RBAC for different organization roles", "Automated low-stock alert system"],
+      decisions: ["Ledger pattern for audit-safe inventory changes", "Zod for strict input validation", "Jest for unit testing critical inventory logic"],
     },
-    tags: ["Student Management", "REST API", "MongoDB"],
-    repo: "https://github.com/mdadnan2/Coaching-Management-System",
-    demo: "https://coaching360.vercel.app/",
   },
   {
-    slug: "al-kadir-travel-agency",
-    title: "Al-Kadir Travel Agency",
-    subtitle: "Travel Website & Enquiry Management",
-    category: "Full-Stack · Travel",
-    featured: false,
-    order: 8,
-    ownership: "client",
-    summary:
-      "A public travel website paired with administrative tools for managing packages and customer enquiries.",
-    problem:
-      "A travel business needs a public destination for packages and a separate workflow to review and follow up on enquiries.",
-    solution:
-      "A monorepo with a Next.js public website, an administration interface, and an Express API backed by PostgreSQL.",
-    architecture: [
-      { label: "Public Web", detail: "Next.js and React pages present travel packages and collect enquiries." },
-      { label: "Admin Web", detail: "Administrative screens support package management and enquiry follow-up workflows." },
-      { label: "API & Data", detail: "Express endpoints and PostgreSQL support package, service, and enquiry records." },
+    id: 4,
+    title: "EduSphere",
+    category: "Education ERP",
+    tagline: "Coaching management system with course enrollment, progress tracking, and real-time notifications.",
+    description: "Comprehensive educational management system handling student enrollment, course management, assignment submissions, progress tracking, and analytics for coaching institutes.",
+    architecture: "MVC architecture with Express.js, MongoDB, and Socket.io for real-time features",
+    metrics: [
+      { label: "Database", value: "MongoDB" },
+      { label: "Real-Time", value: "Socket.io" },
+      { label: "Cache", value: "Redis" },
+      { label: "Auth", value: "JWT" },
     ],
-    architectureNotes: [
-      "The repository separates the public site, administration interface, and API applications.",
-      "Zod validates request data at application boundaries.",
-      "The API models enquiry status, notes, and follow-up activity for administrative review.",
-    ],
-    features: [
-      "Public travel website and package pages",
-      "Package and service management APIs",
-      "Enquiry submission and administration",
-      "Enquiry listing, filtering, and status updates",
-      "Notes and follow-up workflows",
-      "Administrative dashboard statistics",
-    ],
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Express.js", "PostgreSQL", "JWT", "Zod"],
-    challenges: [
-      { challenge: "Coordinating public browsing with administrative enquiry handling across separate apps.", solution: "Organized the work as distinct web, admin, and API applications in a monorepo." },
-      { challenge: "Making follow-up work visible after an enquiry arrives.", solution: "Modeled status changes and notes as part of the enquiry management workflow." },
-    ],
-    learnings: [
-      "Separate public and administrative surfaces can share a domain model while serving different tasks.",
-      "Enquiry records need a clear status and follow-up history to support ongoing work.",
-    ],
-    outcome: [
-      "Pairs a public travel presence with enquiry and package administration workflows.",
-      "Centralizes enquiry review, notes, and status management for follow-up.",
-    ],
-    image: {
-      src: "/projects/al-kadir-travel.svg",
-      alt: "Illustrative travel enquiry flow connecting a public destination page to an admin follow-up view.",
-      caption: "Al-Kadir Travel Agency — public discovery and enquiry administration.",
+    technologies: ["Node.js", "Express.js", "MongoDB", "JWT", "Socket.io", "Redis", "Swagger"],
+    badges: ["REST APIs", "JWT Auth", "Real-Time", "Redis Cache", "Socket.io", "Swagger"],
+    github: "https://github.com/mdadnan2/Coaching-Management-System",
+    liveDemo: "https://coaching360.vercel.app/",
+    border: "hover:border-purple-400/40",
+    glow: "rgba(168,85,247,0.18)",
+    accent: "#a855f7",
+    icon: "🎓",
+    professional: false,
+    caseStudy: {
+      problem: "Coaching institutes lacked a unified system for managing students, courses, assignments, and performance analytics.",
+      architecture: "Express.js MVC with MongoDB. Socket.io powers real-time notifications. Redis caches frequently accessed course data for performance.",
+      stack: ["Node.js", "Express.js", "MongoDB", "JWT", "Socket.io", "Redis"],
+      challenges: ["Real-time notification delivery to thousands of students", "Progress tracking algorithm across multiple courses", "Redis caching strategy for course content"],
+      decisions: ["Socket.io for real-time push notifications", "Redis for session and course data caching", "MongoDB for flexible course schema design"],
     },
-    tags: ["Monorepo", "PostgreSQL", "Enquiry Workflow"],
-    repo: "https://github.com/mdadnan2/Al-Kadir-Travel-Agency",
-    scopeNotes: [
-      "The admin enquiry service can use an explicitly isolated mock data source; mock records should not be presented as live API data.",
-      "The repository documents an API-ready login boundary, but does not claim a production authentication implementation.",
+  },
+  {
+    id: 5,
+    title: "UmmahBook",
+    category: "Enterprise Community Platform",
+    tagline: "Enterprise social networking platform with microservices architecture, real-time messaging, and cloud media storage.",
+    description: "Architected and developed a comprehensive social networking platform backend with real-time messaging, post management, community interactions, and AWS S3 media storage.",
+    architecture: "Microservices-based architecture with separate services for auth, posts, messaging, and media",
+    metrics: [
+      { label: "Auth", value: "Firebase + JWT" },
+      { label: "Database", value: "PostgreSQL" },
+      { label: "Storage", value: "AWS S3" },
+      { label: "Testing", value: "Jest" },
     ],
+    technologies: ["Node.js", "TypeScript", "HonoJS", "PostgreSQL", "Firebase Auth", "AWS S3", "Jest", "Swagger"],
+    badges: ["Microservices", "JWT Auth", "AWS S3", "PostgreSQL", "Jest", "Swagger", "Cloud Deployment"],
+    github: "https://github.com/mdadnan2",
+    liveDemo: "",
+    color: "from-teal-500/20 to-cyan-600/10",
+    border: "hover:border-teal-400/40",
+    glow: "rgba(20,184,166,0.18)",
+    accent: "#14b8a6",
+    icon: "🌐",
+    professional: true,
+    caseStudy: {
+      problem: "The Muslim community needed a dedicated social platform with privacy-first design, community management, and scalable media handling.",
+      architecture: "Microservices with HonoJS on Node.js. PostgreSQL for relational social graph. Firebase Auth for secure identity. AWS S3 for media. Jest for API testing.",
+      stack: ["Node.js", "TypeScript", "HonoJS", "PostgreSQL", "Firebase Auth", "AWS S3", "Jest", "Swagger"],
+      challenges: ["Real-time WebSocket messaging at scale", "Scalable news feed generation", "Secure file upload pipeline to AWS S3"],
+      decisions: ["HonoJS for lightweight high-performance routing", "PostgreSQL for complex social relationship queries", "Microservices for independent scaling of auth and media services"],
+    },
+  },
+  {
+    id: 6,
+    title: "MemonID",
+    category: "Community Identity Platform",
+    tagline: "Secure identity verification platform with document management, approval workflows, and PDF generation.",
+    description: "Secure identity verification system for community members with document upload, multi-step approval workflows, admin management, and automated PDF ID generation.",
+    architecture: "RESTful API with layered architecture — Controllers, Services, Repositories",
+    metrics: [
+      { label: "Auth", value: "JWT" },
+      { label: "Storage", value: "AWS S3" },
+      { label: "Database", value: "MongoDB" },
+      { label: "Files", value: "Multer" },
+    ],
+    technologies: ["Node.js", "Express.js", "MongoDB", "JWT", "Multer", "AWS S3", "Nodemailer"],
+    badges: ["REST APIs", "JWT Auth", "AWS S3", "Document Verification", "PDF Generation", "Email Notifications"],
+    github: "https://github.com/mdadnan2",
+    liveDemo: "",
+    color: "from-indigo-500/20 to-blue-700/10",
+    border: "hover:border-indigo-400/40",
+    glow: "rgba(99,102,241,0.18)",
+    accent: "#6366f1",
+    icon: "🪪",
+    professional: true,
+    caseStudy: {
+      problem: "Community organizations needed a secure, auditable system to verify member identities and issue official digital IDs.",
+      architecture: "Layered Node.js REST API. MongoDB stores member profiles and document metadata. AWS S3 stores encrypted documents. Multer handles secure file uploads.",
+      stack: ["Node.js", "Express.js", "MongoDB", "JWT", "Multer", "AWS S3", "Nodemailer"],
+      challenges: ["Secure document upload and encrypted storage", "Multi-step admin approval workflow", "Automated PDF ID generation and email delivery"],
+      decisions: ["AWS S3 for secure document storage with presigned URLs", "Multer for file validation before upload", "Nodemailer for automated notification emails"],
+    },
   },
 ];
 
-export const orderedProjects = [...projects].sort((a, b) => a.order - b.order);
-export const featuredProjects = [...projects]
-  .filter((project) => project.featured)
-  .sort((a, b) => a.order - b.order);
-export const secondaryProjects = [...projects]
-  .filter((project) => !project.featured)
-  .sort((a, b) => a.order - b.order);
-export const companyProjects = [...projects]
-  .filter((project) => project.ownership === "company")
-  .sort((a, b) => a.order - b.order);
-export const personalProjects = [...projects]
-  .filter((project) => project.ownership === "personal")
-  .sort((a, b) => a.order - b.order);
-export const clientProjects = [...projects]
-  .filter((project) => project.ownership === "client")
-  .sort((a, b) => a.order - b.order);
-export type GithubRepository = {
-  name: string;
-  description: string;
-  tech: string[];
-  url: string;
+export const skills = {
+  languages: [
+    { name: "JavaScript", level: 95, icon: "SiJavascript" },
+    { name: "TypeScript", level: 90, icon: "SiTypescript" },
+    { name: "Python", level: 70, icon: "SiPython" },
+  ],
+  backend: [
+    { name: "Node.js", level: 95, icon: "SiNodedotjs" },
+    { name: "NestJS", level: 85, icon: "SiNestjs" },
+    { name: "Express.js", level: 90, icon: "SiExpress" },
+    { name: "Hono.js", level: 80, icon: "SiHono" },
+  ],
+  databases: [
+    { name: "MongoDB", level: 90, icon: "SiMongodb" },
+    { name: "PostgreSQL", level: 85, icon: "SiPostgresql" },
+    { name: "Prisma", level: 85, icon: "SiPrisma" },
+    { name: "TypeORM", level: 80, icon: "SiTypeorm" },
+  ],
+  cloud: [
+    { name: "AWS", level: 80, icon: "SiAmazonaws" },
+    { name: "Docker", level: 85, icon: "SiDocker" },
+    { name: "Firebase", level: 85, icon: "SiFirebase" },
+    { name: "Vercel", level: 90, icon: "SiVercel" },
+  ],
+  architecture: [
+    { name: "REST API", level: 95, icon: "Server" },
+    { name: "Microservices", level: 80, icon: "Network" },
+    { name: "System Design", level: 85, icon: "Boxes" },
+    { name: "Clean Architecture", level: 85, icon: "Layers" },
+  ],
+  authentication: [
+    { name: "JWT", level: 95, icon: "Shield" },
+    { name: "OAuth", level: 80, icon: "Key" },
+    { name: "Firebase Auth", level: 85, icon: "Lock" },
+    { name: "RBAC", level: 90, icon: "Users" },
+  ],
+  tools: [
+    { name: "Git", level: 95, icon: "SiGit" },
+    { name: "GitHub", level: 95, icon: "SiGithub" },
+    { name: "Postman", level: 90, icon: "SiPostman" },
+    { name: "Swagger", level: 85, icon: "FileCode" },
+    { name: "Jest", level: 80, icon: "TestTube" },
+    { name: "CI/CD", level: 75, icon: "Workflow" },
+  ],
 };
 
-export const githubRepositories: GithubRepository[] = [
+export const education = [
   {
-    name: "Tiffin-Management-Service",
-    description: "Meal-management monorepo using NestJS services, Prisma, PostgreSQL, and a Next.js frontend.",
-    tech: ["TypeScript", "NestJS", "Next.js", "Prisma"],
-    url: "https://github.com/mdadnan2/Tiffin-Management-Service",
+    id: 1,
+    degree: "B.Voc. (Software Development)",
+    institution: "Arvind Gavali College of Engineering, Satara",
+    location: "Satara, Maharashtra",
+    startDate: "2022",
+    endDate: "2025",
+    current: true,
+    description: "Specialized in Software Development with focus on backend engineering, databases, and cloud technologies",
   },
   {
-    name: "IntelliSlot",
-    description: "Appointment scheduling application with provider availability and patient booking workflows.",
-    tech: ["TypeScript", "NestJS", "Next.js", "PostgreSQL"],
-    url: "https://github.com/mdadnan2/IntelliSlot",
-  },
-  {
-    name: "Coaching-Management-System",
-    description: "Student and course management application with a React client and Node.js API.",
-    tech: ["JavaScript", "React", "Express", "MongoDB"],
-    url: "https://github.com/mdadnan2/Coaching-Management-System",
-  },
-  {
-    name: "business-lead-management-platform",
-    description: "Business lead discovery and enrichment application with manual and imported records.",
-    tech: ["React", "Node.js", "Express", "MongoDB"],
-    url: "https://github.com/mdadnan2/business-lead-management-platform.git",
-  },
-  {
-    name: "Al-Kadir-Travel-Agency",
-    description: "Travel website and enquiry-management system organized as a web, admin, and API monorepo.",
-    tech: ["TypeScript", "Next.js", "Express", "PostgreSQL"],
-    url: "https://github.com/mdadnan2/Al-Kadir-Travel-Agency",
+    id: 2,
+    degree: "Higher Secondary Certificate (HSC)",
+    institution: "Higher Secondary Certificate (HSC)",
+    location: "India",
+    startDate: "2019",
+    endDate: "2020",
+    current: false,
+    description: "Completed higher secondary education with focus on science and mathematics",
   },
 ];
-
-export const experience = {
-  company: "Broadstairs IT Solutions",
-  role: "Software Developer",
-  period: "January 2024 — Present",
-  location: "Pune, India",
-  summary:
-    "Working across production APIs, user-facing features, and the data rules behind them.",
-  points: [
-    "Build and maintain REST APIs with Express.js, NestJS, and Hono.js, alongside full-stack product features.",
-    "Implement authentication and role-based access for product workflows, including JWT and Firebase Authentication.",
-    "Work with MongoDB and PostgreSQL; document APIs, write Jest tests, review code, and debug issues with the team.",
-    "Containerize services with Docker and deploy them on AWS.",
-  ],
-  tech: ["Node.js", "Express.js", "NestJS", "Hono.js", "TypeScript", "React.js", "MongoDB", "PostgreSQL", "Docker", "AWS", "Jest"],
-};
-
-export const internship = {
-  company: "Broadstairs IT Solutions",
-  role: "Software Developer Intern",
-  period: "July 2023 — December 2023",
-  summary:
-    "Contributed backend features and supported testing, debugging, and database work.",
-  points: [
-    "Developed REST API features with JavaScript, Node.js, Express.js, and MongoDB.",
-    "Supported backend functionality through debugging, testing, and database operations.",
-  ],
-  tech: ["JavaScript", "Node.js", "Express.js", "MongoDB", "REST APIs"],
-};
-
-export const approach = [
-  {
-    icon: "architecture",
-    title: "Start with the workflow",
-    description:
-      "Map roles, rules, and exception paths before choosing service boundaries. This shaped the appointment roles and scheduling rules in my case studies.",
-  },
-  {
-    icon: "security",
-    title: "Enforce rules at boundaries",
-    description:
-      "Validate requests and check permissions at the API boundary; use transactions and database constraints where bookings must stay consistent.",
-  },
-  {
-    icon: "performance",
-    title: "Optimize the data path",
-    description:
-      "Use query shape and indexes where access patterns call for them, as in the slot availability and utilization APIs.",
-  },
-  {
-    icon: "reliability",
-    title: "Ground AI in evidence",
-    description:
-      "Retrieve document chunks within each user’s scope, ground answers in that context, and handle questions the documents cannot answer.",
-  },
-] as const;
-
-export const education = {
-  qualification: "B.Voc. (Software Development)",
-  period: "2022 — 2025",
-  institution: "Arvind Gavali College of Engineering, Satara",
-};
 
 export const certifications = [
-  "AI Tools & Claude Workshop — be10x",
-  "Practical GitHub Copilot — LinkedIn Learning Community",
-  "Unlocking The Power Of JavaScript — Scaler Topics",
-  "Introduction to MongoDB — Simplilearn SkillUp",
-] as const;
+  {
+    id: 1,
+    name: "GitHub Copilot",
+    issuer: "GitHub",
+    date: "2024",
+    credentialId: "github-copilot-cert",
+    icon: "SiGithub",
+  },
+  {
+    id: 2,
+    name: "JavaScript",
+    issuer: "FreeCodeCamp / HackerRank",
+    date: "2023",
+    credentialId: "js-cert",
+    icon: "SiJavascript",
+  },
+  {
+    id: 3,
+    name: "MongoDB",
+    issuer: "MongoDB University",
+    date: "2023",
+    credentialId: "mongodb-cert",
+    icon: "SiMongodb",
+  },
+];
 
-export const about = {
-  headline: "I’m drawn to the work behind useful software.",
-  paragraphs: [
-    "I enjoy tracing a real workflow through its edge cases: who can do what, what happens when availability changes, and where an answer gets its information. Those questions are what make full-stack work rewarding to me.",
-    "I’m especially interested in products where thoughtful backend decisions improve everyday use, and in applying AI when its answers can be grounded in reliable information.",
-  ],
-};
+export const metrics = [
+  {
+    id: 1,
+    label: "Years Experience",
+    value: "3+",
+    icon: "Calendar",
+  },
+  {
+    id: 2,
+    label: "Production Projects",
+    value: "5+",
+    icon: "FolderCode",
+  },
+  {
+    id: 3,
+    label: "REST APIs Built",
+    value: "25+",
+    icon: "Server",
+  },
+  {
+    id: 4,
+    label: "Core Technologies",
+    value: "10+",
+    icon: "Code2",
+  },
+  {
+    id: 5,
+    label: "Git Commits",
+    value: "1000+",
+    icon: "GitCommit",
+  },
+  {
+    id: 6,
+    label: "Cloud Deployments",
+    value: "15+",
+    icon: "Cloud",
+  },
+];

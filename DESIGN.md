@@ -11,7 +11,7 @@ colors:
 typography:
   display:
     fontFamily: "DM Serif Display, Georgia, serif"
-    fontSize: "clamp(3.5rem, 7vw, 6.5rem)"
+    fontSize: "clamp(3.5rem, 7vw, 6.75rem)"
     fontWeight: 400
     lineHeight: 0.98
     letterSpacing: "-0.035em"
@@ -25,6 +25,10 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.7
+  navigation:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 500
 rounded:
   sm: "4px"
   md: "8px"
@@ -40,7 +44,7 @@ spacing:
 components:
   navigation:
     backgroundColor: "{colors.carbon}"
-    height: "64px"
+    height: "80px desktop / 72px mobile"
   primary-action:
     backgroundColor: "{colors.amber}"
     textColor: "{colors.ink}"
@@ -70,9 +74,11 @@ The theme menu supports Light, Dark, and System. System follows `prefers-color-s
 
 DM Serif Display is the display voice: large, compact, and high contrast, matching the reference's identity-led hero and editorial section titles. Inter carries body copy, labels, and controls. Display headings do not use uppercase eyebrows or monospace decoration. Project categories and technical stacks use normal readable sans-serif text.
 
+At a 1600px desktop viewport, the name caps at 108px, section titles are 56px, the role is 24px, and hero copy is about 27px with roughly 44px leading. Supporting hero facts are 16–18px. Navigation uses an 18px brand and 17px links. Mobile and tablet sizes scale fluidly with `clamp()`.
+
 ## Layout
 
-The header is short and aligned to the primary content container. Desktop navigation sits between the identity mark and appearance control; mobile retains the identity, theme control, and an accessible menu button. The hero is a two-column composition on wide screens. It places identity, summary, factual experience/location details, actions, and social links beside a purposeful engineering diagram because the project contains no approved portrait asset. Tablet and mobile stack the hero content without hiding actions.
+The header is approximately 80px high on desktop and 72px on mobile. Its centered navigation rail follows the reference's compact width; the wide content container uses 80px horizontal padding. Desktop navigation sits between the identity mark and a 50px appearance control; mobile retains the identity, compact theme control, and an accessible menu button. The hero is a two-column composition on wide screens, with a slightly wider text column and an undistorted, viewBox-scaled engineering diagram. It places identity, summary, factual experience/location details, actions, and social links beside the diagram because the project contains no approved portrait asset. Tablet and mobile stack the hero content without hiding actions.
 
 Featured projects are open rows separated by fine rules rather than repeated dashboard cards. Each row keeps the project name, ownership, category, concise description, technologies, and case-study/source links findable. Work, GitHub, and case-study routes reuse the same content width, typography, theme tokens, separators, and focus treatment. The `/work` catalogue groups projects by ownership; `/github` remains a curated public repository index.
 

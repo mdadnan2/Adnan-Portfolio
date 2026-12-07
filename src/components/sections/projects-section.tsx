@@ -43,7 +43,7 @@ export function ProjectsSection() {
                 </div>
 
                 <div className="min-w-0 sm:pt-0.5">
-                  <p className="max-w-[68ch] text-sm leading-6 text-zinc-300">{project.summary}</p>
+                  <p className="max-w-[68ch] text-[15px] leading-6 text-zinc-300">{project.summary}</p>
                   <ul className="mt-4 flex flex-wrap gap-x-2 gap-y-2" aria-label={`${project.title} technologies`}>
                     {project.tech.map((technology) => (
                       <li key={technology} className="tech-label">{technology}</li>
