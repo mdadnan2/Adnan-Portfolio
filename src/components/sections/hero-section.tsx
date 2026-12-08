@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Download, Github, Linkedin, Mail } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
 
 const socials = [
@@ -8,34 +8,35 @@ const socials = [
   { label: "GitHub", href: personalInfo.social.github, Icon: Github, external: true },
 ];
 
-function SystemsDiagram() {
+const focusAreas = ["Full-Stack", "Backend", "GenAI", "Cloud"];
+
+function FocusTerminal() {
   return (
-    <figure className="systems-figure" aria-labelledby="systems-caption">
-      <figcaption id="systems-caption" className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-7">
-        <span className="text-sm font-semibold text-white">Engineering across the stack</span>
-        <span className="font-mono text-xs text-zinc-500">Selected tools</span>
-      </figcaption>
-      <svg viewBox="0 0 640 430" role="img" aria-labelledby="systems-title systems-description" className="block h-auto w-full">
-        <title id="systems-title">Technologies across Mohammad Adnan’s projects</title>
-        <desc id="systems-description">Product interfaces, backend services, and data systems connected as three layers of full-stack engineering work.</desc>
-        <path d="M320 116V158M320 258V300" stroke="rgb(var(--accent))" strokeWidth="1.5" />
-        <path d="M314 150l6 8 6-8M314 292l6 8 6-8" fill="none" stroke="rgb(var(--accent))" strokeWidth="1.5" />
-        <rect x="64" y="34" width="512" height="82" rx="6" fill="rgb(var(--surface))" stroke="rgb(var(--line))" />
-        <rect x="64" y="176" width="512" height="82" rx="6" fill="rgb(var(--surface))" stroke="rgb(var(--line))" />
-        <rect x="64" y="318" width="512" height="82" rx="6" fill="rgb(var(--surface))" stroke="rgb(var(--line))" />
-        <circle cx="94" cy="75" r="6" fill="rgb(var(--accent))" />
-        <circle cx="94" cy="217" r="6" fill="rgb(var(--accent))" />
-        <circle cx="94" cy="359" r="6" fill="rgb(var(--accent))" />
-        <text x="116" y="69" className="diagram-label">Product interfaces</text>
-        <text x="116" y="92" className="diagram-tools">React · Next.js · TypeScript</text>
-        <text x="116" y="211" className="diagram-label">Backend services</text>
-        <text x="116" y="234" className="diagram-tools">Node.js · NestJS · FastAPI</text>
-        <text x="116" y="353" className="diagram-label">Data systems</text>
-        <text x="116" y="376" className="diagram-tools">PostgreSQL · MongoDB · pgvector</text>
-        <text x="540" y="75" textAnchor="end" className="diagram-index">01</text>
-        <text x="540" y="217" textAnchor="end" className="diagram-index">02</text>
-        <text x="540" y="359" textAnchor="end" className="diagram-index">03</text>
-      </svg>
+    <figure className="focus-terminal" aria-labelledby="focus-terminal-title">
+      <div className="focus-terminal-bar">
+        <div className="focus-terminal-dots" aria-hidden="true">
+          <span className="focus-terminal-dot focus-terminal-dot-muted" />
+          <span className="focus-terminal-dot focus-terminal-dot-mid" />
+          <span className="focus-terminal-dot focus-terminal-dot-accent" />
+        </div>
+        <figcaption id="focus-terminal-title" className="font-mono text-base">
+          adnan@portfolio
+        </figcaption>
+      </div>
+      <div className="focus-terminal-body">
+        <p className="focus-terminal-command">
+          <span className="focus-terminal-prompt" aria-hidden="true">$</span>
+          <span>Focus</span>
+        </p>
+        <ul aria-label="Areas of focus" className="focus-terminal-list">
+          {focusAreas.map((area) => (
+            <li key={area} className="focus-terminal-row">
+              <span>{area}</span>
+              <Check className="focus-terminal-check" aria-hidden="true" />
+            </li>
+          ))}
+        </ul>
+      </div>
     </figure>
   );
 }
@@ -97,7 +98,7 @@ export function HeroSection() {
           </div>
 
           <div className="min-w-0">
-            <SystemsDiagram />
+            <FocusTerminal />
           </div>
         </div>
         <Link href="/#work" className="mt-10 hidden w-fit items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-brand-soft lg:inline-flex">

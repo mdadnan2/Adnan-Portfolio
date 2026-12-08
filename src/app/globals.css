@@ -165,23 +165,69 @@
     background: rgb(var(--surface));
   }
 
-  .systems-figure {
-    @apply overflow-hidden rounded-lg border border-white/10 bg-surface;
+  .focus-terminal {
+    @apply overflow-hidden rounded-xl border bg-surface;
   }
 
-  .diagram-label {
-    fill: rgb(var(--foreground));
-    font: 600 17px var(--font-inter), system-ui, sans-serif;
+  .focus-terminal-bar {
+    @apply flex min-h-[60px] items-center gap-5 px-6 sm:px-7;
+    border-bottom: 1px solid rgb(var(--line) / 0.1);
   }
 
-  .diagram-tools {
-    fill: rgb(var(--muted));
-    font: 400 14px var(--font-inter), system-ui, sans-serif;
+  .focus-terminal-dots {
+    @apply flex items-center gap-2.5;
   }
 
-  .diagram-index {
-    fill: rgb(var(--muted-strong));
-    font: 500 12px var(--font-inter), system-ui, sans-serif;
+  .focus-terminal-bar figcaption {
+    color: rgb(var(--muted));
+  }
+
+  .focus-terminal-dot {
+    @apply h-3.5 w-3.5 rounded-full;
+  }
+
+  .focus-terminal-dot-muted {
+    background: rgb(var(--foreground) / 0.12);
+  }
+
+  .focus-terminal-dot-mid {
+    background: rgb(var(--foreground) / 0.2);
+  }
+
+  .focus-terminal-dot-accent {
+    background: rgb(var(--accent));
+  }
+
+  .focus-terminal-body {
+    @apply px-6 pb-5 pt-4 sm:px-7 sm:pb-6;
+  }
+
+  .focus-terminal-command {
+    @apply flex items-center gap-3 pb-3 font-mono text-base;
+    color: rgb(var(--muted));
+  }
+
+  .focus-terminal-prompt,
+  .focus-terminal-check {
+    color: rgb(var(--accent));
+  }
+
+  .focus-terminal-list {
+    @apply m-0 list-none p-0;
+  }
+
+  .focus-terminal-row {
+    @apply flex min-h-[50px] items-center justify-between font-mono text-base;
+    border-bottom: 1px solid rgb(var(--line) / 0.08);
+    color: rgb(var(--body-text));
+  }
+
+  .focus-terminal-row:last-child {
+    border-bottom: 0;
+  }
+
+  .focus-terminal-check {
+    @apply h-5 w-5;
   }
 
   .theme-toggle {
