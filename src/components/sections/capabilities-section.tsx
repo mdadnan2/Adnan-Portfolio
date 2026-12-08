@@ -28,8 +28,8 @@ export function CapabilitiesSection() {
               <article key={capability.title} className="grid gap-x-4 border-t border-white/15 py-6 sm:grid-cols-[2rem_1fr]">
                 <Icon className="mt-1 h-5 w-5 text-brand" aria-hidden="true" />
                 <div>
-                  <h3 className="text-base font-semibold text-white">{capability.title}</h3>
-                  <p className="mt-2 max-w-[65ch] text-sm leading-6 text-zinc-300">{capability.description}</p>
+                  <h3 className="font-semibold text-white">{capability.title}</h3>
+                  <p className="card-description mt-2 max-w-[65ch] text-sm leading-6 text-zinc-300">{capability.description}</p>
                   <p className="mt-3 text-xs leading-5 text-zinc-500">{capability.practice}</p>
                 </div>
               </article>

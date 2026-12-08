@@ -30,10 +30,10 @@ export function ExperienceSection() {
                 <span className="inline-flex items-center gap-2"><Calendar className="h-4 w-4" aria-hidden="true" />{experience.period}</span>
                 <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" aria-hidden="true" />{experience.location}</span>
               </div>
-              <p className="mt-4 max-w-[68ch] text-sm leading-6 text-zinc-300">{experience.summary}</p>
+              <p className="card-description mt-4 max-w-[68ch] text-sm leading-6 text-zinc-300">{experience.summary}</p>
               <ul className="mt-4 space-y-2">
                 {experience.points.map((point) => (
-                  <li key={point} className="max-w-[68ch] text-sm leading-6 text-zinc-400">{point}</li>
+                  <li key={point} className="card-description max-w-[68ch] text-sm leading-6 text-zinc-400">{point}</li>
                 ))}
               </ul>
             </article>
@@ -44,10 +44,10 @@ export function ExperienceSection() {
                 <p className="mt-1 text-sm font-medium text-zinc-300">{internship.company}</p>
               </div>
               <p className="mt-3 inline-flex items-center gap-2 text-sm text-zinc-500"><Calendar className="h-4 w-4" aria-hidden="true" />{internship.period}</p>
-              <p className="mt-4 max-w-[68ch] text-sm leading-6 text-zinc-300">{internship.summary}</p>
+              <p className="card-description mt-4 max-w-[68ch] text-sm leading-6 text-zinc-300">{internship.summary}</p>
               <ul className="mt-4 space-y-2">
                 {internship.points.map((point) => (
-                  <li key={point} className="max-w-[68ch] text-sm leading-6 text-zinc-400">{point}</li>
+                  <li className="card-description max-w-[68ch] text-sm leading-6 text-zinc-400" key={point}>{point}</li>
                 ))}
               </ul>
             </article>

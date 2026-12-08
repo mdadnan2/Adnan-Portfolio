@@ -6,7 +6,7 @@ export function ContactSection() {
     <section id="contact" aria-labelledby="contact-title" className="border-t border-white/10 py-16 sm:py-20 lg:py-24">
       <div className="container-page grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-end lg:gap-16">
         <div>
-          <h2 id="contact-title" className="font-display text-balance text-4xl leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl">
+          <h2 id="contact-title" className="font-display text-balance leading-[1.05] tracking-[-0.03em] text-white">
             Have a thoughtful problem to solve?
           </h2>
           <p className="mt-5 max-w-[60ch] text-base leading-7 text-zinc-300">

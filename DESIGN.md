@@ -11,7 +11,7 @@ colors:
 typography:
   display:
     fontFamily: "DM Serif Display, Georgia, serif"
-    fontSize: "clamp(3.5rem, 7vw, 6.5rem)"
+    fontSize: "clamp(4rem, 7.3vw, 6.5rem)"
     fontWeight: 400
     lineHeight: 0.98
     letterSpacing: "-0.035em"
@@ -40,7 +40,7 @@ spacing:
 components:
   navigation:
     backgroundColor: "{colors.carbon}"
-    height: "64px"
+    height: "64px mobile / 80px tablet / 96px desktop"
   primary-action:
     backgroundColor: "{colors.amber}"
     textColor: "{colors.ink}"
@@ -72,7 +72,7 @@ DM Serif Display is the display voice: large, compact, and high contrast, matchi
 
 ## Layout
 
-The header is short and aligned to the primary content container. Desktop navigation sits between the identity mark and appearance control; mobile retains the identity, theme control, and an accessible menu button. The hero is a two-column composition on wide screens. It places identity, summary, factual experience/location details, actions, and social links beside a purposeful engineering diagram because the project contains no approved portrait asset. Tablet and mobile stack the hero content without hiding actions.
+The header follows the reference's wide content alignment, with 18px identity text, 16px navigation links, and a 44px appearance control; mobile retains the identity, theme control, and an accessible menu button. The hero uses the same wide alignment and a 104px maximum display size, with a wider text column and narrower engineering diagram on desktop. It places identity, summary, factual experience/location details, actions, and social links beside the diagram because the project contains no approved portrait asset. Tablet and mobile stack the hero content without hiding actions.
 
 Featured projects are open rows separated by fine rules rather than repeated dashboard cards. Each row keeps the project name, ownership, category, concise description, technologies, and case-study/source links findable. Work, GitHub, and case-study routes reuse the same content width, typography, theme tokens, separators, and focus treatment. The `/work` catalogue groups projects by ownership; `/github` remains a curated public repository index.
 

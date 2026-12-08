@@ -34,7 +34,7 @@ export function ProjectsSection() {
                   <p className="text-xs font-medium text-zinc-500">
                     {ownershipLabels[project.ownership]} project <span aria-hidden="true">·</span> {project.category}
                   </p>
-                  <h3 className="mt-2 text-xl font-semibold leading-tight text-white sm:text-2xl">
+                  <h3 className="mt-2 font-semibold leading-tight text-white">
                     <Link href={`/work/${project.slug}`} className="transition-colors hover:text-brand-soft">
                       {project.title}
                     </Link>
@@ -43,7 +43,7 @@ export function ProjectsSection() {
                 </div>
 
                 <div className="min-w-0 sm:pt-0.5">
-                  <p className="max-w-[68ch] text-sm leading-6 text-zinc-300">{project.summary}</p>
+                  <p className="project-description max-w-[68ch] text-sm leading-6 text-zinc-300">{project.summary}</p>
                   <ul className="mt-4 flex flex-wrap gap-x-2 gap-y-2" aria-label={`${project.title} technologies`}>
                     {project.tech.map((technology) => (
                       <li key={technology} className="tech-label">{technology}</li>

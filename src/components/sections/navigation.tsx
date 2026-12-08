@@ -39,11 +39,11 @@ export function Navigation() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-background">
-      <nav aria-label="Primary" className="container-page">
-        <div className="flex h-16 items-center justify-between gap-4">
+      <nav aria-label="Primary" className="container-hero">
+        <div className="flex h-16 items-center justify-between gap-4 sm:h-20 lg:h-24">
           <Link
             href="/"
-            className="flex min-h-[44px] shrink-0 items-center rounded-sm text-base font-semibold tracking-tight text-white"
+            className="nav-brand flex min-h-[44px] shrink-0 items-center rounded-sm tracking-tight text-white"
             aria-label="Mohammad Adnan — home"
           >
             Mohammad Adnan
@@ -54,7 +54,7 @@ export function Navigation() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="flex min-h-[44px] items-center px-3 text-sm font-medium text-zinc-300 transition-colors hover:text-brand-soft"
+                className="nav-link flex min-h-[44px] items-center px-4 text-zinc-300 transition-colors hover:text-brand-soft"
               >
                 {link.label}
               </Link>
@@ -92,19 +92,19 @@ export function Navigation() {
                 <Link
                   href={link.href}
                   onClick={closeMenu}
-                  className="flex min-h-[48px] items-center px-3 text-sm font-medium text-zinc-200 transition-colors hover:text-brand-soft"
+                  className="nav-link flex min-h-[48px] items-center px-3 text-zinc-200 transition-colors hover:text-brand-soft"
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/work" onClick={closeMenu} className="flex min-h-[48px] items-center px-3 text-sm font-medium text-zinc-200 transition-colors hover:text-brand-soft">
+              <Link href="/work" onClick={closeMenu} className="nav-link flex min-h-[48px] items-center px-3 text-zinc-200 transition-colors hover:text-brand-soft">
                 All Work
               </Link>
             </li>
             <li>
-              <Link href="/github" onClick={closeMenu} className="flex min-h-[48px] items-center px-3 text-sm font-medium text-zinc-200 transition-colors hover:text-brand-soft">
+              <Link href="/github" onClick={closeMenu} className="nav-link flex min-h-[48px] items-center px-3 text-zinc-200 transition-colors hover:text-brand-soft">
                 GitHub
               </Link>
             </li>

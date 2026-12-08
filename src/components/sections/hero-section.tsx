@@ -43,10 +43,10 @@ function SystemsDiagram() {
 export function HeroSection() {
   return (
     <section id="home" aria-labelledby="hero-title" className="hero-section">
-      <div className="container-page py-12 sm:py-16 lg:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+      <div className="container-hero py-12 sm:py-16 lg:py-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
           <div className="min-w-0">
-            <h1 id="hero-title" className="font-display text-balance text-[clamp(4rem,8vw,7rem)] leading-[0.9] tracking-[-0.035em] text-white">
+            <h1 id="hero-title" className="font-display text-balance text-[clamp(4rem,7.3vw,6.5rem)] leading-[0.9] tracking-[-0.035em] text-white">
               <span className="block">Mohammad</span>
               <span className="block text-brand-soft">Adnan.</span>
             </h1>

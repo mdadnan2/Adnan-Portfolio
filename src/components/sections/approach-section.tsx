@@ -26,8 +26,8 @@ export function ApproachSection() {
               <article key={item.title} className="grid gap-x-4 border-t border-white/15 py-5 sm:grid-cols-[1.75rem_1fr]">
                 <Icon className="mt-1 h-5 w-5 text-brand" aria-hidden="true" />
                 <div>
-                  <h3 className="text-base font-semibold text-white">{item.title}</h3>
-                  <p className="mt-2 max-w-[65ch] text-sm leading-6 text-zinc-300">{item.description}</p>
+                  <h3 className="font-semibold text-white">{item.title}</h3>
+                  <p className="card-description mt-2 max-w-[65ch] text-sm leading-6 text-zinc-300">{item.description}</p>
                 </div>
               </article>
             );
