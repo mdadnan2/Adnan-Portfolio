@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Globe, Github } from "lucide-react";
+import { ArrowRight, FileJson, Globe, Github } from "lucide-react";
 import {
   clientProjects,
   companyProjects,
@@ -10,6 +10,7 @@ import {
 } from "@/data/portfolio";
 import { Footer } from "@/components/sections/footer";
 import { Navigation } from "@/components/sections/navigation";
+import { ProjectCategory } from "@/components/project-category";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -61,7 +62,7 @@ function ProjectGroup({
                   <Link href={`/work/${project.slug}`} className="transition-colors hover:text-brand-soft">{project.title}</Link>
                 </h3>
                 <p className="mt-1 text-sm text-zinc-400">{project.subtitle}</p>
-                <p className="mt-2 text-xs leading-5 text-zinc-500">{project.category}</p>
+                <ProjectCategory category={project.category} />
               </div>
 
               <div className="min-w-0 sm:-translate-y-0.5">
@@ -85,7 +86,7 @@ function ProjectGroup({
                   ) : null}
                   {project.apiDocs ? (
                     <a href={project.apiDocs} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-brand-soft" aria-label={`${project.title} API documentation (opens in a new tab)`}>
-                      API docs <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <FileJson className="h-4 w-4" aria-hidden="true" /> API Docs
                     </a>
                   ) : null}
                 </div>
@@ -114,8 +115,8 @@ export default function WorkPage() {
           </div>
 
           <ProjectGroup id="company" title="Company projects" compactIntro projects={companyProjects} />
-          <ProjectGroup id="personal" title="Personal projects" description="Independent applications for meal operations, appointment scheduling, and business lead discovery." projects={personalProjects} />
-          <ProjectGroup id="client" title="Client projects" description="Web applications and administration workflows built for specific client needs." projects={clientProjects} />
+          <ProjectGroup id="personal" title="Personal projects" projects={personalProjects} />
+          <ProjectGroup id="client" title="Client projects" projects={clientProjects} />
 
           <div className="mt-10 border-t border-white/15 pt-5">
             <Link href={personalInfo.social.github} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-brand-soft">

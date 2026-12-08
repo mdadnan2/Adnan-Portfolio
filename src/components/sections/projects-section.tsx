@@ -3,6 +3,7 @@ import { ArrowRight, Globe, Github } from "lucide-react";
 import { featuredProjects } from "@/data/portfolio";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { ProjectCategory } from "@/components/project-category";
 
 export function ProjectsSection() {
   return (
@@ -34,7 +35,7 @@ export function ProjectsSection() {
                     </Link>
                   </h3>
                   <p className="mt-1 text-sm text-zinc-400">{project.subtitle}</p>
-                  <p className="mt-2 text-xs leading-5 text-zinc-500">{project.category}</p>
+                  <ProjectCategory category={project.category} />
                 </div>
 
                 <div className="min-w-0 sm:pt-0.5">
