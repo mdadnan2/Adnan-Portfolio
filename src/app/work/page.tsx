@@ -53,19 +53,19 @@ function ProjectGroup({
       <ol aria-label={`${title} projects`}>
         {projects.map((project, index) => (
           <li key={project.slug}>
-            <article className="grid gap-x-6 gap-y-3 border-b border-white/15 py-6 sm:grid-cols-[3.5rem_minmax(0,0.85fr)_minmax(0,1.15fr)] sm:gap-x-8 sm:py-7">
-              <p className="font-mono text-xs tabular-nums text-brand-soft sm:pt-1">{String(index + 1).padStart(2, "0")}</p>
+            <article className="grid grid-cols-1 items-start gap-x-6 gap-y-3 border-b border-white/15 py-6 sm:grid-cols-[3.5rem_minmax(0,0.85fr)_minmax(0,1.15fr)] sm:gap-x-8 sm:py-7">
+              <p className="min-w-0 font-mono text-xs tabular-nums text-brand-soft sm:pt-0.5">{String(index + 1).padStart(2, "0")}</p>
 
               <div className="min-w-0">
-                <h3 className="mt-2 text-lg font-semibold leading-tight text-white sm:text-xl">
+                <h3 className="text-lg font-semibold leading-tight text-white sm:text-xl">
                   <Link href={`/work/${project.slug}`} className="transition-colors hover:text-brand-soft">{project.title}</Link>
                 </h3>
                 <p className="mt-1 text-sm text-zinc-400">{project.subtitle}</p>
                 <p className="mt-2 text-xs leading-5 text-zinc-500">{project.category}</p>
               </div>
 
-              <div className="min-w-0">
-                <p className="max-w-[68ch] text-sm leading-6 text-zinc-300">{project.summary}</p>
+              <div className="min-w-0 sm:-translate-y-0.5">
+                <p className="min-w-0 text-sm leading-6 text-zinc-300">{project.summary}</p>
                 <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5" aria-label={`${project.title} technologies`}>
                   {project.tech.map((technology) => <li key={technology} className="tech-label">{technology}</li>)}
                 </ul>
