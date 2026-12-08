@@ -4,7 +4,6 @@ import { ArrowRight, FileJson, Globe, Github } from "lucide-react";
 import {
   clientProjects,
   companyProjects,
-  personalInfo,
   personalProjects,
   type Project,
 } from "@/data/portfolio";
@@ -46,7 +45,7 @@ function ProjectGroup({
 
   return (
     <section className={compactIntro ? "mt-11 sm:mt-[52px]" : "mt-12 sm:mt-16"} aria-labelledby={`${id}-title`}>
-      <div className={description ? "grid gap-3 border-b border-white/15 pb-5 sm:grid-cols-[0.75fr_1.25fr] sm:items-end sm:gap-10" : "border-b border-white/15 pb-5"}>
+      <div className={description ? "grid gap-3 border-b border-white/15 pb-5 sm:grid-cols-[0.75fr_1.25fr] sm:items-end sm:gap-10" : "border-b border-white/15 pb-8"}>
         <h2 id={`${id}-title`} className="heading-md">{title}</h2>
         {description ? <p className="max-w-[68ch] text-sm leading-6 text-zinc-400">{description}</p> : null}
       </div>
@@ -54,7 +53,7 @@ function ProjectGroup({
       <ol aria-label={`${title} projects`}>
         {projects.map((project, index) => (
           <li key={project.slug}>
-            <article className="grid grid-cols-1 items-start gap-x-6 gap-y-3 border-b border-white/15 py-6 sm:grid-cols-[3.5rem_minmax(0,0.85fr)_minmax(0,1.15fr)] sm:gap-x-8 sm:py-7">
+            <article className={`grid grid-cols-[2rem_minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-x-2 gap-y-3 py-6 sm:grid-cols-[3.5rem_minmax(0,0.85fr)_minmax(0,1.15fr)] sm:gap-x-8 sm:py-7 ${id === "client" && index === projects.length - 1 ? "" : "border-b border-white/15"}`}>
               <p className="min-w-0 font-mono text-xs tabular-nums text-brand-soft sm:pt-0.5">{String(index + 1).padStart(2, "0")}</p>
 
               <div className="min-w-0">
@@ -118,12 +117,6 @@ export default function WorkPage() {
           <ProjectGroup id="personal" title="Personal projects" projects={personalProjects} />
           <ProjectGroup id="client" title="Client projects" projects={clientProjects} />
 
-          <div className="mt-10 border-t border-white/15 pt-5">
-            <Link href={personalInfo.social.github} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-brand-soft">
-              More public repositories <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </Link>
-          </div>
         </div>
       </main>
       <Footer />
