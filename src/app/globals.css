@@ -224,6 +224,14 @@
 .nav-link {
   font-size: 0.8125rem;
   font-weight: 600;
+  border-radius: 4px;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  background-color: rgb(var(--accent) / 0.12);
+  color: rgb(var(--accent-strong));
 }
 
 @media (min-width: 1024px) {
