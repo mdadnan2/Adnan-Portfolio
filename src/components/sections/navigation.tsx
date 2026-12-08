@@ -40,16 +40,16 @@ export function Navigation() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-background">
       <nav aria-label="Primary" className="container-hero">
-        <div className="flex h-16 items-center justify-between gap-4 sm:h-20 lg:h-24">
+        <div className="flex h-16 items-center justify-between gap-4 sm:h-20 lg:h-[72px]">
           <Link
             href="/"
-            className="nav-brand flex min-h-[44px] shrink-0 items-center rounded-sm tracking-tight text-white"
+            className="nav-brand flex min-h-[44px] shrink-0 items-center rounded-sm text-white"
             aria-label="Mohammad Adnan — home"
           >
             Mohammad Adnan
           </Link>
 
-          <div className="hidden items-center gap-1 lg:flex">
+          <div className="desktop-nav-links hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.label}

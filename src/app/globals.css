@@ -184,29 +184,8 @@
     font: 500 12px var(--font-inter), system-ui, sans-serif;
   }
 
-  .theme-menu {
-    @apply relative;
-  }
-
-  .theme-menu-trigger {
-    @apply grid h-11 w-11 cursor-pointer list-none place-items-center rounded-sm border border-white/15 text-white transition-colors hover:border-brand/60 hover:text-brand-soft;
-  }
-
-  .theme-menu-trigger::-webkit-details-marker {
-    display: none;
-  }
-
-  .theme-menu-panel {
-    @apply absolute right-0 top-[calc(100%+0.75rem)] z-[60] w-48 rounded-md border border-white/15 bg-surface p-2;
-    box-shadow: 0 14px 32px rgb(0 0 0 / 0.18);
-  }
-
-  .theme-menu-label {
-    @apply px-3 pb-2 pt-1 text-xs font-medium text-zinc-500;
-  }
-
-  .theme-menu-option {
-    @apply flex min-h-10 w-full items-center gap-3 rounded-sm px-3 text-left text-sm text-zinc-300 transition-colors hover:bg-white/5 hover:text-white;
+  .theme-toggle {
+    @apply grid h-9 w-9 shrink-0 place-items-center rounded-sm border border-white/15 text-white transition-colors hover:border-brand/60 hover:text-brand-soft;
   }
 }
 
@@ -238,13 +217,23 @@
 }
 
 .nav-brand {
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .nav-link {
-  font-size: clamp(0.9375rem, 1.0625vw, 1.0625rem);
+  font-size: 0.8125rem;
   font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .desktop-nav-links {
+    transform: translateX(6px);
+  }
+
+  .desktop-nav-links .nav-link {
+    padding-inline: 15px;
+  }
 }
 
 h3 {
@@ -265,10 +254,6 @@ h3 {
 .btn-secondary,
 .btn-hero-primary,
 .btn-hero-secondary,
-.theme-menu-option {
-  font-size: 1rem;
-}
-
 .heading-lg {
   line-height: 1.08;
 }
