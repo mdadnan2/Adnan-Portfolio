@@ -39,7 +39,7 @@ export function ThemeSwitcher() {
 
   const activeMode = mode ?? "dark";
   const effectiveTheme = getEffectiveTheme(activeMode);
-  const ActiveIcon = effectiveTheme === "dark" ? Moon : Sun;
+  const ActiveIcon = effectiveTheme === "dark" ? Sun : Moon;
 
   function toggleTheme() {
     const nextMode = effectiveTheme === "dark" ? "light" : "dark";

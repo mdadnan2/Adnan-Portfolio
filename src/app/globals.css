@@ -185,7 +185,7 @@
   }
 
   .theme-toggle {
-    @apply grid h-9 w-9 shrink-0 place-items-center rounded-sm border border-white/15 text-white transition-colors hover:border-brand/60 hover:text-brand-soft;
+    @apply grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/15 text-white transition-colors hover:border-brand/60 hover:text-brand-soft;
   }
 }
 
