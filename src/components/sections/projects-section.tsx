@@ -4,12 +4,6 @@ import { featuredProjects } from "@/data/portfolio";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 
-const ownershipLabels = {
-  company: "Company",
-  personal: "Personal",
-  client: "Client",
-} as const;
-
 export function ProjectsSection() {
   return (
     <section id="work" aria-labelledby="work-title" className="work-section border-y border-white/10">
@@ -19,6 +13,9 @@ export function ProjectsSection() {
             id="work-title"
             title="Selected systems, built for real workflows."
             description="A closer look at the product problems, engineering scope, and technologies behind my work."
+            className="max-w-none"
+            titleClassName="text-[32px] leading-[0.98] tracking-[-0.035em] sm:text-[44px] md:text-[52px]"
+            descriptionClassName="mt-5 max-w-[68ch] text-wrap text-sm leading-6 text-zinc-300 sm:text-base sm:leading-7"
           />
         </Reveal>
 
@@ -31,15 +28,13 @@ export function ProjectsSection() {
                 </p>
 
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-zinc-500">
-                    {ownershipLabels[project.ownership]} project <span aria-hidden="true">·</span> {project.category}
-                  </p>
-                  <h3 className="mt-2 font-semibold leading-tight text-white">
+                  <h3 className="text-lg font-semibold leading-tight text-white sm:text-xl">
                     <Link href={`/work/${project.slug}`} className="transition-colors hover:text-brand-soft">
                       {project.title}
                     </Link>
                   </h3>
                   <p className="mt-1 text-sm text-zinc-400">{project.subtitle}</p>
+                  <p className="mt-2 text-xs leading-5 text-zinc-500">{project.category}</p>
                 </div>
 
                 <div className="min-w-0 sm:pt-0.5">

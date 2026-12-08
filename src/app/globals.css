@@ -276,6 +276,10 @@
   font-size: clamp(2rem, 3vw, 3rem);
 }
 
+#work-title {
+  line-height: 0.98;
+}
+
 .hero-section dl {
   font-size: clamp(0.9375rem, 1.125vw, 1.125rem);
 }

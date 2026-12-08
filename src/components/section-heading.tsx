@@ -6,6 +6,8 @@ type SectionHeadingProps = {
   description?: string;
   align?: "left" | "center";
   className?: string;
+  titleClassName?: string;
+  descriptionClassName?: string;
 };
 
 export function SectionHeading({
@@ -14,6 +16,8 @@ export function SectionHeading({
   description,
   align = "left",
   className,
+  titleClassName,
+  descriptionClassName,
 }: SectionHeadingProps) {
   return (
     <div
@@ -23,11 +27,11 @@ export function SectionHeading({
         className
       )}
     >
-      <h2 id={id} className="heading-lg text-balance">
+      <h2 id={id} className={cn("heading-lg text-balance", titleClassName)}>
         {title}
       </h2>
       {description ? (
-        <p className="body-muted mt-4 text-balance">{description}</p>
+        <p className={cn("body-muted mt-4 text-balance", descriptionClassName)}>{description}</p>
       ) : null}
     </div>
   );
