@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Download, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, Check, Download, Github, Linkedin, Mail } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
 
 const socials = [
@@ -67,7 +67,7 @@ export function HeroSection() {
               </div>
             </dl>
 
-            <div className="mt-7 flex flex-wrap gap-[18px]">
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/#work" className="btn-hero-primary">
                 Explore selected work
                 <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
@@ -78,7 +78,7 @@ export function HeroSection() {
               </a>
             </div>
 
-            <ul aria-label="Contact and social links" className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+            <ul aria-label="Contact and social links" className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
               {socials.map(({ label, href, Icon, external }) => (
                 <li key={label}>
                   <a
@@ -89,7 +89,6 @@ export function HeroSection() {
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                     {label}
-                    {external ? <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /> : null}
                     {external ? <span className="sr-only">(opens in a new tab)</span> : null}
                   </a>
                 </li>
@@ -101,9 +100,6 @@ export function HeroSection() {
             <FocusTerminal />
           </div>
         </div>
-        <Link href="/#work" className="mt-10 hidden w-fit items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-brand-soft lg:inline-flex">
-          Scroll to selected work <ArrowRight className="h-4 w-4 rotate-90" aria-hidden="true" />
-        </Link>
       </div>
     </section>
   );

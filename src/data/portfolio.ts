@@ -194,7 +194,6 @@ export const projects: Project[] = [
       caption: "MediConnect — public booking and administrator payment verification.",
     },
     tags: ["Service Booking", "UPI Verification", "Admin Operations"],
-    repo: "https://github.com/mdadnan2/Pune-Caring-Hands",
   },
   {
     slug: "labnexa",

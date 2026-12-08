@@ -25,7 +25,7 @@ export function ProjectsSection() {
         <div className="mt-10">
           {featuredProjects.map((project, index) => (
             <Reveal key={project.slug}>
-              <article className="project-row group grid gap-x-8 gap-y-4 border-t border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,0.9fr)_minmax(0,1.1fr)] sm:py-8 lg:gap-x-12">
+              <article className={`project-row group grid gap-x-8 gap-y-4 border-t border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,0.9fr)_minmax(0,1.1fr)] sm:py-8 lg:gap-x-12 ${index === featuredProjects.length - 1 ? "last-project-row" : ""}`}>
                 <p className="font-mono text-xs tabular-nums text-brand-soft sm:pt-1">
                   {String(index + 1).padStart(2, "0")} / {String(featuredProjects.length).padStart(2, "0")}
                 </p>
@@ -70,8 +70,8 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        <div className="mt-6 flex justify-end">
-          <Link href="/work" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-soft underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current">
+        <div className="mt-2 flex justify-end">
+          <Link href="/work" className="inline-flex min-h-[44px] items-center gap-0.5 text-sm font-semibold text-brand-soft underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current">
             See all projects <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
