@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { ArrowRight, Globe, Github } from "lucide-react";
 import { featuredProjects } from "@/data/portfolio";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
@@ -55,12 +55,12 @@ export function ProjectsSection() {
                     </Link>
                     {project.repo ? (
                       <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-brand-soft" aria-label={`${project.title} source on GitHub (opens in a new tab)`}>
-                        <Github className="h-4 w-4" aria-hidden="true" /> Source <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Github className="h-4 w-4" aria-hidden="true" /> Source
                       </a>
                     ) : null}
                     {project.demo ? (
-                      <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-brand-soft" aria-label={`${project.title} live demo (opens in a new tab)`}>
-                        Demo <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-brand-soft" aria-label={`${project.title} live preview (opens in a new tab)`}>
+                        <Globe className="h-4 w-4" aria-hidden="true" /> Live Preview
                       </a>
                     ) : null}
                   </div>

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
-  ArrowUpRight,
   ArrowRight,
   Check,
   Download,
@@ -146,7 +145,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
                       >
                         <Github className="h-4 w-4" aria-hidden="true" />
                         View Source
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     ) : null}
                     {project.demo ? (
@@ -154,11 +152,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
                         href={project.demo}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`View Live Demo for ${project.title} (opens in a new tab)`}
+                        aria-label={`View Live Preview for ${project.title} (opens in a new tab)`}
                         className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
                       >
                         <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                        Live Demo
+                        Live Preview
                       </a>
                     ) : null}
                     {project.apiDocs ? (
