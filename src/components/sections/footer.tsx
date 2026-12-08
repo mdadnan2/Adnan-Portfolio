@@ -16,7 +16,7 @@ const footerLinks = [
 export function Footer() {
   return (
     <footer className="border-t border-white/10">
-      <div className="container-page py-9 sm:py-11">
+      <div className="site-container py-9 sm:py-11">
         <div className="grid gap-9 md:grid-cols-[1fr_1.2fr_1fr] md:gap-8">
           <div>
             <Link href="/" className="font-display text-2xl text-white">Mohammad Adnan</Link>

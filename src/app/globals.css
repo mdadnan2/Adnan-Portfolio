@@ -89,19 +89,28 @@
 }
 
 @layer components {
-  .container-hero {
-    width: min(90rem, calc(100% - 2.5rem));
+  .site-container {
+    --site-gutter: 16px;
+    width: min(90rem, calc(100% - var(--site-gutter) - var(--site-gutter)));
     margin-inline: auto;
   }
 
-  @media (min-width: 640px) {
-    .container-hero {
-      width: min(90rem, calc(100% - clamp(4rem, 10vw, 9rem)));
+  @media (min-width: 480px) {
+    .site-container {
+      --site-gutter: 20px;
     }
   }
 
-  .container-page {
-    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  @media (min-width: 768px) {
+    .site-container {
+      --site-gutter: 40px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .site-container {
+      --site-gutter: 80px;
+    }
   }
 
   .section-pad {

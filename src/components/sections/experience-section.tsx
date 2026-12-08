@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/section-heading";
 export function ExperienceSection() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="section-pad border-t border-white/10">
-      <div className="container-page">
+      <div className="site-container">
         <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
           <div>
             <div className="lg:sticky lg:top-28">

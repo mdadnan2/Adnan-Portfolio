@@ -14,7 +14,7 @@ const icons = {
 export function CapabilitiesSection() {
   return (
     <section id="capabilities" aria-labelledby="capabilities-title" className="section-pad">
-      <div className="container-page">
+      <div className="site-container">
         <SectionHeading
           id="capabilities-title"
           title="Technical focus"

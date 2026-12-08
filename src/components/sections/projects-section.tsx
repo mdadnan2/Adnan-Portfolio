@@ -13,7 +13,7 @@ const ownershipLabels = {
 export function ProjectsSection() {
   return (
     <section id="work" aria-labelledby="work-title" className="work-section border-y border-white/10">
-      <div className="container-page pb-12 pt-16 sm:pb-14 sm:pt-20 lg:pb-16 lg:pt-24">
+      <div className="site-container pb-12 pt-16 sm:pb-14 sm:pt-20 lg:pb-16 lg:pt-24">
         <Reveal>
           <SectionHeading
             id="work-title"

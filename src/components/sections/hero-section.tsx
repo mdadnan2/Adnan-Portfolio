@@ -44,7 +44,7 @@ function FocusTerminal() {
 export function HeroSection() {
   return (
     <section id="home" aria-labelledby="hero-title" className="hero-section">
-      <div className="container-hero pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-[68px] lg:pb-20">
+      <div className="site-container pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-[68px] lg:pb-20">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
           <div className="min-w-0">
             <h1 id="hero-title" className="font-display text-balance text-[clamp(4rem,7.3vw,6.5rem)] leading-[0.9] tracking-[-0.035em] text-white">

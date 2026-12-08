@@ -39,7 +39,7 @@ export function Navigation() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-background">
-      <nav aria-label="Primary" className="container-hero">
+      <nav aria-label="Primary" className="site-container">
         <div className="flex h-16 items-center justify-between gap-4 sm:h-20 lg:h-[72px]">
           <Link
             href="/"

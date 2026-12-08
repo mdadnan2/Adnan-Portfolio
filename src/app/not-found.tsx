@@ -13,7 +13,7 @@ export default function NotFound() {
   return (
     <>
       <Navigation />
-      <main id="main" className="container-page flex min-h-[70vh] flex-col items-center justify-center py-20 text-center">
+      <main id="main" className="site-container flex min-h-[70vh] flex-col items-center justify-center py-20 text-center">
         <p className="font-mono text-sm uppercase tracking-[0.24em] text-brand-soft">
           404
         </p>

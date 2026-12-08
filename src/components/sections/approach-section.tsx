@@ -12,7 +12,7 @@ const icons = {
 export function ApproachSection() {
   return (
     <section id="approach" aria-labelledby="approach-title" className="section-pad border-t border-white/10">
-      <div className="container-page">
+      <div className="site-container">
         <SectionHeading
           id="approach-title"
           title="Engineering approach"

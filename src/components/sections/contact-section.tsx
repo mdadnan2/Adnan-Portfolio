@@ -4,7 +4,7 @@ import { personalInfo } from "@/data/portfolio";
 export function ContactSection() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-white/10 py-12 sm:py-14 lg:py-16">
-      <div className="container-page grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-end lg:gap-16">
+      <div className="site-container grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-end lg:gap-16">
         <div>
           <h2 id="contact-title" className="font-display text-balance leading-[1.05] tracking-[-0.03em] text-white">
             Have a thoughtful problem to solve?

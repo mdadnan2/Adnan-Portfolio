@@ -103,7 +103,7 @@ export default function WorkPage() {
     <>
       <Navigation />
       <main id="main">
-        <div className="container-page pb-16 pt-14 sm:pb-20 sm:pt-20">
+        <div className="site-container pb-16 pt-14 sm:pb-20 sm:pt-20">
           <div>
             <h1 className="font-display text-[32px] font-normal leading-[0.98] tracking-[-0.035em] text-white sm:text-[44px] md:text-[52px]">
               Systems in production. Problems solved.

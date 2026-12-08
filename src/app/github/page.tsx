@@ -27,7 +27,7 @@ export default function GithubPage() {
     <>
       <Navigation />
       <main id="main">
-        <div className="container-page pb-16 pt-14 sm:pb-20 sm:pt-20">
+        <div className="site-container pb-16 pt-14 sm:pb-20 sm:pt-20">
           <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
             <div className="max-w-3xl">
               <h1 className="heading-xl">GitHub</h1>

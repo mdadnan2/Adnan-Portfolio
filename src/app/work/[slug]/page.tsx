@@ -110,7 +110,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         />
 
         <article>
-          <div className="container-page pt-10 sm:pt-14">
+          <div className="site-container pt-10 sm:pt-14">
             <Link
               href="/work"
               className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-brand-soft"
@@ -214,7 +214,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </figure>
           </div>
 
-          <div className="container-page grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16 lg:py-20">
+          <div className="site-container grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16 lg:py-20">
             <div className="min-w-0">
               <Reveal>
                 <section id="problem" aria-labelledby="problem-title">
@@ -421,7 +421,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
           <nav
             aria-label="Project navigation"
-            className="container-page grid gap-3 border-t border-white/[0.06] py-10 sm:grid-cols-2"
+            className="site-container grid gap-3 border-t border-white/[0.06] py-10 sm:grid-cols-2"
           >
             <Link
               href={`/work/${previousProject.slug}`}
@@ -449,7 +449,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </Link>
           </nav>
 
-          <div className="container-page pb-16">
+          <div className="site-container pb-16">
             <div className="flex flex-col items-center justify-between gap-4 rounded-xl border border-white/10 bg-ink-card/60 p-6 text-center sm:flex-row sm:text-left">
               <div>
                 <p className="text-base font-semibold text-white">
