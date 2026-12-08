@@ -51,7 +51,7 @@ export function HeroSection() {
               <span className="block">Mohammad</span>
               <span className="block text-brand-soft">Adnan.</span>
             </h1>
-            <p className="mt-6 text-lg font-medium text-zinc-200 sm:text-xl">Full-Stack Developer</p>
+            <p className="hero-role-badge mt-5">Full-Stack Developer</p>
             <p className="mt-3 max-w-[36rem] text-base leading-7 text-zinc-300 sm:text-lg sm:leading-8">
               {personalInfo.tagline}
             </p>
