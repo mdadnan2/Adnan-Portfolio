@@ -142,11 +142,11 @@
   }
 
   .btn-hero-primary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-brand px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-3 py-2.5 text-[13px] font-semibold text-ink transition-colors hover:bg-brand-soft sm:min-h-12 sm:px-3.5;
   }
 
   .btn-hero-secondary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-white/20 bg-transparent px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-brand hover:text-brand-soft;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/20 bg-transparent px-3 py-2.5 text-[13px] font-semibold text-white transition-colors hover:border-brand hover:text-brand-soft sm:min-h-12 sm:px-3.5;
   }
 
   .link-arrow {
@@ -312,11 +312,6 @@ h3 {
   line-height: 1.5rem;
 }
 
-.btn,
-.btn-primary,
-.btn-secondary,
-.btn-hero-primary,
-.btn-hero-secondary,
 .heading-lg {
   line-height: 1.08;
 }

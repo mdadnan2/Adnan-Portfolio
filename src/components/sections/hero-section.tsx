@@ -67,13 +67,13 @@ export function HeroSection() {
               </div>
             </dl>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-[18px]">
               <Link href="/#work" className="btn-hero-primary">
                 Explore selected work
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
               </Link>
               <a href={personalInfo.resumeUrl} download className="btn-hero-secondary">
-                <Download className="h-4 w-4" aria-hidden="true" />
+                <Download className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                 Resume
               </a>
             </div>
