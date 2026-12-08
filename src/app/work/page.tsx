@@ -28,30 +28,26 @@ export const metadata: Metadata = {
   },
 };
 
-const ownershipLabel = {
-  company: "Company",
-  personal: "Personal",
-  client: "Client",
-} as const;
-
 function ProjectGroup({
   title,
   id,
   description,
+  compactIntro = false,
   projects,
 }: {
   title: string;
   id: string;
-  description: string;
+  description?: string;
+  compactIntro?: boolean;
   projects: Project[];
 }) {
   if (!projects.length) return null;
 
   return (
-    <section className="mt-12 sm:mt-16" aria-labelledby={`${id}-title`}>
-      <div className="grid gap-3 border-b border-white/15 pb-5 sm:grid-cols-[0.75fr_1.25fr] sm:items-end sm:gap-10">
+    <section className={compactIntro ? "mt-11 sm:mt-[52px]" : "mt-12 sm:mt-16"} aria-labelledby={`${id}-title`}>
+      <div className={description ? "grid gap-3 border-b border-white/15 pb-5 sm:grid-cols-[0.75fr_1.25fr] sm:items-end sm:gap-10" : "border-b border-white/15 pb-5"}>
         <h2 id={`${id}-title`} className="heading-md">{title}</h2>
-        <p className="max-w-[68ch] text-sm leading-6 text-zinc-400">{description}</p>
+        {description ? <p className="max-w-[68ch] text-sm leading-6 text-zinc-400">{description}</p> : null}
       </div>
 
       <ol aria-label={`${title} projects`}>
@@ -61,7 +57,6 @@ function ProjectGroup({
               <p className="font-mono text-xs tabular-nums text-brand-soft sm:pt-1">{String(index + 1).padStart(2, "0")}</p>
 
               <div className="min-w-0">
-                <p className="text-xs text-zinc-500">{ownershipLabel[project.ownership]} project{project.year ? ` · ${project.year}` : ""}</p>
                 <h3 className="mt-2 text-lg font-semibold leading-tight text-white sm:text-xl">
                   <Link href={`/work/${project.slug}`} className="transition-colors hover:text-brand-soft">{project.title}</Link>
                 </h3>
@@ -109,19 +104,16 @@ export default function WorkPage() {
       <Navigation />
       <main id="main">
         <div className="container-page pb-16 pt-14 sm:pb-20 sm:pt-20">
-          <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
-            <div className="max-w-3xl">
-              <h1 className="heading-xl">Work</h1>
-              <p className="mt-5 max-w-[68ch] text-base leading-7 text-zinc-300 sm:text-lg">
-                Company, personal, and client projects with their product context, implementation details, and engineering decisions.
-              </p>
-            </div>
-            <p className="text-sm text-zinc-500">
-              {companyProjects.length} company <span aria-hidden="true">·</span> {personalProjects.length} personal <span aria-hidden="true">·</span> {clientProjects.length} client
+          <div>
+            <h1 className="font-display text-[32px] font-normal leading-[0.98] tracking-[-0.035em] text-white sm:text-[44px] md:text-[52px]">
+              Systems in production. Problems solved.
+            </h1>
+            <p className="mt-5 max-w-[68ch] text-sm leading-6 text-zinc-300 sm:text-base sm:leading-7">
+              A selection of current and past work, with the engineering scope, technologies, and contribution behind each system.
             </p>
           </div>
 
-          <ProjectGroup id="company" title="Company projects" description="Healthcare and document intelligence work, presented with the scope and implementation details that can be verified." projects={companyProjects} />
+          <ProjectGroup id="company" title="Company projects" compactIntro projects={companyProjects} />
           <ProjectGroup id="personal" title="Personal projects" description="Independent applications for meal operations, appointment scheduling, and business lead discovery." projects={personalProjects} />
           <ProjectGroup id="client" title="Client projects" description="Web applications and administration workflows built for specific client needs." projects={clientProjects} />
 
