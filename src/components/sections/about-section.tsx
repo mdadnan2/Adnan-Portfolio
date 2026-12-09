@@ -1,21 +1,64 @@
 import { ArrowUpRight, Download } from "lucide-react";
 import { about, certifications, education, personalInfo } from "@/data/portfolio";
-import { SectionHeading } from "@/components/section-heading";
+
+const biographyEmphasis = [
+  "database design",
+  "source material",
+];
+
+function renderBiography(paragraph: string) {
+  const match = biographyEmphasis
+    .map((phrase) => ({ phrase, index: paragraph.indexOf(phrase) }))
+    .filter(({ index }) => index >= 0)
+    .sort((a, b) => a.index - b.index)[0];
+
+  if (!match) return paragraph;
+
+  return (
+    <>
+      {paragraph.slice(0, match.index)}
+      <span className="text-brand-soft">{match.phrase}</span>
+      {paragraph.slice(match.index + match.phrase.length)}
+    </>
+  );
+}
+
+const personalFacts = [
+  { value: "3+ Years", label: "Engineering experience" },
+  { value: "Pune, India", label: "Based in" },
+  { value: "Full-Stack", label: "Engineering focus" },
+] as const;
 
 export function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-title" className="section-pad border-t border-white/10">
       <div className="site-container">
-        <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-          <SectionHeading id="about-title" title="About me" description={about.headline} />
+        <div className="grid gap-8 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] md:gap-10 lg:gap-16">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-soft">The person behind the code</p>
+            <h2 id="about-title" className="heading-lg mt-3 text-balance">About me</h2>
+            <p className="body-muted mt-4 max-w-[38ch] text-lg leading-8 text-zinc-200">{about.headline}</p>
+          </div>
           <div className="max-w-[68ch]">
-            <div className="space-y-4">
+            <div className="space-y-5">
               {about.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="text-base leading-7 text-zinc-300">{paragraph}</p>
+                <p key={paragraph} className="text-base leading-8 text-zinc-300">
+                  {renderBiography(paragraph)}
+                </p>
               ))}
             </div>
-            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
-              <a href={personalInfo.resumeUrl} download className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-soft underline underline-offset-4 transition-colors hover:text-white">
+
+            <dl className="mt-7 grid grid-cols-1 divide-y divide-white/15 border-y border-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {personalFacts.map((fact) => (
+                <div key={fact.label} className="min-w-0 py-3 sm:px-4 sm:first:pl-0 sm:last:pr-0">
+                  <dt className="text-base font-semibold text-white">{fact.value}</dt>
+                  <dd className="mt-1 text-sm leading-5 text-zinc-400">{fact.label}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a href={personalInfo.resumeUrl} download className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-brand px-4 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft focus-visible:outline-offset-4">
                 <Download className="h-4 w-4" aria-hidden="true" /> Download resume
               </a>
               <a href={personalInfo.social.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-zinc-300 underline decoration-transparent underline-offset-4 transition-colors hover:text-brand-soft hover:decoration-current">

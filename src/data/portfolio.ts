@@ -809,9 +809,9 @@ export const certifications = [
 ] as const;
 
 export const about = {
-  headline: "I’m drawn to the work behind useful software.",
+  headline: "I’m a Full-Stack Developer who likes following a feature from the interface to the data and rules behind it.",
   paragraphs: [
-    "I enjoy tracing a real workflow through its edge cases: who can do what, what happens when availability changes, and where an answer gets its information. Those questions are what make full-stack work rewarding to me.",
-    "I’m especially interested in products where thoughtful backend decisions improve everyday use, and in applying AI when its answers can be grounded in reliable information.",
+    "I build full-stack product features and backend APIs with Node.js, Express, and NestJS. I care about how API contracts, service rules, and database design fit together, and how those decisions carry through to the user-facing workflow.",
+    "Across appointment and document projects, I’ve worked through access rules, data consistency, and retrieval behavior. For practical AI and RAG systems, I focus on finding relevant source material, grounding answers in it, and handling cases where the evidence is limited.",
   ],
 };
