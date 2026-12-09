@@ -1,11 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
 
 type ThemeMode = "light" | "dark" | "system";
 
 const THEME_STORAGE_KEY = "adnan-portfolio-theme";
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (update: () => void) => {
+    finished: Promise<void>;
+  };
+};
 
 function getEffectiveTheme(mode: ThemeMode): "light" | "dark" {
   if (mode !== "system") return mode;
@@ -41,11 +48,42 @@ export function ThemeSwitcher() {
   const effectiveTheme = getEffectiveTheme(activeMode);
   const ActiveIcon = effectiveTheme === "dark" ? Sun : Moon;
 
-  function toggleTheme() {
+  function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
     const nextMode = effectiveTheme === "dark" ? "light" : "dark";
-    window.localStorage.setItem(THEME_STORAGE_KEY, nextMode);
-    setMode(nextMode);
-    applyTheme(nextMode);
+    const root = document.documentElement;
+    const updateTheme = () => {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextMode);
+      flushSync(() => setMode(nextMode));
+      applyTheme(nextMode);
+    };
+    const viewTransitionDocument = document as ViewTransitionDocument;
+    const startViewTransition = viewTransitionDocument.startViewTransition;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!startViewTransition || reduceMotion || !CSS.supports("clip-path", "circle(1px at 0 0)")) {
+      updateTheme();
+      return;
+    }
+
+    const toggleBounds = event.currentTarget.getBoundingClientRect();
+    const originX = toggleBounds.left + toggleBounds.width / 2;
+    const originY = toggleBounds.top + toggleBounds.height / 2;
+    const revealRadius = Math.hypot(
+      Math.max(originX, window.innerWidth - originX),
+      Math.max(originY, window.innerHeight - originY)
+    );
+
+    root.style.setProperty("--theme-reveal-x", `${originX}px`);
+    root.style.setProperty("--theme-reveal-y", `${originY}px`);
+    root.style.setProperty("--theme-reveal-radius", `${revealRadius}px`);
+
+    const transition = startViewTransition.call(viewTransitionDocument, updateTheme);
+    const clearRevealPosition = () => {
+      root.style.removeProperty("--theme-reveal-x");
+      root.style.removeProperty("--theme-reveal-y");
+      root.style.removeProperty("--theme-reveal-radius");
+    };
+    void transition.finished.then(clearRevealPosition, clearRevealPosition);
   }
 
   return (
