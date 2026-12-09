@@ -5,6 +5,7 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --font-display: Georgia, "Times New Roman", serif;
     --background: 21 22 20;
     --surface: 41 41 31;
     --surface-raised: 52 52 41;
@@ -51,7 +52,7 @@
   body {
     background: rgb(var(--background));
     color: rgb(var(--foreground));
-    font-family: var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
     text-rendering: optimizeLegibility;
     caret-color: rgb(var(--accent));
@@ -248,12 +249,12 @@
 
 /* Typography tuned to the reference portfolio while preserving the existing type families. */
 #hero-title {
-  font-size: clamp(3.25rem, 6.5vw, 6.5rem);
-  font-weight: 400;
+  font-size: clamp(3.25rem, 5.5vw, 5.5rem);
+  font-weight: 550;
   line-height: 0.95;
 }
 
-#hero-title + p {
+#hero-title+p {
   display: inline-flex;
   align-items: center;
   border: 1px solid rgb(var(--accent));
@@ -266,7 +267,7 @@
   line-height: 18px;
 }
 
-#hero-title + p + p {
+#hero-title+p+p {
   font-size: clamp(1rem, 1.5vw, 1.5rem);
   font-weight: 400;
   line-height: clamp(1.5rem, 2.25vw, 2.25rem);

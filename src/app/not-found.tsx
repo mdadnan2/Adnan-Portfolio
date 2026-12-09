@@ -14,7 +14,7 @@ export default function NotFound() {
     <>
       <Navigation />
       <main id="main" className="site-container flex min-h-[70vh] flex-col items-center justify-center py-20 text-center">
-        <p className="font-mono text-sm uppercase tracking-[0.24em] text-brand-soft">
+        <p className="font-sans text-sm uppercase tracking-[0.24em] text-brand-soft">
           404
         </p>
         <h1 className="heading-lg mt-4">This page doesn&apos;t exist.</h1>

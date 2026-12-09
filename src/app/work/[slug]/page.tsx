@@ -120,10 +120,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
             <div className="mt-6 grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+                <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                   {ownershipLabels[project.ownership]}
                 </p>
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-brand-soft">
+                <p className="mt-2 font-sans text-[11px] uppercase tracking-[0.18em] text-brand-soft">
                   {project.category}
                 </p>
                 <h1 className="heading-xl mt-3 text-balance">{project.title}</h1>
@@ -172,21 +172,21 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <dl className="grid grid-cols-2 gap-4 rounded-xl border border-white/10 bg-ink-card/60 p-5">
                 {project.role ? (
                   <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">Role</dt>
+                    <dt className="font-sans text-[10px] uppercase tracking-[0.16em] text-zinc-400">Role</dt>
                     <dd className="mt-1 text-sm font-medium text-white">{project.role}</dd>
                   </div>
                 ) : null}
                 {project.year ? (
                   <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">Year</dt>
+                    <dt className="font-sans text-[10px] uppercase tracking-[0.16em] text-zinc-400">Year</dt>
                     <dd className="mt-1 text-sm font-medium text-white">{project.year}</dd>
                   </div>
                 ) : null}
                 <div className="col-span-2">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+                  <dt className="font-sans text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                     Stack
                   </dt>
-                  <dd className="mt-1 font-mono text-[11px] leading-5 text-zinc-300">
+                  <dd className="mt-1 font-sans text-[11px] leading-5 text-zinc-300">
                     {project.tech.join(" · ")}
                   </dd>
                 </div>
@@ -217,7 +217,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <Reveal>
                 <section id="problem" aria-labelledby="problem-title">
                   <h2 id="problem-title" className="heading-md">
-                    <span className="mr-3 font-mono text-sm text-brand-soft">01</span>
+                    <span className="mr-3 font-sans text-sm text-brand-soft">01</span>
                     Problem
                   </h2>
                   <p className="mt-4 body-muted">{project.problem}</p>
@@ -231,7 +231,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   className="mt-12 border-t border-white/[0.06] pt-10"
                 >
                   <h2 id="solution-title" className="heading-md">
-                    <span className="mr-3 font-mono text-sm text-brand-soft">02</span>
+                    <span className="mr-3 font-sans text-sm text-brand-soft">02</span>
                     Solution
                   </h2>
                   <p className="mt-4 body-muted">{project.solution}</p>
@@ -245,7 +245,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   className="mt-12 border-t border-white/[0.06] pt-10"
                 >
                   <h2 id="architecture-title" className="heading-md">
-                    <span className="mr-3 font-mono text-sm text-brand-soft">03</span>
+                    <span className="mr-3 font-sans text-sm text-brand-soft">03</span>
                     Architecture
                   </h2>
                   <p className="mt-4 body-muted">The diagram and notes below describe the main parts of this project and how they support its core workflows.</p>
@@ -276,7 +276,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   className="mt-12 border-t border-white/[0.06] pt-10"
                 >
                   <h2 id="features-title" className="heading-md">
-                    <span className="mr-3 font-mono text-sm text-brand-soft">04</span>
+                    <span className="mr-3 font-sans text-sm text-brand-soft">04</span>
                     Key Features
                   </h2>
                   <ul className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -303,7 +303,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   className="mt-12 border-t border-white/[0.06] pt-10"
                 >
                   <h2 id="challenges-title" className="heading-md">
-                    <span className="mr-3 font-mono text-sm text-brand-soft">05</span>
+                    <span className="mr-3 font-sans text-sm text-brand-soft">05</span>
                     Challenges &amp; Learnings
                   </h2>
                   <div className="mt-5 space-y-4">
@@ -316,7 +316,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                           {item.challenge}
                         </p>
                         <p className="mt-2 text-sm leading-6 text-zinc-400">
-                          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-soft">
+                          <span className="font-sans text-[11px] uppercase tracking-[0.14em] text-brand-soft">
                             Solution
                           </span>{" "}
                           {item.solution}
@@ -349,7 +349,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   className="mt-12 border-t border-white/[0.06] pt-10"
                 >
                   <h2 id="outcome-title" className="heading-md">
-                    <span className="mr-3 font-mono text-sm text-brand-soft">06</span>
+                    <span className="mr-3 font-sans text-sm text-brand-soft">06</span>
                     Outcome &amp; Impact
                   </h2>
                   <ul className="mt-5 space-y-3">
@@ -394,7 +394,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   aria-label="Case study sections"
                   className="rounded-xl border border-white/10 bg-ink-card/60 p-5"
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">
+                  <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-zinc-400">
                     On this page
                   </p>
                   <ul className="mt-3 space-y-1">
@@ -425,7 +425,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               href={`/work/${previousProject.slug}`}
               className="group rounded-xl border border-white/10 bg-ink-card/50 p-5 transition-colors hover:border-brand/40"
             >
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+              <span className="inline-flex items-center gap-1.5 font-sans text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Previous project
               </span>
@@ -437,7 +437,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               href={`/work/${nextProject.slug}`}
               className="group rounded-xl border border-white/10 bg-ink-card/50 p-5 text-right transition-colors hover:border-brand/40"
             >
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+              <span className="inline-flex items-center gap-1.5 font-sans text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                 Next project
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>

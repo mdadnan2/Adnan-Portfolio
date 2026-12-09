@@ -54,7 +54,7 @@ function ProjectGroup({
         {projects.map((project, index) => (
           <li key={project.slug}>
             <article className={`grid grid-cols-[2rem_minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-x-2 gap-y-3 py-6 sm:grid-cols-[3.5rem_minmax(0,0.85fr)_minmax(0,1.15fr)] sm:gap-x-8 sm:py-7 ${id === "client" && index === projects.length - 1 ? "pb-0 sm:pb-0" : "border-b border-white/15"}`}>
-              <p className="min-w-0 font-mono text-xs tabular-nums text-brand-soft sm:pt-0.5">{String(index + 1).padStart(2, "0")}</p>
+              <p className="min-w-0 font-sans text-xs tabular-nums text-brand-soft sm:pt-0.5">{String(index + 1).padStart(2, "0")}</p>
 
               <div className="min-w-0">
                 <h3 className="text-lg font-semibold leading-tight text-white sm:text-xl">

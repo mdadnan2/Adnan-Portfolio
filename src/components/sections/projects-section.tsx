@@ -24,7 +24,7 @@ export function ProjectsSection() {
           {featuredProjects.map((project, index) => (
             <Reveal key={project.slug}>
               <article className={`project-row group grid gap-x-8 gap-y-4 border-t border-white/15 py-7 sm:grid-cols-[4rem_minmax(0,0.9fr)_minmax(0,1.1fr)] sm:py-8 lg:gap-x-12 ${index === featuredProjects.length - 1 ? "last-project-row" : ""}`}>
-                <p className="font-mono text-xs tabular-nums text-brand-soft sm:pt-1">
+                <p className="font-sans text-xs tabular-nums text-brand-soft sm:pt-1">
                   {String(index + 1).padStart(2, "0")} / {String(featuredProjects.length).padStart(2, "0")}
                 </p>
 

@@ -1,25 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { personalInfo } from "@/data/portfolio";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 
-const dmSerif = DM_Serif_Display({
+const geistSans = Geist({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-display",
+  variable: "--font-geist-sans",
   display: "swap",
 });
 
-const inter = Inter({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -164,7 +157,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${dmSerif.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
