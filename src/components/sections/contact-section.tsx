@@ -18,10 +18,6 @@ export function ContactSection() {
             <span className="inline-flex items-center gap-2"><Mail className="h-4 w-4" aria-hidden="true" />Start a conversation</span>
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </a>
-          <a href={personalInfo.social.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-brand-soft">
-            Connect on LinkedIn <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
         </div>
       </div>
     </section>

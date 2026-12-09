@@ -8,8 +8,8 @@ export function Footer() {
       <div className="site-container py-9 sm:py-11">
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
           <div>
-            <Link href="/" className="font-display text-2xl text-white">Mohammad Adnan</Link>
-            <p className="mt-2 text-sm text-zinc-500">Full-Stack Developer · {personalInfo.location}</p>
+            <Link href="/" className="font-display text-[26px] text-white">Mohammad Adnan</Link>
+            <p className="mt-2 text-[13px] text-zinc-500">Full-Stack Developer · {personalInfo.location}</p>
           </div>
 
           <ul aria-label="Social links" className="flex flex-wrap gap-2 sm:justify-end">

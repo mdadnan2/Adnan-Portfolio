@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Download, FileBadge2, GraduationCap } from "lucide-react";
 import { about, certifications, education, personalInfo } from "@/data/portfolio";
 
 const biographyEmphasis = [
@@ -74,7 +74,7 @@ export function AboutSection() {
 
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
               <a href={personalInfo.resumeUrl} download className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft focus-visible:outline-offset-4">
-                <Download className="h-4 w-4" aria-hidden="true" /> Download resume
+                <Download className="h-4 w-4" aria-hidden="true" /> Resume
               </a>
               <a href={personalInfo.social.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-zinc-300 underline decoration-transparent underline-offset-4 transition-colors hover:text-brand-soft hover:decoration-current">
                 LinkedIn <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -85,18 +85,39 @@ export function AboutSection() {
         </div>
 
         <div className="mt-12 grid gap-x-12 gap-y-8 border-t border-white/15 pt-7 md:grid-cols-[0.75fr_1.25fr]">
-          <div>
-            <h3 className="text-sm font-semibold text-white">Education</h3>
-            <p className="mt-3 text-base font-medium text-zinc-200">{education.qualification}</p>
-            <p className="mt-1 text-sm text-zinc-400">{education.institution}</p>
-            <p className="mt-1 text-sm text-zinc-500">{education.period}</p>
+          <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-x-3">
+            <GraduationCap className="mt-0.5 h-5 w-5 text-brand" aria-hidden="true" />
+            <div className="min-w-0">
+              <h3 className="text-sm font-semibold text-white">Education</h3>
+              <p className="mt-3 text-lg font-semibold leading-6 text-white">{education.qualification}</p>
+              <p className="mt-2 text-sm leading-6 text-zinc-300">{education.institution}</p>
+              <p className="mt-1 text-sm text-zinc-500">{education.period}</p>
+            </div>
           </div>
           <div>
             <h3 className="text-sm font-semibold text-white">Certifications &amp; learning</h3>
-            <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-              {certifications.map((certification) => (
-                <li key={certification} className="text-sm leading-6 text-zinc-400">{certification}</li>
-              ))}
+            <ul className="mt-3 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+              {certifications.map((credential) => {
+                const separator = credential.lastIndexOf(" — ");
+                const title = separator >= 0 ? credential.slice(0, separator) : credential;
+                const issuer = separator >= 0 ? credential.slice(separator + 3) : "";
+                const isWorkshop = title.toLowerCase().includes("workshop");
+
+                return (
+                  <li key={credential} className="min-w-0 border-t border-white/15 pt-3">
+                    <div className="grid grid-cols-[1rem_minmax(0,1fr)] items-start gap-x-3">
+                      <FileBadge2 className="mt-0.5 h-4 w-4 text-brand" aria-hidden="true" />
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-soft">
+                          {isWorkshop ? "Workshop" : "Certification"}
+                        </p>
+                        <p className="mt-1 text-sm font-semibold leading-5 text-white">{title}</p>
+                        {issuer ? <p className="mt-1 text-xs leading-5 text-zinc-400">{issuer}</p> : null}
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
