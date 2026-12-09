@@ -5,6 +5,21 @@ const biographyEmphasis = [
   "database design",
   "source material",
 ];
+const headlineEmphasis = "Full-Stack Developer";
+
+function renderHeadline(headline: string) {
+  const index = headline.indexOf(headlineEmphasis);
+
+  if (index < 0) return headline;
+
+  return (
+    <>
+      {headline.slice(0, index)}
+      <span className="text-brand-soft">{headlineEmphasis}</span>
+      {headline.slice(index + headlineEmphasis.length)}
+    </>
+  );
+}
 
 function renderBiography(paragraph: string) {
   const match = biographyEmphasis
@@ -31,13 +46,13 @@ const personalFacts = [
 
 export function AboutSection() {
   return (
-    <section id="about" aria-labelledby="about-title" className="section-pad border-t border-white/10">
+    <section id="about" aria-labelledby="about-title" className="section-pad border-t border-white/10 bg-surface">
       <div className="site-container">
         <div className="grid gap-8 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] md:gap-10 lg:gap-16">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-soft">The person behind the code</p>
             <h2 id="about-title" className="heading-lg mt-3 text-balance">About me</h2>
-            <p className="body-muted mt-4 max-w-[38ch] text-lg leading-8 text-zinc-200">{about.headline}</p>
+            <p className="body-muted mt-4 max-w-[38ch] text-lg leading-8 text-zinc-200">{renderHeadline(about.headline)}</p>
           </div>
           <div className="max-w-[68ch]">
             <div className="space-y-5">
@@ -58,7 +73,7 @@ export function AboutSection() {
             </dl>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <a href={personalInfo.resumeUrl} download className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-brand px-4 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft focus-visible:outline-offset-4">
+              <a href={personalInfo.resumeUrl} download className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft focus-visible:outline-offset-4">
                 <Download className="h-4 w-4" aria-hidden="true" /> Download resume
               </a>
               <a href={personalInfo.social.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-zinc-300 underline decoration-transparent underline-offset-4 transition-colors hover:text-brand-soft hover:decoration-current">
