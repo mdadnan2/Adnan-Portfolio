@@ -29,11 +29,12 @@ export function CapabilitiesSection() {
             return (
               <article
                 key={capability.title}
-                className="grid h-full min-w-0 grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4 rounded-lg border border-white/10 bg-surface/55 p-5 sm:p-6"
+                tabIndex={0}
+                className="group grid h-full min-w-0 grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4 rounded-lg border border-white/10 bg-surface/55 p-5 transition-colors duration-200 hover:border-brand/60 focus-visible:border-brand/60 focus-visible:outline-offset-2 motion-reduce:transition-none sm:p-6"
               >
-                <Icon className="mt-1 h-5 w-5 text-brand" aria-hidden="true" />
+                <Icon className="mt-1 h-5 w-5 text-brand transition-colors duration-200 group-hover:text-brand-soft group-focus-visible:text-brand-soft motion-reduce:transition-none" aria-hidden="true" />
                 <div className="flex min-w-0 flex-col">
-                  <h3 className="font-semibold text-white">{capability.title}</h3>
+                  <h3 className="font-semibold text-white transition-colors duration-200 group-hover:text-brand-soft group-focus-visible:text-brand-soft motion-reduce:transition-none">{capability.title}</h3>
                   <p className="card-description mt-2 max-w-[65ch] text-sm leading-6 text-zinc-300">{capability.description}</p>
                   <p className="mt-auto pt-3 text-xs leading-5 text-zinc-500">{capability.practice}</p>
                 </div>

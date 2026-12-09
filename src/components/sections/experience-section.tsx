@@ -2,11 +2,34 @@ import { Calendar, MapPin } from "lucide-react";
 import { experience, internship } from "@/data/portfolio";
 import { SectionHeading } from "@/components/section-heading";
 
+const positions = [experience, internship];
+type Position = (typeof positions)[number];
+
+function PositionMeta({ position }: { position: Position }) {
+  return (
+    <>
+      <p className="font-medium text-zinc-300">{position.company}</p>
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-zinc-500">
+        <p className="inline-flex items-center gap-2">
+          <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {position.period}
+        </p>
+        {"location" in position && typeof position.location === "string" ? (
+          <p className="inline-flex items-center gap-2">
+            <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {position.location}
+          </p>
+        ) : null}
+      </div>
+    </>
+  );
+}
+
 export function ExperienceSection() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="section-pad border-t border-white/10">
+    <section id="experience" aria-labelledby="experience-title" className="section-pad">
       <div className="site-container">
-        <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+        <div className="grid gap-8 md:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] md:gap-10 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-12">
           <div>
             <div className="lg:sticky lg:top-28">
               <SectionHeading
@@ -17,41 +40,50 @@ export function ExperienceSection() {
             </div>
           </div>
 
-          <div>
-            <article className="border-t border-white/15 py-6 sm:py-7">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h3 className="text-lg font-semibold text-white">{experience.role}</h3>
-                  <p className="mt-1 text-sm font-medium text-zinc-300">{experience.company}</p>
+          <ol aria-label="Employment history" className="min-w-0">
+            {positions.map((position, index) => (
+              <li
+                key={position.role}
+                className="grid gap-4 py-6 first:pt-0 md:grid-cols-[minmax(8rem,0.65fr)_minmax(0,1.35fr)] md:gap-x-6 md:gap-y-0"
+              >
+                <div className="hidden min-w-0 md:block md:pt-1">
+                  <PositionMeta position={position} />
                 </div>
-                <span className="w-fit text-sm font-medium text-brand-soft">Current</span>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-500">
-                <span className="inline-flex items-center gap-2"><Calendar className="h-4 w-4" aria-hidden="true" />{experience.period}</span>
-                <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" aria-hidden="true" />{experience.location}</span>
-              </div>
-              <p className="card-description mt-4 max-w-[68ch] text-sm leading-6 text-zinc-300">{experience.summary}</p>
-              <ul className="mt-4 space-y-2">
-                {experience.points.map((point) => (
-                  <li key={point} className="card-description max-w-[68ch] text-sm leading-6 text-zinc-400">{point}</li>
-                ))}
-              </ul>
-            </article>
 
-            <article className="border-t border-white/15 py-6 sm:py-7">
-              <div>
-                <h3 className="text-lg font-semibold text-white">{internship.role}</h3>
-                <p className="mt-1 text-sm font-medium text-zinc-300">{internship.company}</p>
-              </div>
-              <p className="mt-3 inline-flex items-center gap-2 text-sm text-zinc-500"><Calendar className="h-4 w-4" aria-hidden="true" />{internship.period}</p>
-              <p className="card-description mt-4 max-w-[68ch] text-sm leading-6 text-zinc-300">{internship.summary}</p>
-              <ul className="mt-4 space-y-2">
-                {internship.points.map((point) => (
-                  <li className="card-description max-w-[68ch] text-sm leading-6 text-zinc-400" key={point}>{point}</li>
-                ))}
-              </ul>
-            </article>
-          </div>
+                <div
+                  className={`relative min-w-0 pl-7 ${index < positions.length - 1 ? "after:absolute after:left-[5px] after:top-2 after:bottom-[-3.375rem] after:w-px after:bg-brand/40 after:content-['']" : ""}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 top-1.5 h-3 w-3 rounded-full border border-brand bg-background"
+                  />
+                  <div className="mb-4 md:hidden">
+                    <PositionMeta position={position} />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                    <h3 className="text-xl font-semibold leading-tight text-white sm:text-2xl">
+                      {position.role}
+                    </h3>
+                    {index === 0 ? (
+                      <span className="inline-flex shrink-0 items-center rounded-full border border-brand/40 bg-brand/10 px-2.5 py-1 text-[11px] font-semibold leading-none text-brand-soft">
+                        Current
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="card-description mt-3 text-sm leading-6 text-zinc-300">
+                    {position.summary}
+                  </p>
+                  <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-brand-soft">
+                    {position.points.map((point) => (
+                      <li key={point} className="card-description text-sm leading-6 text-zinc-400">
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
