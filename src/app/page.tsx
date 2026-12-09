@@ -17,6 +17,7 @@ export default function Home() {
         <HeroSection />
         <ProjectsSection />
         <CapabilitiesSection />
+        <div aria-hidden="true" className="site-container border-t border-white/10" />
         <ExperienceSection />
         <ApproachSection />
         <AboutSection />
