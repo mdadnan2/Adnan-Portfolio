@@ -14,6 +14,7 @@ import {
 import { Navigation } from "@/components/sections/navigation";
 import { Footer } from "@/components/sections/footer";
 import { ArchitectureDiagram } from "@/components/case-study/architecture-diagram";
+import { ProjectTableOfContents } from "@/components/case-study/project-table-of-contents";
 import { Reveal } from "@/components/reveal";
 import { orderedProjects, personalInfo } from "@/data/portfolio";
 
@@ -98,6 +99,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
       url: "https://www.mdadnan.site/",
     },
   };
+
+  const tableOfContentsItems = [
+    ...tableOfContents.slice(0, -1),
+    ...(project.scopeNotes?.length
+      ? [{ id: "scope-notes", label: "Scope Notes" }]
+      : []),
+    tableOfContents[tableOfContents.length - 1],
+  ];
 
   return (
     <>
@@ -406,29 +415,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
             <aside className="hidden lg:block">
               <div className="sticky top-28">
-                <nav
-                  aria-label="Case study sections"
-                  className="rounded-xl border border-white/10 bg-ink-card/60 p-5"
-                >
-                  <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-zinc-400">
-                    On this page
-                  </p>
-                  <ul className="mt-3 space-y-1">
-                    {[
-                      ...tableOfContents,
-                      ...(project.scopeNotes?.length ? [{ id: "scope-notes", label: "Scope Notes" }] : []),
-                    ].map((item) => (
-                      <li key={item.id}>
-                        <a
-                          href={`#${item.id}`}
-                          className="flex min-h-[44px] items-center rounded-md px-2 text-sm text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
-                        >
-                          {item.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
+                <ProjectTableOfContents items={tableOfContentsItems} />
               </div>
             </aside>
           </div>
