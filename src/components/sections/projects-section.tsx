@@ -48,7 +48,7 @@ export function ProjectsSection() {
                     <Link href={`/work/${project.slug}`} className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-soft underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current">
                       Case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
-                    {project.repo ? (
+                    {project.ownership !== "client" && project.repo ? (
                       <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-brand-soft" aria-label={`${project.title} source on GitHub (opens in a new tab)`}>
                         <Github className="h-4 w-4" aria-hidden="true" /> Source
                       </a>

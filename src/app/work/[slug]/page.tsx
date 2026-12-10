@@ -139,9 +139,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <p className="mt-4 max-w-[60ch] text-base font-normal leading-7 text-zinc-400">
                   {project.summary}
                 </p>
-                {project.repo || project.demo || project.apiDocs ? (
+                {(project.ownership !== "client" && project.repo) || project.demo || project.apiDocs ? (
                   <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
-                    {project.repo ? (
+                    {project.ownership !== "client" && project.repo ? (
                       <a
                         href={project.repo}
                         target="_blank"

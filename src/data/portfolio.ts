@@ -124,7 +124,7 @@ export const projects: Project[] = [
     title: "MediConnect",
     subtitle: "Home Healthcare Booking & Operations",
     category: "Full-Stack · Healthcare",
-    year: "2024",
+    year: "2025",
     role: "Full-Stack Developer",
     featured: true,
     order: 1,
@@ -200,7 +200,7 @@ export const projects: Project[] = [
     title: "LabNexa",
     subtitle: "Pathology Lab Management",
     category: "Backend · Healthcare",
-    year: "2023",
+    year: "2024",
     role: "Backend Developer",
     featured: true,
     order: 2,
@@ -279,7 +279,7 @@ export const projects: Project[] = [
     summary:
       "An appointment scheduling system that calculates availability from provider schedules and existing bookings, with utilization analytics.",
     problem:
-      "Static schedules caused double bookings, underused capacity, and avoidable booking conflicts.",
+      "Static appointment schedules lead to double bookings, booking conflicts, and unused time slots. Providers need dynamic availability management to make scheduling more reliable and efficient.",
     solution:
       "A scheduling application that calculates available appointments from provider schedules, breaks, holidays, and existing bookings, with dashboard analytics for provider and patient workflows.",
     architecture: [
@@ -345,13 +345,14 @@ export const projects: Project[] = [
     },
     tags: ["Availability Rules", "Query Optimization", "Analytics API"],
     repo: "https://github.com/mdadnan2/IntelliSlot.git",
+    demo: "https://getsmartslots.vercel.app",
   },
   {
     slug: "docmind",
     title: "DocMind",
     subtitle: "RAG-powered Document Chatbot",
     category: "AI / GenAI · Backend",
-    year: "2025",
+    year: "2026",
     role: "GenAI / Backend Developer",
     featured: true,
     order: 3,
@@ -631,6 +632,8 @@ export const projects: Project[] = [
     title: "Al-Kadir Travel Agency",
     subtitle: "Travel Website & Enquiry Management",
     category: "Full-Stack · Travel",
+    year: "2026",
+    role: "Full-Stack Developer",
     featured: false,
     order: 8,
     ownership: "client",
@@ -678,6 +681,7 @@ export const projects: Project[] = [
     },
     tags: ["Monorepo", "PostgreSQL", "Enquiry Workflow"],
     repo: "https://github.com/mdadnan2/Al-Kadir-Travel-Agency",
+    demo: "https://alkadirtravels.vercel.app/",
     scopeNotes: [
       "The admin enquiry service can use an explicitly isolated mock data source; mock records should not be presented as live API data.",
       "The repository documents an API-ready login boundary, but does not claim a production authentication implementation.",

@@ -1,5 +1,5 @@
-import { ArrowUpRight, Download, FileBadge2, GraduationCap } from "lucide-react";
-import { about, certifications, education, personalInfo } from "@/data/portfolio";
+import { FileBadge2, GraduationCap } from "lucide-react";
+import { about, certifications, education } from "@/data/portfolio";
 
 const biographyEmphasis = [
   "database design",
@@ -76,15 +76,6 @@ export function AboutSection() {
               ))}
             </dl>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <a href={personalInfo.resumeUrl} download className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft focus-visible:outline-offset-4">
-                <Download className="h-4 w-4" aria-hidden="true" /> Resume
-              </a>
-              <a href={personalInfo.social.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-zinc-300 underline decoration-transparent underline-offset-4 transition-colors hover:text-brand-soft hover:decoration-current">
-                LinkedIn <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </div>
           </div>
         </div>
 
@@ -92,14 +83,14 @@ export function AboutSection() {
           <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-x-3">
             <GraduationCap className="mt-0.5 h-5 w-5 text-brand" aria-hidden="true" />
             <div className="min-w-0">
-              <h3 className="text-sm font-semibold text-white">Education</h3>
+              <h3 className="text-lg font-semibold tracking-tight text-white">Education</h3>
               <p className="mt-3 text-lg font-semibold leading-6 text-white">{education.qualification}</p>
               <p className="mt-2 text-sm leading-6 text-zinc-300">{education.institution}</p>
               <p className="mt-1 text-sm text-zinc-500">{education.period}</p>
             </div>
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-white">Certifications &amp; learning</h3>
+            <h3 className="text-lg font-semibold tracking-tight text-white">Certifications &amp; learning</h3>
             <ul className="mt-3 grid gap-x-6 gap-y-4 sm:grid-cols-2">
               {certifications.map((credential) => {
                 const separator = credential.lastIndexOf(" — ");

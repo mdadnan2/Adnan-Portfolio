@@ -3,7 +3,12 @@ import { ArrowRight, Check, Download, Github, Linkedin, Mail } from "lucide-reac
 import { personalInfo } from "@/data/portfolio";
 
 const socials = [
-  { label: "Email", href: `mailto:${personalInfo.email}`, Icon: Mail },
+  {
+    label: "Email",
+    href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}`,
+    Icon: Mail,
+    external: true,
+  },
   { label: "LinkedIn", href: personalInfo.social.linkedin, Icon: Linkedin, external: true },
   { label: "GitHub", href: personalInfo.social.github, Icon: Github, external: true },
 ];
