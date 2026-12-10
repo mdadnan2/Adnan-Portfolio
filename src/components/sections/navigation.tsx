@@ -8,10 +8,10 @@ import { ThemeSwitcher } from "@/components/theme-switcher";
 
 const navLinks = [
   { label: "Home", href: "/#home", sectionId: "home" },
-  { label: "About", href: "/#about", sectionId: "about" },
-  { label: "Skills", href: "/#capabilities", sectionId: "capabilities" },
   { label: "Projects", href: "/#work", sectionId: "work" },
+  { label: "Skills", href: "/#capabilities", sectionId: "capabilities" },
   { label: "Experience", href: "/#experience", sectionId: "experience" },
+  { label: "About", href: "/#about", sectionId: "about" },
   { label: "Contact", href: "/#contact", sectionId: "contact" },
 ];
 
