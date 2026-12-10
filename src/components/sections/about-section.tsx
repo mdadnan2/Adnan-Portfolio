@@ -50,8 +50,7 @@ export function AboutSection() {
       <div className="site-container">
         <div className="grid gap-8 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] md:gap-10 lg:gap-16">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-soft">The person behind the code</p>
-            <h2 id="about-title" className="heading-lg mt-3 text-balance">About me</h2>
+            <h2 id="about-title" className="heading-lg text-balance">About me</h2>
             <p className="body-muted mt-4 max-w-[38ch] text-lg leading-8 text-zinc-200">{renderHeadline(about.headline)}</p>
           </div>
           <div className="max-w-[68ch]">
