@@ -110,15 +110,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
         <article>
           <div className="site-container pt-10 sm:pt-14">
-            <Link
-              href="/work"
-              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-brand-soft"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Back to Work Catalogue
-            </Link>
-
-            <div className="mt-6 grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
+            <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
               <div>
                 <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                   {ownershipLabels[project.ownership]}
