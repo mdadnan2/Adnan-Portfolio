@@ -124,7 +124,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   <div className="max-w-2xl">
                     <div className="flex items-center gap-4">
                       <span aria-hidden="true" className="h-9 w-1 shrink-0 rounded-full bg-brand" />
-                      <p className="text-xl font-bold leading-tight text-white sm:text-2xl lg:text-3xl">
+                      <p className="text-lg font-medium leading-tight text-white sm:text-xl md:text-2xl lg:text-[28px]">
                         {project.subtitle}
                       </p>
                     </div>
@@ -185,7 +185,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 </div>
               )}
 
-              <dl className="grid grid-cols-2 gap-4 rounded-xl border border-white/10 bg-ink-card/60 p-5">
+              <dl className={`grid grid-cols-2 gap-4 rounded-xl border ${isMediConnect ? "border-brand/50" : "border-white/10"} bg-ink-card/60 p-5`}>
                 {project.role ? (
                   <div>
                     <dt className="font-sans text-[10px] uppercase tracking-[0.16em] text-zinc-400">Role</dt>
