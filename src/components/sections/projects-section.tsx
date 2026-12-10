@@ -15,7 +15,6 @@ export function ProjectsSection() {
             title="Selected systems, built for real workflows."
             description="A closer look at the product problems, engineering scope, and technologies behind my work."
             className="max-w-none"
-            titleClassName="text-[32px] leading-[0.98] tracking-[-0.035em] sm:text-[44px] md:text-[52px]"
             descriptionClassName="mt-5 max-w-[68ch] text-wrap text-sm leading-6 text-zinc-300 sm:text-base sm:leading-7"
           />
         </Reveal>

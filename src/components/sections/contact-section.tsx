@@ -5,7 +5,7 @@ export function ContactSection() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-white/10 py-12 sm:py-14 lg:py-16">
       <div className="site-container grid gap-y-6 md:grid-cols-[minmax(0,1.5fr)_minmax(18rem,1fr)] md:items-center md:gap-x-12 lg:gap-x-16">
-        <h2 id="contact-title" className="font-display text-balance leading-[1.05] tracking-[-0.03em] text-white md:col-span-2">
+        <h2 id="contact-title" className="heading-lg text-balance md:col-span-2">
           Have a thoughtful problem to solve?
         </h2>
         <p className="max-w-[60ch] text-base leading-7 text-zinc-300">
