@@ -4,15 +4,16 @@ import type { ArchitectureNode } from "@/data/portfolio";
 
 type ArchitectureDiagramProps = {
   nodes: ArchitectureNode[];
+  accentNodeBorders?: boolean;
 };
 
-export function ArchitectureDiagram({ nodes }: ArchitectureDiagramProps) {
+export function ArchitectureDiagram({ nodes, accentNodeBorders = false }: ArchitectureDiagramProps) {
   return (
     <div className="rounded-xl border border-white/10 bg-ink-card/60 p-4 sm:p-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-stretch">
         {nodes.map((node, index) => (
           <Fragment key={node.label}>
-            <div className="flex-1 rounded-lg border border-white/10 bg-background/60 p-4">
+            <div className={`flex-1 rounded-lg border ${accentNodeBorders ? "border-brand/40" : "border-white/10"} bg-background/60 p-4`}>
               <span className="font-sans text-[10px] uppercase tracking-[0.18em] text-brand-soft">
                 Layer {String(index + 1).padStart(2, "0")}
               </span>

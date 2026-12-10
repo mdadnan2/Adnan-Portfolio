@@ -266,7 +266,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   </h2>
                   <p className="mt-4 body-muted">The diagram and notes below describe the main parts of this project and how they support its core workflows.</p>
                   <div className="mt-6">
-                    <ArchitectureDiagram nodes={project.architecture} />
+                    <ArchitectureDiagram nodes={project.architecture} accentNodeBorders={isMediConnect} />
                   </div>
                   <ul className="mt-6 space-y-3">
                     {project.architectureNotes.map((note) => (
@@ -299,7 +299,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     {project.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex gap-3 rounded-lg border border-white/10 bg-ink-card/50 p-4 text-sm leading-6 text-zinc-300"
+                        className={`flex gap-3 rounded-lg border ${isMediConnect ? "border-brand/40" : "border-white/10"} bg-ink-card/50 p-4 text-sm leading-6 text-zinc-300`}
                       >
                         <Check
                           className="mt-0.5 h-4 w-4 shrink-0 text-brand"
@@ -326,7 +326,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     {project.challenges.map((item) => (
                       <div
                         key={item.challenge}
-                        className="rounded-lg border border-white/10 bg-ink-card/50 p-5"
+                        className={`rounded-lg border ${isMediConnect ? "border-brand/40" : "border-white/10"} bg-ink-card/50 p-5`}
                       >
                         <p className="text-sm font-semibold text-white">
                           {item.challenge}
