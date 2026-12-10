@@ -6,10 +6,8 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  Download,
   ExternalLink,
   Github,
-  Mail,
 } from "lucide-react";
 import { Navigation } from "@/components/sections/navigation";
 import { Footer } from "@/components/sections/footer";
@@ -450,32 +448,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </Link>
           </nav>
 
-          <div className="site-container pb-16">
-            <div className="flex flex-col items-center justify-between gap-4 rounded-xl border border-white/10 bg-ink-card/60 p-6 text-center sm:flex-row sm:text-left">
-              <div>
-                <p className="text-base font-semibold text-white">
-                  Questions about this project?
-                </p>
-                <p className="mt-1 text-sm text-zinc-400">
-                  Email me to discuss the architecture, trade-offs, or implementation.
-                </p>
-              </div>
-              <div className="flex flex-wrap justify-center gap-3">
-                <a href={`mailto:${personalInfo.email}`} className="btn-primary">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  Send an Email
-                </a>
-                <a
-                  href={personalInfo.resumeUrl}
-                  download
-                  className="btn-secondary"
-                >
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  Download Resume
-                </a>
-              </div>
-            </div>
-          </div>
         </article>
       </main>
 
