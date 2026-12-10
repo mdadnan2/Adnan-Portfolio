@@ -61,7 +61,7 @@ export function ProjectTableOfContents({ items }: ProjectTableOfContentsProps) {
   return (
     <nav
       aria-label="Case study sections"
-      className="rounded-xl border border-white/10 bg-ink-card/60 p-5"
+      className="rounded-xl border border-brand/40 bg-ink-card/60 p-5"
     >
       <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-zinc-400">
         On this page
