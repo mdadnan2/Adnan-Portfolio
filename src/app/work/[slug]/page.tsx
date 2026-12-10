@@ -83,6 +83,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const nextProject = orderedProjects[(index + 1) % orderedProjects.length];
   const previousProject =
     orderedProjects[(index - 1 + orderedProjects.length) % orderedProjects.length];
+  const isMediConnect = project.slug === "mediconnect";
 
   const projectSchema = {
     "@context": "https://schema.org",
@@ -110,56 +111,79 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
         <article>
           <div className="site-container pt-10 sm:pt-14">
-            <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
-              <div>
-                <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-zinc-400">
-                  {ownershipLabels[project.ownership]}
-                </p>
-                <p className="mt-2 font-sans text-[11px] uppercase tracking-[0.18em] text-brand-soft">
-                  {project.category}
-                </p>
-                <h1 className="heading-xl mt-3 text-balance">{project.title}</h1>
-                <p className="mt-3 text-lg font-medium text-zinc-300">
-                  {project.subtitle}
-                </p>
-                <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-400">
-                  {project.summary}
-                </p>
-                {project.repo || project.demo || project.apiDocs ? (
-                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
-                    {project.repo ? (
-                      <a
-                        href={project.repo}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`View Source for ${project.title} (opens in a new tab)`}
-                        className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-soft transition-colors hover:text-white"
-                      >
-                        <Github className="h-4 w-4" aria-hidden="true" />
-                        View Source
-                      </a>
-                    ) : null}
-                    {project.demo ? (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`View Live Preview for ${project.title} (opens in a new tab)`}
-                        className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
-                      >
-                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                        Live Preview
-                      </a>
-                    ) : null}
-                    {project.apiDocs ? (
-                      <a href={project.apiDocs} target="_blank" rel="noreferrer" aria-label={`View API documentation for ${project.title} (opens in a new tab)`} className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white">
-                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                        API Docs
-                      </a>
-                    ) : null}
+            <div className={`grid ${isMediConnect ? "gap-x-8 gap-y-4 lg:grid-cols-[1.3fr_0.7fr] lg:items-start" : "gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end"}`}>
+              {isMediConnect ? (
+                <>
+                  <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between lg:col-span-2">
+                    <h1 className="heading-xl text-balance">{project.title}</h1>
+                    <span className="inline-flex shrink-0 items-center rounded-full border border-brand px-3 py-1 text-sm font-semibold text-brand-soft">
+                      {ownershipLabels[project.ownership]}
+                    </span>
                   </div>
-                ) : null}
-              </div>
+
+                  <div className="max-w-2xl">
+                    <div className="flex items-center gap-4">
+                      <span aria-hidden="true" className="h-9 w-1 shrink-0 rounded-full bg-brand" />
+                      <p className="text-xl font-bold leading-tight text-white sm:text-2xl lg:text-3xl">
+                        {project.subtitle}
+                      </p>
+                    </div>
+                    <p className="mt-4 max-w-[60ch] text-base font-normal leading-7 text-zinc-400">
+                      {project.summary}
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <div>
+                  <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+                    {ownershipLabels[project.ownership]}
+                  </p>
+                  <p className="mt-2 font-sans text-[11px] uppercase tracking-[0.18em] text-brand-soft">
+                    {project.category}
+                  </p>
+                  <h1 className="heading-xl mt-3 text-balance">{project.title}</h1>
+                  <p className="mt-3 text-lg font-medium text-zinc-300">
+                    {project.subtitle}
+                  </p>
+                  <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-400">
+                    {project.summary}
+                  </p>
+                  {project.repo || project.demo || project.apiDocs ? (
+                    <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
+                      {project.repo ? (
+                        <a
+                          href={project.repo}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`View Source for ${project.title} (opens in a new tab)`}
+                          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-soft transition-colors hover:text-white"
+                        >
+                          <Github className="h-4 w-4" aria-hidden="true" />
+                          View Source
+                        </a>
+                      ) : null}
+                      {project.demo ? (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`View Live Preview for ${project.title} (opens in a new tab)`}
+                          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+                        >
+                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                          Live Preview
+                        </a>
+                      ) : null}
+                      {project.apiDocs ? (
+                        <a href={project.apiDocs} target="_blank" rel="noreferrer" aria-label={`View API documentation for ${project.title} (opens in a new tab)`} className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white">
+                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                          API Docs
+                        </a>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </div>
+              )}
 
               <dl className="grid grid-cols-2 gap-4 rounded-xl border border-white/10 bg-ink-card/60 p-5">
                 {project.role ? (
@@ -185,7 +209,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </dl>
             </div>
 
-            <figure className="mt-10">
+            <figure className={`mt-10 ${isMediConnect ? "border-t border-white/15 pt-10" : ""}`}>
               <div className="overflow-hidden rounded-xl border border-white/10 bg-ink-card">
                 <Image
                   src={project.image.src}
