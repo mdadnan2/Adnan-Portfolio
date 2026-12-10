@@ -206,7 +206,7 @@ export const projects: Project[] = [
     order: 2,
     ownership: "company",
     summary:
-      "Backend architecture for lab operations with role-based access and audit trails.",
+      "A pathology lab management platform for managing test operations, pricing, billing, and staff access. Built with granular role-based permissions and audit trails to control sensitive clinical operations.",
     problem:
       "Pathology labs needed reliable tracking for samples, tests, reports, and staff roles without a unified backend.",
     solution:
@@ -430,6 +430,8 @@ export const projects: Project[] = [
     title: "Tiffin360",
     subtitle: "Tiffin & Meal Management",
     category: "Full-Stack · Meal Management",
+    year: "2025",
+    role: "Full-Stack Developer",
     featured: true,
     order: 4,
     ownership: "personal",

@@ -5,8 +5,9 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
+  Braces,
   Check,
-  ExternalLink,
+  Globe,
   Github,
 } from "lucide-react";
 import { Navigation } from "@/components/sections/navigation";
@@ -82,8 +83,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const nextProject = orderedProjects[(index + 1) % orderedProjects.length];
   const previousProject =
     orderedProjects[(index - 1 + orderedProjects.length) % orderedProjects.length];
-  const isMediConnect = project.slug === "mediconnect";
-
   const projectSchema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -110,7 +109,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
     <>
       <Navigation />
 
-      <main id="main">
+      <main id="main" className="case-study-page">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
@@ -118,81 +117,71 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
         <article>
           <div className="site-container pt-10 sm:pt-14">
-            <div className={`grid ${isMediConnect ? "gap-x-8 gap-y-4 lg:grid-cols-[1.3fr_0.7fr] lg:items-start" : "gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end"}`}>
-              {isMediConnect ? (
-                <>
-                  <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between lg:col-span-2">
-                    <h1 className="heading-xl text-balance">{project.title}</h1>
-                    <span className="inline-flex shrink-0 items-center rounded-full border border-brand px-3 py-1 text-sm font-semibold text-brand-soft">
-                      {ownershipLabels[project.ownership]}
-                    </span>
-                  </div>
+            <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
+              <div className="flex flex-col gap-5 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between">
+                <h1
+                  className={`heading-xl min-w-0 text-balance ${project.slug === "tiffin360" ? "whitespace-nowrap lining-nums" : ""}`}
+                >
+                  {project.title}
+                </h1>
+                <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-brand px-3 py-1 text-sm font-semibold text-brand-soft">
+                  {ownershipLabels[project.ownership]}
+                </span>
+              </div>
 
-                  <div className="max-w-2xl">
-                    <div className="flex items-center gap-4">
-                      <span aria-hidden="true" className="h-9 w-1 shrink-0 rounded-full bg-brand" />
-                      <p className="text-lg font-medium leading-tight text-white sm:text-xl md:text-2xl lg:text-[28px]">
-                        {project.subtitle}
-                      </p>
-                    </div>
-                    <p className="mt-4 max-w-[60ch] text-base font-normal leading-7 text-zinc-400">
-                      {project.summary}
-                    </p>
-                  </div>
-                </>
-              ) : (
-                <div>
-                  <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-zinc-400">
-                    {ownershipLabels[project.ownership]}
-                  </p>
-                  <p className="mt-2 font-sans text-[11px] uppercase tracking-[0.18em] text-brand-soft">
-                    {project.category}
-                  </p>
-                  <h1 className="heading-xl mt-3 text-balance">{project.title}</h1>
-                  <p className="mt-3 text-lg font-medium text-zinc-300">
+              <div className="max-w-2xl">
+                <div className="flex items-center gap-4">
+                  <span aria-hidden="true" className="h-9 w-1 shrink-0 rounded-full bg-brand" />
+                  <p className="text-lg font-medium leading-tight text-white sm:text-xl md:text-2xl lg:text-[28px]">
                     {project.subtitle}
                   </p>
-                  <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-400">
-                    {project.summary}
-                  </p>
-                  {project.repo || project.demo || project.apiDocs ? (
-                    <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
-                      {project.repo ? (
-                        <a
-                          href={project.repo}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`View Source for ${project.title} (opens in a new tab)`}
-                          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-soft transition-colors hover:text-white"
-                        >
-                          <Github className="h-4 w-4" aria-hidden="true" />
-                          View Source
-                        </a>
-                      ) : null}
-                      {project.demo ? (
-                        <a
-                          href={project.demo}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`View Live Preview for ${project.title} (opens in a new tab)`}
-                          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
-                        >
-                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                          Live Preview
-                        </a>
-                      ) : null}
-                      {project.apiDocs ? (
-                        <a href={project.apiDocs} target="_blank" rel="noreferrer" aria-label={`View API documentation for ${project.title} (opens in a new tab)`} className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white">
-                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                          API Docs
-                        </a>
-                      ) : null}
-                    </div>
-                  ) : null}
                 </div>
-              )}
+                <p className="mt-4 max-w-[60ch] text-base font-normal leading-7 text-zinc-400">
+                  {project.summary}
+                </p>
+                {project.repo || project.demo || project.apiDocs ? (
+                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+                    {project.repo ? (
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View Source for ${project.title} (opens in a new tab)`}
+                        className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-soft transition-colors hover:text-white"
+                      >
+                        <Github className="h-4 w-4" aria-hidden="true" />
+                        View Source
+                      </a>
+                    ) : null}
+                    {project.demo ? (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View Live Preview for ${project.title} (opens in a new tab)`}
+                        className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+                      >
+                        <Globe className="h-4 w-4" aria-hidden="true" />
+                        Live Preview
+                      </a>
+                    ) : null}
+                    {project.apiDocs ? (
+                      <a
+                        href={project.apiDocs}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View API documentation for ${project.title} (opens in a new tab)`}
+                        className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+                      >
+                        <Braces className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        API Docs
+                      </a>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
 
-              <dl className={`grid grid-cols-2 gap-4 rounded-xl border ${isMediConnect ? "border-brand/50" : "border-white/10"} bg-ink-card/60 p-5`}>
+              <dl className="grid grid-cols-2 gap-4 rounded-xl border border-brand/50 bg-ink-card/60 p-5">
                 {project.role ? (
                   <div>
                     <dt className="font-sans text-[10px] uppercase tracking-[0.16em] text-zinc-400">Role</dt>
@@ -216,7 +205,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </dl>
             </div>
 
-            <figure className={`mt-10 ${isMediConnect ? "border-t border-white/15 pt-10" : ""}`}>
+            <figure className="mt-10 border-t border-white/15 pt-10">
               <div className="overflow-hidden rounded-xl border border-white/10 bg-ink-card">
                 <Image
                   src={project.image.src}
@@ -273,7 +262,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   </h2>
                   <p className="mt-4 body-muted">The diagram and notes below describe the main parts of this project and how they support its core workflows.</p>
                   <div className="mt-6">
-                    <ArchitectureDiagram nodes={project.architecture} accentNodeBorders={isMediConnect} />
+                    <ArchitectureDiagram nodes={project.architecture} accentNodeBorders />
                   </div>
                   <ul className="mt-6 space-y-3">
                     {project.architectureNotes.map((note) => (
@@ -306,7 +295,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     {project.features.map((feature) => (
                       <li
                         key={feature}
-                        className={`flex gap-3 rounded-lg border ${isMediConnect ? "border-brand/40" : "border-white/10"} bg-ink-card/50 p-4 text-sm leading-6 text-zinc-300`}
+                        className="flex gap-3 rounded-lg border border-brand/40 bg-ink-card/50 p-4 text-sm leading-6 text-zinc-300"
                       >
                         <Check
                           className="mt-0.5 h-4 w-4 shrink-0 text-brand"
@@ -333,7 +322,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     {project.challenges.map((item) => (
                       <div
                         key={item.challenge}
-                        className={`rounded-lg border ${isMediConnect ? "border-brand/40" : "border-white/10"} bg-ink-card/50 p-5`}
+                        className="rounded-lg border border-brand/40 bg-ink-card/50 p-5"
                       >
                         <p className="text-sm font-semibold text-white">
                           {item.challenge}

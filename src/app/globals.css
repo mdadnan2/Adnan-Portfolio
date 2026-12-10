@@ -90,6 +90,16 @@
 }
 
 @layer components {
+  .case-study-page {
+    background-image:
+      radial-gradient(ellipse 56rem 42rem at 100% 0%, rgb(245 166 66 / 0.1), transparent 70%),
+      radial-gradient(ellipse 64rem 50rem at 0% 100%, rgb(253 208 146 / 0.12), transparent 70%);
+  }
+
+  :root:not(.light) .case-study-page {
+    background-image: none;
+  }
+
   .site-container {
     --site-gutter: 16px;
     width: min(90rem, calc(100% - var(--site-gutter) - var(--site-gutter)));
