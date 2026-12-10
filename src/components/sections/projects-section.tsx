@@ -66,7 +66,7 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        <div className="mt-2 flex justify-end">
+        <div className="mt-4 flex justify-end">
           <Link href="/work" className="inline-flex min-h-[44px] items-center gap-0.5 text-sm font-semibold text-brand-soft underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current">
             See all projects <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
