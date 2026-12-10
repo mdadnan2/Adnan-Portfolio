@@ -5,7 +5,7 @@ import { personalInfo } from "@/data/portfolio";
 export function Footer() {
   return (
     <footer className="border-t border-white/10">
-      <div className="site-container py-9 sm:py-11">
+      <div className="site-container pt-9 sm:pt-11">
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
           <div>
             <Link href="/" className="font-display text-[26px] text-white">Mohammad Adnan</Link>
@@ -31,7 +31,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-2 border-t border-white/10 py-7 text-[13px] text-zinc-500 sm:flex-row sm:items-center sm:justify-end">
           <p>© {new Date().getFullYear()} Mohammad Adnan</p>
         </div>
       </div>
