@@ -33,7 +33,6 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Mohammad Adnan</p>
-          <p>Designed around the work.</p>
         </div>
       </div>
     </footer>
