@@ -52,6 +52,10 @@ export function AboutSection() {
           <div>
             <h2 id="about-title" className="heading-lg text-balance">About me</h2>
             <p className="body-muted mt-4 max-w-[38ch] text-lg leading-8 text-zinc-200">{renderHeadline(about.headline)}</p>
+            <span aria-hidden="true" className="mt-6 block h-0.5 w-16 bg-brand" />
+            <p className="mt-6 max-w-[38ch] text-base leading-8 text-muted">
+              Interested in building reliable systems that solve real product problems.
+            </p>
           </div>
           <div className="max-w-[68ch]">
             <div className="space-y-5">
