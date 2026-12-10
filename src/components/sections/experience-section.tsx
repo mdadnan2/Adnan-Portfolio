@@ -51,7 +51,7 @@ export function ExperienceSection() {
                 </div>
 
                 <div
-                  className={`relative min-w-0 pl-7 ${index < positions.length - 1 ? "after:absolute after:left-[5px] after:top-2 after:bottom-[-3.375rem] after:w-px after:bg-brand/40 after:content-['']" : ""}`}
+                  className={`relative min-w-0 pl-7 ${index < positions.length - 1 ? "after:absolute after:left-[5px] after:top-[18px] after:bottom-[-3.375rem] after:w-px after:bg-brand/40 after:content-['']" : ""}`}
                 >
                   <span
                     aria-hidden="true"
