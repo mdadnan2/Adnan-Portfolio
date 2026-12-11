@@ -135,9 +135,9 @@ export function Navigation() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-              className="grid h-11 w-11 place-items-center rounded-sm border border-white/15 text-white transition-colors hover:bg-white/5 focus-visible:outline-offset-2 lg:hidden"
+              className="grid h-11 w-11 place-items-center rounded-sm text-white transition-colors hover:text-brand-soft focus-visible:ring-2 focus-visible:ring-brand lg:hidden"
             >
-              {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+              {open ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
             </button>
           </div>
         </div>

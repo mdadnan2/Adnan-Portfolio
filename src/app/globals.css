@@ -252,7 +252,15 @@
   }
 
   .theme-toggle {
-    @apply grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/15 text-white transition-colors hover:border-brand/60 hover:text-brand-soft;
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-sm text-white transition-colors hover:text-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand;
+  }
+
+  .theme-toggle-frame {
+    @apply grid h-6 w-6 place-items-center rounded-[5px] border border-white/15 transition-colors;
+  }
+
+  .theme-toggle:hover .theme-toggle-frame {
+    @apply border-brand/60;
   }
 }
 
