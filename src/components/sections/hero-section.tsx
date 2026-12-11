@@ -72,12 +72,12 @@ export function HeroSection() {
               </div>
             </dl>
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/#work" className="btn-hero-primary">
+            <div className="mt-7 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:gap-3">
+              <Link href="/#work" className="btn-hero-primary w-full justify-center sm:w-auto">
                 Explore selected work
                 <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
               </Link>
-              <a href={personalInfo.resumeUrl} download className="btn-hero-secondary">
+              <a href={personalInfo.resumeUrl} download className="btn-hero-secondary w-full justify-center sm:w-auto">
                 <Download className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                 Resume
               </a>
