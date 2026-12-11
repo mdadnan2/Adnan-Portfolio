@@ -48,6 +48,7 @@ export const personalInfo = {
   tagline:
     "Building scalable full-stack applications with 3+ years of experience across backend architecture, AI integration, and cloud deployment.",
   email: "adnanmd2410@gmail.com",
+  phone: "+91 9356576610",
   location: "Pune, India",
   resumeUrl: "/Mohammad_Adnan.pdf",
   social: {
