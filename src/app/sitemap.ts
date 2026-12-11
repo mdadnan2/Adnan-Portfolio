@@ -19,12 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
-    {
-      url: `${baseUrl}/github`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
     ...orderedProjects.map((project) => ({
       url: `${baseUrl}/work/${project.slug}`,
       lastModified,

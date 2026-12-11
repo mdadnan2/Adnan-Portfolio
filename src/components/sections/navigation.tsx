@@ -175,16 +175,6 @@ export function Navigation() {
                 </li>
               );
             })}
-            <li>
-              <Link href="/work" onClick={closeMenu} className="nav-link flex min-h-10 items-center px-3 text-xs text-zinc-300 transition-colors hover:text-brand-soft">
-                All Work
-              </Link>
-            </li>
-            <li>
-              <Link href="/github" onClick={closeMenu} className="nav-link flex min-h-10 items-center px-3 text-xs text-zinc-300 transition-colors hover:text-brand-soft">
-                GitHub
-              </Link>
-            </li>
           </ul>
         </div>
       </nav>

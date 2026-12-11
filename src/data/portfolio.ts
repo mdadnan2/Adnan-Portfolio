@@ -706,46 +706,6 @@ export const personalProjects = [...projects]
 export const clientProjects = [...projects]
   .filter((project) => project.ownership === "client")
   .sort((a, b) => a.order - b.order);
-export type GithubRepository = {
-  name: string;
-  description: string;
-  tech: string[];
-  url: string;
-};
-
-export const githubRepositories: GithubRepository[] = [
-  {
-    name: "Tiffin-Management-Service",
-    description: "Meal-management monorepo using NestJS services, Prisma, PostgreSQL, and a Next.js frontend.",
-    tech: ["TypeScript", "NestJS", "Next.js", "Prisma"],
-    url: "https://github.com/mdadnan2/Tiffin-Management-Service",
-  },
-  {
-    name: "IntelliSlot",
-    description: "Appointment scheduling application with provider availability and patient booking workflows.",
-    tech: ["TypeScript", "NestJS", "Next.js", "PostgreSQL"],
-    url: "https://github.com/mdadnan2/IntelliSlot",
-  },
-  {
-    name: "Coaching-Management-System",
-    description: "Student and course management application with a React client and Node.js API.",
-    tech: ["JavaScript", "React", "Express", "MongoDB"],
-    url: "https://github.com/mdadnan2/Coaching-Management-System",
-  },
-  {
-    name: "business-lead-management-platform",
-    description: "Business lead discovery and enrichment application with manual and imported records.",
-    tech: ["React", "Node.js", "Express", "MongoDB"],
-    url: "https://github.com/mdadnan2/business-lead-management-platform.git",
-  },
-  {
-    name: "Al-Kadir-Travel-Agency",
-    description: "Travel website and enquiry-management system organized as a web, admin, and API monorepo.",
-    tech: ["TypeScript", "Next.js", "Express", "PostgreSQL"],
-    url: "https://github.com/mdadnan2/Al-Kadir-Travel-Agency",
-  },
-];
-
 export const experience = {
   company: "Broadstairs IT Solutions",
   role: "Software Developer",
