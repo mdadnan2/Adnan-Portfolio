@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check, Download, Github, Linkedin, Mail } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
+import { ResponsiveEmailLink } from "@/components/responsive-email-link";
 
 const socials = [
   {
@@ -86,17 +87,28 @@ export function HeroSection() {
             <ul aria-label="Contact and social links" className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-1 sm:justify-start">
               {socials.map(({ label, href, Icon, external }) => (
                 <li key={label}>
-                  <a
-                    href={href}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noreferrer" : undefined}
-                    className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-brand-soft"
-                  >
+              {label === "Email" ? (
+                <ResponsiveEmailLink
+                  email={personalInfo.email}
+                  desktopHref={href}
+                  className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-brand-soft"
+                >
+                  <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                  {label}
+                </ResponsiveEmailLink>
+              ) : (
+                <a
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noreferrer" : undefined}
+                  className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-brand-soft"
+                >
                     <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                     {label}
                     {external ? <span className="sr-only">(opens in a new tab)</span> : null}
-                  </a>
-                </li>
+                </a>
+              )}
+            </li>
               ))}
             </ul>
           </div>
