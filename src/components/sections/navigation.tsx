@@ -151,7 +151,7 @@ export function Navigation() {
             open ? "max-h-[26rem] border-t pb-3 opacity-100" : "pointer-events-none max-h-0 border-t-0 pb-0 opacity-0"
           }`}
         >
-          <ul className="grid grid-cols-2 gap-x-3 gap-y-1 pt-3 sm:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-1 border border-white/10 p-2 pt-2">
             {navLinks.map((link) => {
               const isActive = pathname === "/" && activeSection === link.sectionId;
 
@@ -164,10 +164,10 @@ export function Navigation() {
                       if (pathname === "/") setActiveSection(link.sectionId);
                       closeMenu();
                     }}
-                    className={`nav-link flex min-h-[48px] items-center px-3 transition-colors ${
+                    className={`nav-link flex min-h-10 items-center px-3 text-xs transition-colors ${
                       isActive
-                        ? "border-brand text-brand-soft"
-                        : "text-zinc-200 hover:text-brand-soft"
+                        ? "bg-brand/10 text-brand-soft"
+                        : "text-zinc-300 hover:text-brand-soft"
                     }`}
                   >
                     {link.label}
@@ -176,12 +176,12 @@ export function Navigation() {
               );
             })}
             <li>
-              <Link href="/work" onClick={closeMenu} className="nav-link flex min-h-[48px] items-center px-3 text-zinc-200 transition-colors hover:text-brand-soft">
+              <Link href="/work" onClick={closeMenu} className="nav-link flex min-h-10 items-center px-3 text-xs text-zinc-300 transition-colors hover:text-brand-soft">
                 All Work
               </Link>
             </li>
             <li>
-              <Link href="/github" onClick={closeMenu} className="nav-link flex min-h-[48px] items-center px-3 text-zinc-200 transition-colors hover:text-brand-soft">
+              <Link href="/github" onClick={closeMenu} className="nav-link flex min-h-10 items-center px-3 text-xs text-zinc-300 transition-colors hover:text-brand-soft">
                 GitHub
               </Link>
             </li>
