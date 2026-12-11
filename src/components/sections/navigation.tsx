@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -21,6 +21,8 @@ export function Navigation() {
   const pathname = usePathname();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const pendingSectionRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (pathname !== "/") {
@@ -44,12 +46,20 @@ export function Navigation() {
       updateScheduled = true;
       frame = window.requestAnimationFrame(() => {
         updateScheduled = false;
-        const activationLine = Math.min(220, window.innerHeight * 0.3);
-        let nextActiveSection: string | null = null;
+        const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 0;
+        const activationLine = Math.min(
+          window.innerHeight * 0.35,
+          headerHeight + 72
+        );
+        let nextActiveSection = sections[0].id;
 
         for (const section of sections) {
-          if (section.getBoundingClientRect().top > activationLine) break;
-          nextActiveSection = section.id;
+          const bounds = section.getBoundingClientRect();
+          if (bounds.top <= activationLine && bounds.bottom > activationLine) {
+            nextActiveSection = section.id;
+            break;
+          }
+          if (bounds.top <= activationLine) nextActiveSection = section.id;
         }
 
         const atPageBottom =
@@ -72,27 +82,92 @@ export function Navigation() {
     };
   }, [pathname]);
 
+  useLayoutEffect(() => {
+    if (!open) return;
+
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    const previousStyles = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+    };
+
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+
+    return () => {
+      body.style.position = previousStyles.position;
+      body.style.top = previousStyles.top;
+      body.style.left = previousStyles.left;
+      body.style.right = previousStyles.right;
+      body.style.width = previousStyles.width;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, scrollY);
+      root.style.scrollBehavior = previousScrollBehavior;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (open || !pendingSectionRef.current || pathname !== "/") return;
+
+    const sectionId = pendingSectionRef.current;
+    pendingSectionRef.current = null;
+    const frame = window.requestAnimationFrame(() => {
+      const section = document.getElementById(sectionId);
+      if (!section) return;
+
+      const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 0;
+      const top = window.scrollY + section.getBoundingClientRect().top - headerHeight;
+      window.scrollTo({ top, behavior: "smooth" });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [open, pathname]);
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
-        menuButtonRef.current?.focus();
+        menuButtonRef.current?.focus({ preventScroll: true });
       }
     };
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (
+        target instanceof Node &&
+        !menuRef.current?.contains(target) &&
+        !menuButtonRef.current?.contains(target)
+      ) {
+        setOpen(false);
+      }
+    };
+
     window.addEventListener("keydown", onKeyDown);
-    menuRef.current?.querySelector<HTMLElement>("a")?.focus();
-    return () => window.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    menuRef.current?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [open]);
 
-  function closeMenu() {
+  function closeMenu(restoreFocus = true) {
     setOpen(false);
-    menuButtonRef.current?.focus();
+    if (restoreFocus) menuButtonRef.current?.focus({ preventScroll: true });
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-background">
-      <nav aria-label="Primary" className="site-container">
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-white/10 bg-background">
+      <nav aria-label="Primary" className="site-container relative">
         <div className="flex h-16 items-center justify-between gap-4 sm:h-20 lg:h-[72px]">
           <Link
             href="/"
@@ -147,8 +222,8 @@ export function Navigation() {
           id="mobile-menu"
           aria-hidden={!open}
           inert={!open}
-          className={`overflow-hidden border-white/10 transition-[max-height,opacity] duration-200 motion-reduce:transition-none lg:hidden ${
-            open ? "max-h-[26rem] border-t pb-3 opacity-100" : "pointer-events-none max-h-0 border-t-0 pb-0 opacity-0"
+          className={`absolute left-0 right-0 top-full z-50 overflow-y-auto border-white/10 bg-background transition-[max-height,opacity,visibility] duration-200 motion-reduce:transition-none lg:hidden ${
+            open ? "visible max-h-[calc(100dvh-4rem)] border-t pb-3 opacity-100" : "invisible pointer-events-none max-h-0 border-t-0 pb-0 opacity-0"
           }`}
         >
           <ul className="grid grid-cols-1 gap-1 border border-white/10 p-2 pt-2">
@@ -160,9 +235,14 @@ export function Navigation() {
                   <Link
                     href={link.href}
                     aria-current={isActive ? "location" : undefined}
-                    onClick={() => {
-                      if (pathname === "/") setActiveSection(link.sectionId);
-                      closeMenu();
+                    onClick={(event) => {
+                      if (pathname === "/" && document.getElementById(link.sectionId)) {
+                        event.preventDefault();
+                        setActiveSection(link.sectionId);
+                        pendingSectionRef.current = link.sectionId;
+                      }
+                      closeMenu(false);
+                      menuButtonRef.current?.focus({ preventScroll: true });
                     }}
                     className={`nav-link flex min-h-10 items-center px-3 text-xs transition-colors ${
                       isActive
