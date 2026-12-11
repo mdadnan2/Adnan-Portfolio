@@ -137,7 +137,9 @@ export function ContactSection() {
             <div className="mt-6 border-b border-white/15 pb-5 sm:mt-7 sm:pb-6">
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400">Email</p>
               <a
-                href={`mailto:${personalInfo.email}`}
+                href={`https://mail.google.com/mail/u/0/?fs=1&to=${encodeURIComponent(personalInfo.email)}&tf=cm`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group mt-2 inline-flex min-h-12 w-full min-w-0 items-center justify-between gap-4 font-display text-[clamp(1.15rem,4vw,1.65rem)] leading-tight tracking-[-0.02em] text-white transition-colors hover:text-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 <span className="min-w-0 [overflow-wrap:anywhere]">{personalInfo.email}</span>
