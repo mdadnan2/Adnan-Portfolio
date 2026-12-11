@@ -57,15 +57,86 @@ export const personalInfo = {
   },
 } as const;
 
-export const skillChips = [
-  "Node.js",
-  "React",
-  "Next.js",
-  "TypeScript",
-  "NestJS",
-  "GenAI",
-  "AWS",
-] as const;
+export type SkillCategoryIcon = "frontend" | "backend" | "database" | "ai" | "cloud" | "tools";
+export type SkillTechnologyIcon =
+  | "atom" | "triangle" | "braces" | "paintbrush" | "code"
+  | "hexagon" | "boxes" | "route" | "flame" | "zap"
+  | "database" | "workflow" | "network" | "sparkles" | "search"
+  | "scan-search" | "brain" | "cloud" | "container" | "git"
+  | "github" | "test" | "file";
+
+export type TechnicalSkillCategory = {
+  title: string;
+  icon: SkillCategoryIcon;
+  technologies: { name: string; icon: SkillTechnologyIcon }[];
+};
+
+export const technicalSkillCategories: TechnicalSkillCategory[] = [
+  {
+    title: "Frontend",
+    icon: "frontend",
+    technologies: [
+      { name: "React.js", icon: "atom" },
+      { name: "Next.js", icon: "triangle" },
+      { name: "TypeScript", icon: "braces" },
+      { name: "Tailwind CSS", icon: "paintbrush" },
+      { name: "JavaScript", icon: "code" },
+    ],
+  },
+  {
+    title: "Backend & APIs",
+    icon: "backend",
+    technologies: [
+      { name: "Node.js", icon: "hexagon" },
+      { name: "NestJS", icon: "boxes" },
+      { name: "Express.js", icon: "route" },
+      { name: "Hono.js", icon: "flame" },
+      { name: "Python", icon: "code" },
+      { name: "FastAPI", icon: "zap" },
+    ],
+  },
+  {
+    title: "Databases & ORMs",
+    icon: "database",
+    technologies: [
+      { name: "MongoDB", icon: "database" },
+      { name: "PostgreSQL", icon: "database" },
+      { name: "Prisma", icon: "workflow" },
+      { name: "Mongoose", icon: "network" },
+    ],
+  },
+  {
+    title: "AI & GenAI",
+    icon: "ai",
+    technologies: [
+      { name: "Gemini", icon: "sparkles" },
+      { name: "RAG", icon: "search" },
+      { name: "Vector Search", icon: "scan-search" },
+      { name: "AI Orchestration", icon: "brain" },
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    icon: "cloud",
+    technologies: [
+      { name: "AWS", icon: "cloud" },
+      { name: "Docker", icon: "container" },
+      { name: "Vercel", icon: "triangle" },
+      { name: "Netlify", icon: "cloud" },
+      { name: "Render", icon: "cloud" },
+    ],
+  },
+  {
+    title: "Tools & Testing",
+    icon: "tools",
+    technologies: [
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github" },
+      { name: "Jest", icon: "test" },
+      { name: "Swagger/OpenAPI", icon: "file" },
+    ],
+  },
+];
 
 export type Capability = {
   icon: "backend" | "fullstack" | "systems" | "database" | "ai" | "cloud";
