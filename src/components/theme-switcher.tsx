@@ -95,7 +95,7 @@ export function ThemeSwitcher() {
       className="theme-toggle"
     >
       <span className="theme-toggle-frame" aria-hidden="true">
-        <ActiveIcon className="h-3.5 w-3.5" strokeWidth={1.75} />
+        <ActiveIcon className="h-[18px] w-[18px] sm:h-3.5 sm:w-3.5" strokeWidth={1.75} />
       </span>
     </button>
   );
