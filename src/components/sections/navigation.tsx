@@ -15,14 +15,48 @@ const navLinks = [
   { label: "Contact", href: "/#contact", sectionId: "contact" },
 ];
 
+function findActiveSection(header: HTMLElement | null) {
+  const sections = navLinks
+    .map(({ sectionId }) => document.getElementById(sectionId))
+    .filter((section): section is HTMLElement => section instanceof HTMLElement);
+  if (!sections.length) return null;
+
+  const headerHeight = header?.getBoundingClientRect().height ?? 0;
+  const activationLine = Math.min(window.innerHeight * 0.35, headerHeight + 72);
+  let activeSection = sections[0].id;
+
+  for (const section of sections) {
+    const bounds = section.getBoundingClientRect();
+    if (bounds.top <= activationLine && bounds.bottom > activationLine) {
+      activeSection = section.id;
+      break;
+    }
+    if (bounds.top <= activationLine) activeSection = section.id;
+  }
+
+  const atPageBottom =
+    window.scrollY + window.innerHeight >=
+    document.documentElement.scrollHeight - 2;
+  if (atPageBottom) activeSection = sections[sections.length - 1].id;
+
+  return activeSection;
+}
+
 export function Navigation() {
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  const openRef = useRef(false);
   const pathname = usePathname();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const pendingSectionRef = useRef<string | null>(null);
+  const refreshActiveSectionRef = useRef<() => void>(() => {});
+
+  function setMenuOpen(nextOpen: boolean) {
+    openRef.current = nextOpen;
+    setOpen(nextOpen);
+  }
 
   useEffect(() => {
     if (pathname !== "/") {
@@ -30,55 +64,31 @@ export function Navigation() {
       return;
     }
 
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        navLinks.map(({ sectionId }) => `#${sectionId}`).join(",")
-      )
-    );
-    if (!sections.length) return;
-
     let frame = 0;
     let updateScheduled = false;
 
     const updateActiveSection = () => {
-      if (updateScheduled) return;
+      if (openRef.current || updateScheduled) return;
 
       updateScheduled = true;
       frame = window.requestAnimationFrame(() => {
         updateScheduled = false;
-        const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 0;
-        const activationLine = Math.min(
-          window.innerHeight * 0.35,
-          headerHeight + 72
-        );
-        let nextActiveSection = sections[0].id;
-
-        for (const section of sections) {
-          const bounds = section.getBoundingClientRect();
-          if (bounds.top <= activationLine && bounds.bottom > activationLine) {
-            nextActiveSection = section.id;
-            break;
-          }
-          if (bounds.top <= activationLine) nextActiveSection = section.id;
-        }
-
-        const atPageBottom =
-          window.scrollY + window.innerHeight >=
-          document.documentElement.scrollHeight - 2;
-        if (atPageBottom) nextActiveSection = sections[sections.length - 1].id;
-
-        setActiveSection(nextActiveSection);
+        if (!openRef.current) setActiveSection(findActiveSection(headerRef.current));
       });
     };
+    refreshActiveSectionRef.current = updateActiveSection;
 
     window.addEventListener("scroll", updateActiveSection, { passive: true });
     window.addEventListener("resize", updateActiveSection);
+    window.addEventListener("hashchange", updateActiveSection);
     updateActiveSection();
 
     return () => {
       window.removeEventListener("scroll", updateActiveSection);
       window.removeEventListener("resize", updateActiveSection);
+      window.removeEventListener("hashchange", updateActiveSection);
       if (frame) window.cancelAnimationFrame(frame);
+      refreshActiveSectionRef.current = () => {};
     };
   }, [pathname]);
 
@@ -112,6 +122,9 @@ export function Navigation() {
       root.style.scrollBehavior = "auto";
       window.scrollTo(0, scrollY);
       root.style.scrollBehavior = previousScrollBehavior;
+      if (!pendingSectionRef.current) {
+        window.requestAnimationFrame(() => refreshActiveSectionRef.current());
+      }
     };
   }, [open]);
 
@@ -136,7 +149,7 @@ export function Navigation() {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpen(false);
+        setMenuOpen(false);
         menuButtonRef.current?.focus({ preventScroll: true });
       }
     };
@@ -147,7 +160,7 @@ export function Navigation() {
         !menuRef.current?.contains(target) &&
         !menuButtonRef.current?.contains(target)
       ) {
-        setOpen(false);
+        setMenuOpen(false);
       }
     };
 
@@ -161,12 +174,12 @@ export function Navigation() {
   }, [open]);
 
   function closeMenu(restoreFocus = true) {
-    setOpen(false);
+    setMenuOpen(false);
     if (restoreFocus) menuButtonRef.current?.focus({ preventScroll: true });
   }
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 border-b border-white/10 bg-background">
+    <header ref={headerRef} className="sticky top-0 z-50 isolate border-b border-white/10 bg-background">
       <nav aria-label="Primary" className="site-container relative">
         <div className="flex h-16 items-center justify-between gap-4 sm:h-20 lg:h-[72px]">
           <Link
@@ -206,7 +219,13 @@ export function Navigation() {
             <button
               ref={menuButtonRef}
               type="button"
-              onClick={() => setOpen((value) => !value)}
+              onClick={() => {
+                const nextOpen = !openRef.current;
+                if (nextOpen && pathname === "/") {
+                  setActiveSection(findActiveSection(headerRef.current));
+                }
+                setMenuOpen(nextOpen);
+              }}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close navigation menu" : "Open navigation menu"}
@@ -222,8 +241,9 @@ export function Navigation() {
           id="mobile-menu"
           aria-hidden={!open}
           inert={!open}
-          className={`absolute left-0 right-0 top-full z-50 overflow-y-auto border-white/10 bg-background transition-[max-height,opacity,visibility] duration-200 motion-reduce:transition-none lg:hidden ${
-            open ? "visible max-h-[calc(100dvh-4rem)] border-t pb-3 opacity-100" : "invisible pointer-events-none max-h-0 border-t-0 pb-0 opacity-0"
+          data-open={open}
+          className={`mobile-nav-panel absolute left-0 right-0 top-full z-50 border-white/10 bg-background lg:hidden ${
+            open ? "border-t pb-3" : "border-t-0 pb-0"
           }`}
         >
           <ul className="grid grid-cols-1 gap-1 border border-white/10 p-2 pt-2">

@@ -108,6 +108,37 @@
       rgb(var(--surface) / 0.86);
   }
 
+  .mobile-nav-panel {
+    max-height: 0;
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(-0.25rem);
+    visibility: hidden;
+    pointer-events: none;
+    background-color: rgb(var(--background));
+    transition:
+      max-height 200ms ease,
+      opacity 160ms ease,
+      transform 160ms ease,
+      visibility 0s linear 200ms;
+  }
+
+  .mobile-nav-panel[data-open="true"] {
+    max-height: calc(100dvh - 4rem);
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-nav-panel {
+      transition-duration: 0.01ms;
+      transition-delay: 0s;
+    }
+  }
+
   :root:not(.light) .case-study-page {
     background-image: none;
   }
