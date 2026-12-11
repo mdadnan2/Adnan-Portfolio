@@ -92,7 +92,7 @@ export function HeroSection() {
                     rel={external ? "noreferrer" : undefined}
                     className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-brand-soft"
                   >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                     {label}
                     {external ? <span className="sr-only">(opens in a new tab)</span> : null}
                   </a>
