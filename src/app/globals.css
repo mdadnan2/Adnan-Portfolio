@@ -96,6 +96,18 @@
       radial-gradient(ellipse 64rem 50rem at 0% 100%, rgb(253 208 146 / 0.12), transparent 70%);
   }
 
+  .project-flow-surface {
+    background:
+      radial-gradient(ellipse 75% 80% at 100% 0%, rgb(var(--accent) / 0.09), transparent 72%),
+      rgb(var(--surface) / 0.58);
+  }
+
+  :root.light .project-flow-surface {
+    background:
+      radial-gradient(ellipse 75% 80% at 100% 0%, rgb(var(--accent) / 0.1), transparent 72%),
+      rgb(var(--surface) / 0.86);
+  }
+
   :root:not(.light) .case-study-page {
     background-image: none;
   }

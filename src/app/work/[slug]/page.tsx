@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -13,6 +12,7 @@ import {
 import { Navigation } from "@/components/sections/navigation";
 import { Footer } from "@/components/sections/footer";
 import { ArchitectureDiagram } from "@/components/case-study/architecture-diagram";
+import { ProjectFlowVisual } from "@/components/case-study/project-flow-visual";
 import { ProjectTableOfContents } from "@/components/case-study/project-table-of-contents";
 import { Reveal } from "@/components/reveal";
 import { orderedProjects, personalInfo } from "@/data/portfolio";
@@ -205,23 +205,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </dl>
             </div>
 
-            <figure className="mt-10 border-t border-white/15 pt-10">
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-ink-card">
-                <Image
-                  src={project.image.src}
-                  alt={project.image.alt}
-                  width={1200}
-                  height={750}
-                  unoptimized
-                  priority
-                  sizes="(min-width: 1152px) 1100px, 100vw"
-                  className="h-auto w-full"
-                />
-              </div>
-              <figcaption className="mt-3 text-xs text-zinc-400">
-                {project.image.caption}
-              </figcaption>
-            </figure>
+            <div className="mt-10 border-t border-white/15 pt-10">
+              <ProjectFlowVisual flow={project.flow} />
+            </div>
           </div>
 
           <div className="site-container grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16 lg:py-20">

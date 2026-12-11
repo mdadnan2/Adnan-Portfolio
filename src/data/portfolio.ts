@@ -1,12 +1,35 @@
-export type ProjectImage = {
-  src: string;
-  alt: string;
-  caption: string;
-};
-
 export type ArchitectureNode = {
   label: string;
   detail: string;
+};
+
+export type ProjectFlowIcon =
+  | "search" | "calendar" | "clipboard" | "payment" | "shield" | "check"
+  | "test" | "tag" | "receipt" | "users" | "history" | "upload"
+  | "document" | "chunk" | "vector" | "ai" | "schedule" | "breaks"
+  | "booking" | "availability" | "slots" | "meal" | "cancel" | "bulk"
+  | "pricing" | "analytics" | "discovery" | "manual" | "import"
+  | "normalize" | "dedupe" | "review" | "export" | "student" | "profile"
+  | "course" | "notification" | "package" | "public" | "enquiry"
+  | "status" | "follow-up";
+
+export type ProjectFlowNode = {
+  id: string;
+  stage: number;
+  label: string;
+  detail: string;
+  icon: ProjectFlowIcon;
+};
+
+export type ProjectFlowConnection = {
+  from: string;
+  to: string;
+};
+
+export type ProjectFlow = {
+  title: string;
+  nodes: ProjectFlowNode[];
+  connections: ProjectFlowConnection[];
 };
 
 export type Challenge = {
@@ -34,7 +57,7 @@ export type Project = {
   challenges: Challenge[];
   learnings: string[];
   outcome: string[];
-  image: ProjectImage;
+  flow: ProjectFlow;
   tags: string[];
   repo?: string;
   demo?: string;
@@ -234,6 +257,24 @@ export const projects: Project[] = [
       "Admin verification or rejection of submitted payment proof",
       "Admin workflows for bookings, services, slots, and patient records",
     ],
+    flow: {
+      title: "Healthcare Booking Flow",
+      nodes: [
+        { id: "services", stage: 0, label: "Browse Services", detail: "Review care services and service areas.", icon: "search" },
+        { id: "appointment", stage: 1, label: "Select Appointment", detail: "Choose immediate or scheduled care.", icon: "calendar" },
+        { id: "request", stage: 2, label: "Submit Booking Request", detail: "Provide service and appointment details.", icon: "clipboard" },
+        { id: "proof", stage: 3, label: "UPI Payment Proof", detail: "Submit proof for staff review.", icon: "payment" },
+        { id: "verification", stage: 4, label: "Admin Verification", detail: "Staff approve or reject submitted proof.", icon: "shield" },
+        { id: "confirmation", stage: 5, label: "Booking Confirmation", detail: "Booking proceeds after proof approval.", icon: "check" },
+      ],
+      connections: [
+        { from: "services", to: "appointment" },
+        { from: "appointment", to: "request" },
+        { from: "request", to: "proof" },
+        { from: "proof", to: "verification" },
+        { from: "verification", to: "confirmation" },
+      ],
+    },
     tech: ["Next.js", "React.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS"],
     challenges: [
       {
@@ -260,11 +301,6 @@ export const projects: Project[] = [
       "Connects public service discovery and appointment requests to staff booking operations.",
       "Supports UPI proof submission with administrator verification or rejection.",
     ],
-    image: {
-      src: "/projects/mediconnect.svg",
-      alt: "Illustrative MediConnect flow from service selection and appointment request to UPI proof review by staff.",
-      caption: "MediConnect — public booking and administrator payment verification.",
-    },
     tags: ["Service Booking", "UPI Verification", "Admin Operations"],
   },
   {
@@ -310,6 +346,24 @@ export const projects: Project[] = [
       "Clinical permissions and append-only permission audit",
       "Centralized validation and Docker deployment workflow",
     ],
+    flow: {
+      title: "Laboratory Operations Flow",
+      nodes: [
+        { id: "tests", stage: 0, label: "Test Management", detail: "Manage tests, samples, and reports.", icon: "test" },
+        { id: "pricing", stage: 1, label: "Test Pricing", detail: "Maintain test pricing details.", icon: "tag" },
+        { id: "billing", stage: 2, label: "Billing Workflow", detail: "Handle billing as part of lab operations.", icon: "receipt" },
+        { id: "staff", stage: 3, label: "Staff & Technician Access", detail: "Support staff and technician roles.", icon: "users" },
+        { id: "permissions", stage: 4, label: "Permission Controls", detail: "Check access to protected actions.", icon: "shield" },
+        { id: "audit", stage: 5, label: "Audit Trail", detail: "Record critical permission changes.", icon: "history" },
+      ],
+      connections: [
+        { from: "tests", to: "pricing" },
+        { from: "pricing", to: "billing" },
+        { from: "billing", to: "staff" },
+        { from: "staff", to: "permissions" },
+        { from: "permissions", to: "audit" },
+      ],
+    },
     tech: ["Node.js", "JavaScript", "Express.js", "MongoDB", "Mongoose", "JWT", "Docker"],
     challenges: [
       {
@@ -331,11 +385,6 @@ export const projects: Project[] = [
       "Gave lab teams a consistent backend for sample and report workflows.",
       "Made access to sensitive records traceable through audit logs.",
     ],
-    image: {
-      src: "/projects/labnexa.svg",
-      alt: "Illustration of lab sample flow with test tubes, reports, and audit checkpoints.",
-      caption: "Illustrative LabNexa dashboard with sample records for pathology workflows.",
-    },
     tags: ["Backend Architecture", "RBAC", "Audit Trails"],
   },
   {
@@ -384,6 +433,24 @@ export const projects: Project[] = [
       "Reusable request validation",
       "Centralized exception handling",
     ],
+    flow: {
+      title: "Appointment Scheduling Flow",
+      nodes: [
+        { id: "provider-schedules", stage: 0, label: "Provider Schedules", detail: "Configured working hours and services.", icon: "schedule" },
+        { id: "breaks-holidays", stage: 0, label: "Breaks & Holidays", detail: "Excluded time ranges.", icon: "breaks" },
+        { id: "existing-bookings", stage: 0, label: "Existing Bookings", detail: "Already reserved appointment times.", icon: "booking" },
+        { id: "availability", stage: 1, label: "Availability Calculation", detail: "Apply schedules and booking rules.", icon: "availability" },
+        { id: "available-slots", stage: 2, label: "Available Slots", detail: "Return open appointment times.", icon: "slots" },
+        { id: "booking-workflow", stage: 3, label: "Booking Workflow", detail: "Book and manage appointments.", icon: "booking" },
+      ],
+      connections: [
+        { from: "provider-schedules", to: "availability" },
+        { from: "breaks-holidays", to: "availability" },
+        { from: "existing-bookings", to: "availability" },
+        { from: "availability", to: "available-slots" },
+        { from: "available-slots", to: "booking-workflow" },
+      ],
+    },
     tech: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Passport JWT", "date-fns", "date-fns-tz"],
     challenges: [
       {
@@ -410,11 +477,6 @@ export const projects: Project[] = [
       "Brings provider availability, appointment management, and patient booking history into one scheduling workflow.",
       "Exposes dashboard analytics for scheduling activity.",
     ],
-    image: {
-      src: "/projects/slot-optimizer.svg",
-      alt: "IntelliSlot scheduling timeline with available appointment slots and utilization bars.",
-      caption: "IntelliSlot — dynamic appointment availability with utilization analytics.",
-    },
     tags: ["Availability Rules", "Query Optimization", "Analytics API"],
     repo: "https://github.com/mdadnan2/IntelliSlot.git",
     demo: "https://getsmartslots.vercel.app",
@@ -465,6 +527,24 @@ export const projects: Project[] = [
       "Multi-agent execution with shared context and execution metadata",
       "Claim-level verification outcomes for supported, unsupported, or insufficient evidence",
     ],
+    flow: {
+      title: "AI Document Processing Flow",
+      nodes: [
+        { id: "ingestion", stage: 0, label: "PDF Ingestion", detail: "Add documents to a user's workspace.", icon: "upload" },
+        { id: "processing", stage: 1, label: "Document Processing", detail: "Extract text from uploaded PDFs.", icon: "document" },
+        { id: "embeddings", stage: 2, label: "Chunking & Embeddings", detail: "Split text and create embeddings.", icon: "chunk" },
+        { id: "retrieval", stage: 3, label: "Vector Retrieval", detail: "Find relevant passages with pgvector.", icon: "vector" },
+        { id: "generation", stage: 4, label: "AI Response Generation", detail: "Generate an answer grounded in retrieved context.", icon: "ai" },
+        { id: "verification", stage: 5, label: "Claim-level Verification", detail: "Check supported, unsupported, or insufficient claims.", icon: "check" },
+      ],
+      connections: [
+        { from: "ingestion", to: "processing" },
+        { from: "processing", to: "embeddings" },
+        { from: "embeddings", to: "retrieval" },
+        { from: "retrieval", to: "generation" },
+        { from: "generation", to: "verification" },
+      ],
+    },
     tech: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Gemini", "Reranking", "AI Orchestration"],
     challenges: [
       {
@@ -491,11 +571,6 @@ export const projects: Project[] = [
       "Combines document ingestion, retrieval, generation, and claim verification in one question-answering flow.",
       "Reports evidence status so users can distinguish supported claims from missing or conflicting evidence.",
     ],
-    image: {
-      src: "/projects/docmind.svg",
-      alt: "Illustration of a document being chunked into vectors and answered by a chat interface.",
-      caption: "DocMind — document ingestion, vector retrieval, and grounded chat.",
-    },
     tags: ["RAG", "pgvector", "Semantic Search"],
   },
   {
@@ -541,6 +616,22 @@ export const projects: Project[] = [
       "Per-user pricing with price history",
       "Spending analytics and an administrative dashboard",
     ],
+    flow: {
+      title: "Meal Management Flow",
+      nodes: [
+        { id: "meal-management", stage: 0, label: "Meal Management", detail: "Manage meal records across user and admin views.", icon: "meal" },
+        { id: "scheduling", stage: 1, label: "Schedule Meals", detail: "Create and update meal schedules.", icon: "calendar" },
+        { id: "cancellations", stage: 2, label: "Cancellations & Bulk Changes", detail: "Handle individual and bulk meal updates.", icon: "cancel" },
+        { id: "pricing-history", stage: 3, label: "Per-user Pricing", detail: "Keep rates with their price history.", icon: "pricing" },
+        { id: "spending", stage: 4, label: "Spend Analytics", detail: "Review meal spending summaries.", icon: "analytics" },
+      ],
+      connections: [
+        { from: "meal-management", to: "scheduling" },
+        { from: "scheduling", to: "cancellations" },
+        { from: "cancellations", to: "pricing-history" },
+        { from: "pricing-history", to: "spending" },
+      ],
+    },
     tech: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Tailwind CSS"],
     challenges: [
       {
@@ -562,11 +653,6 @@ export const projects: Project[] = [
       "Brings meal scheduling, cancellation, pricing, and spend views into one application.",
       "Provides distinct workflows for users and administrators.",
     ],
-    image: {
-      src: "/projects/tiffin360.svg",
-      alt: "Illustrative meal calendar showing scheduled meals and a weekly meal plan.",
-      caption: "Tiffin360 — meal scheduling and per-user meal management.",
-    },
     tags: ["Meal Scheduling", "Price History", "NestJS"],
     repo: "https://github.com/mdadnan2/Tiffin-Management-Service",
     demo: "https://tiffin360.vercel.app/",
@@ -615,6 +701,26 @@ export const projects: Project[] = [
       "Search, filtering, and pagination",
       "CSV export",
     ],
+    flow: {
+      title: "Lead Management Flow",
+      nodes: [
+        { id: "discovery", stage: 0, label: "Business Discovery", detail: "Search by category and location; capture public email when found.", icon: "discovery" },
+        { id: "manual-entry", stage: 0, label: "Manual Entry", detail: "Add a lead directly.", icon: "manual" },
+        { id: "file-import", stage: 0, label: "File Import", detail: "Import CSV or JSON records.", icon: "import" },
+        { id: "normalization", stage: 1, label: "Normalize Records", detail: "Standardize fields from different sources.", icon: "normalize" },
+        { id: "duplicates", stage: 2, label: "Duplicate Checks", detail: "Review records for duplicates.", icon: "dedupe" },
+        { id: "lead-review", stage: 3, label: "Search & Review", detail: "Filter and page through lead records.", icon: "review" },
+        { id: "csv-export", stage: 4, label: "CSV Export", detail: "Export reviewed lead data.", icon: "export" },
+      ],
+      connections: [
+        { from: "discovery", to: "normalization" },
+        { from: "manual-entry", to: "normalization" },
+        { from: "file-import", to: "normalization" },
+        { from: "normalization", to: "duplicates" },
+        { from: "duplicates", to: "lead-review" },
+        { from: "lead-review", to: "csv-export" },
+      ],
+    },
     tech: ["React", "Vite", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "Mongoose", "Apify", "Puppeteer", "Axios", "Zod"],
     challenges: [
       {
@@ -636,11 +742,6 @@ export const projects: Project[] = [
       "Brings lead discovery, enrichment, review, and export into one workflow.",
       "Supports manual and imported records alongside source-based business discovery.",
     ],
-    image: {
-      src: "/projects/leadflow.svg",
-      alt: "Illustration of a business lead workspace for discovery, review, and export.",
-      caption: "LeadFlow — business lead collection and enrichment workflows.",
-    },
     tags: ["Lead Enrichment", "Deduplication", "CSV Export"],
     repo: "https://github.com/mdadnan2/business-lead-management-platform.git",
   },
@@ -677,6 +778,22 @@ export const projects: Project[] = [
       "Email service integration",
       "Swagger API documentation",
     ],
+    flow: {
+      title: "Coaching Management Flow",
+      nodes: [
+        { id: "registration", stage: 0, label: "Student Registration", detail: "Create student accounts.", icon: "student" },
+        { id: "profiles", stage: 1, label: "Student Profiles", detail: "Manage student information.", icon: "profile" },
+        { id: "courses", stage: 2, label: "Courses & Chapters", detail: "Organize learning records.", icon: "course" },
+        { id: "notifications", stage: 3, label: "Notification Settings", detail: "Manage user preferences.", icon: "notification" },
+        { id: "administration", stage: 4, label: "Admin Statistics", detail: "Review administrative summaries.", icon: "analytics" },
+      ],
+      connections: [
+        { from: "registration", to: "profiles" },
+        { from: "profiles", to: "courses" },
+        { from: "courses", to: "notifications" },
+        { from: "notifications", to: "administration" },
+      ],
+    },
     tech: ["React", "Redux Toolkit", "Material UI", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Swagger"],
     challenges: [
       { challenge: "Keeping student and course workflows connected across the UI and API.", solution: "Integrated React views with REST endpoints and organized shared client state with Redux Toolkit." },
@@ -690,11 +807,6 @@ export const projects: Project[] = [
       "Connects student and course management workflows through an integrated web application and API.",
       "Provides administration views for student records and system activity.",
     ],
-    image: {
-      src: "/projects/coaching-management.svg",
-      alt: "Illustrative education management layout connecting student, course, and chapter records.",
-      caption: "Coaching Management System — student and course administration workflows.",
-    },
     tags: ["Student Management", "REST API", "MongoDB"],
     repo: "https://github.com/mdadnan2/Coaching-Management-System",
     demo: "https://coaching360.vercel.app/",
@@ -733,6 +845,24 @@ export const projects: Project[] = [
       "Notes and follow-up workflows",
       "Administrative dashboard statistics",
     ],
+    flow: {
+      title: "Travel Enquiry Flow",
+      nodes: [
+        { id: "packages", stage: 0, label: "Package Management", detail: "Manage travel packages and services.", icon: "package" },
+        { id: "public-site", stage: 1, label: "Public Package Pages", detail: "Present travel packages to visitors.", icon: "public" },
+        { id: "enquiry", stage: 2, label: "Enquiry Submission", detail: "Collect customer travel enquiries.", icon: "enquiry" },
+        { id: "admin-review", stage: 3, label: "Admin Review", detail: "Review submitted enquiries.", icon: "review" },
+        { id: "status-notes", stage: 4, label: "Status & Notes", detail: "Track updates and enquiry notes.", icon: "status" },
+        { id: "follow-up", stage: 5, label: "Follow-up", detail: "Continue enquiry follow-up work.", icon: "follow-up" },
+      ],
+      connections: [
+        { from: "packages", to: "public-site" },
+        { from: "public-site", to: "enquiry" },
+        { from: "enquiry", to: "admin-review" },
+        { from: "admin-review", to: "status-notes" },
+        { from: "status-notes", to: "follow-up" },
+      ],
+    },
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Express.js", "PostgreSQL", "JWT", "Zod"],
     challenges: [
       { challenge: "Coordinating public browsing with administrative enquiry handling across separate apps.", solution: "Organized the work as distinct web, admin, and API applications in a monorepo." },
@@ -746,11 +876,6 @@ export const projects: Project[] = [
       "Pairs a public travel presence with enquiry and package administration workflows.",
       "Centralizes enquiry review, notes, and status management for follow-up.",
     ],
-    image: {
-      src: "/projects/al-kadir-travel.svg",
-      alt: "Illustrative travel enquiry flow connecting a public destination page to an admin follow-up view.",
-      caption: "Al-Kadir Travel Agency — public discovery and enquiry administration.",
-    },
     tags: ["Monorepo", "PostgreSQL", "Enquiry Workflow"],
     repo: "https://github.com/mdadnan2/Al-Kadir-Travel-Agency",
     demo: "https://alkadirtravels.vercel.app/",
