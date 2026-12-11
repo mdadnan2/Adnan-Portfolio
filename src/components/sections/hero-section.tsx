@@ -83,7 +83,7 @@ export function HeroSection() {
               </a>
             </div>
 
-            <ul aria-label="Contact and social links" className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+            <ul aria-label="Contact and social links" className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-1 sm:justify-start">
               {socials.map(({ label, href, Icon, external }) => (
                 <li key={label}>
                   <a
