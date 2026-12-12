@@ -6,9 +6,9 @@ import { ResponsiveEmailLink } from "@/components/responsive-email-link";
 const socials = [
   {
     label: "Email",
-    href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}`,
+    href: `mailto:${personalInfo.email}`,
     Icon: Mail,
-    external: true,
+    external: false,
   },
   { label: "LinkedIn", href: personalInfo.social.linkedin, Icon: Linkedin, external: true },
   { label: "GitHub", href: personalInfo.social.github, Icon: Github, external: true },
@@ -90,7 +90,6 @@ export function HeroSection() {
               {label === "Email" ? (
                 <ResponsiveEmailLink
                   email={personalInfo.email}
-                  desktopHref={href}
                   className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-brand-soft"
                 >
                   <Icon className="h-[18px] w-[18px]" aria-hidden="true" />

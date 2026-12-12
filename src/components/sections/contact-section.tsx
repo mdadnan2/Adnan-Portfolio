@@ -139,7 +139,6 @@ export function ContactSection() {
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400">Email</p>
               <ResponsiveEmailLink
                 email={personalInfo.email}
-                desktopHref={`https://mail.google.com/mail/u/0/?fs=1&to=${encodeURIComponent(personalInfo.email)}&tf=cm`}
                 className="group mt-2 inline-flex min-h-12 w-full min-w-0 items-center justify-between gap-4 font-display text-[clamp(1.15rem,4vw,1.65rem)] leading-tight tracking-[-0.02em] text-white transition-colors hover:text-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 <span className="min-w-0 [overflow-wrap:anywhere]">{personalInfo.email}</span>
