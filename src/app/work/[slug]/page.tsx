@@ -15,7 +15,7 @@ import { ArchitectureDiagram } from "@/components/case-study/architecture-diagra
 import { ProjectFlowVisual } from "@/components/case-study/project-flow-visual";
 import { ProjectTableOfContents } from "@/components/case-study/project-table-of-contents";
 import { Reveal } from "@/components/reveal";
-import { orderedProjects, personalInfo } from "@/data/portfolio";
+import { orderedProjects } from "@/data/portfolio";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -90,11 +90,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
     description: project.summary,
     url: `https://www.mdadnan.site/work/${project.slug}`,
     keywords: project.tech.join(", "),
-    creator: {
-      "@type": "Person",
-      name: personalInfo.name,
-      url: "https://www.mdadnan.site/",
-    },
+    creator: { "@id": "https://www.mdadnan.site/#person" },
   };
 
   const tableOfContentsItems = [
@@ -395,7 +391,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
           <nav
             aria-label="Project navigation"
-            className="site-container grid gap-3 border-t border-white/[0.06] py-10 sm:grid-cols-2"
+            className="site-container grid gap-3 border-t border-white/[0.06] py-10 sm:grid-cols-3"
           >
             <Link
               href={`/work/${previousProject.slug}`}
@@ -407,6 +403,17 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </span>
               <span className="mt-2 block text-base font-semibold text-white group-hover:text-brand-soft">
                 {previousProject.title}
+              </span>
+            </Link>
+            <Link
+              href="/work"
+              className="group rounded-xl border border-white/10 bg-ink-card/50 p-5 text-center transition-colors hover:border-brand/40"
+            >
+              <span className="inline-flex items-center gap-1.5 font-sans text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+                All Projects
+              </span>
+              <span className="mt-2 block text-base font-semibold text-white group-hover:text-brand-soft">
+                Browse the project list
               </span>
             </Link>
             <Link

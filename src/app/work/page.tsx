@@ -12,19 +12,37 @@ import { Navigation } from "@/components/sections/navigation";
 import { ProjectCategory } from "@/components/project-category";
 
 export const metadata: Metadata = {
-  title: "Work",
-  description: "Company, personal, and client engineering projects by Mohammad Adnan.",
+  title: "Selected Projects",
+  description:
+    "Selected engineering projects by Mohammad Adnan, spanning full-stack products, backend systems, appointment scheduling, and AI-powered document workflows.",
   alternates: { canonical: "/work" },
   openGraph: {
     type: "website",
-    title: "Work | Mohammad Adnan",
-    description: "Explore company, personal, and client engineering projects.",
+    siteName: "Mohammad Adnan Portfolio",
+    title: "Selected Projects | Mohammad Adnan",
+    description:
+      "Selected engineering projects by Mohammad Adnan, spanning full-stack products, backend systems, appointment scheduling, and AI-powered document workflows.",
     url: "/work",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Selected engineering projects by Mohammad Adnan, showcasing full-stack, backend, healthcare, scheduling, and AI applications.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Work | Mohammad Adnan",
-    description: "Explore company, personal, and client engineering projects.",
+    title: "Selected Projects | Mohammad Adnan",
+    description:
+      "Selected engineering projects by Mohammad Adnan, spanning full-stack products, backend systems, appointment scheduling, and AI-powered document workflows.",
+    images: [
+      {
+        url: "/og-image.png",
+        alt: "Selected engineering projects by Mohammad Adnan, showcasing full-stack, backend, healthcare, scheduling, and AI applications.",
+      },
+    ],
   },
 };
 
@@ -106,10 +124,10 @@ export default function WorkPage() {
         <div className="site-container pb-10 pt-14 sm:pt-20">
           <div>
             <h1 className="font-display text-[32px] font-normal leading-[0.98] tracking-[-0.035em] text-white sm:text-[44px] md:text-[52px]">
-              Systems in production. Problems solved.
+              Selected Full-Stack Projects
             </h1>
             <p className="mt-5 max-w-[68ch] text-sm leading-6 text-zinc-300 sm:text-base sm:leading-7">
-              A selection of current and past work, with the engineering scope, technologies, and contribution behind each system.
+              Explore case studies spanning full-stack applications, backend systems, healthcare platforms, scheduling solutions, and AI-powered applications, with their engineering scope, technologies, and contributions.
             </p>
           </div>
 
