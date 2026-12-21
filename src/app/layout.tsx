@@ -52,9 +52,6 @@ export const metadata: Metadata = {
   authors: [{ name: personalInfo.name }],
   creator: personalInfo.name,
   applicationName: "Mohammad Adnan Portfolio",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -63,12 +60,26 @@ export const metadata: Metadata = {
     title: "Mohammad Adnan — Full-Stack Developer",
     description:
       "Full-Stack Developer specializing in Node.js, React, Next.js, backend engineering, AI/GenAI, PostgreSQL, and AWS.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Mohammad Adnan — Full-Stack Developer, 3+ years in engineering, Pune, India.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Mohammad Adnan — Full-Stack Developer",
     description:
-      "Full-Stack Developer building scalable applications with robust backend architecture, AI integration, and cloud deployment.",
+      "Full-Stack Developer specializing in Node.js, React, Next.js, backend engineering, AI/GenAI, PostgreSQL, and AWS.",
+    images: [
+      {
+        url: "/og-image.png",
+        alt: "Mohammad Adnan — Full-Stack Developer, 3+ years in engineering, Pune, India.",
+      },
+    ],
   },
   robots: {
     index: true,
@@ -130,13 +141,6 @@ export default function RootLayout({
     ],
   };
 
-  const profilePageSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    url: siteUrl,
-    mainEntity: { "@id": `${siteUrl}/#person` },
-  };
-
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -176,10 +180,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
         />
 
         {children}
