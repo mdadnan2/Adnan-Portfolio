@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import { projects } from "@/data/portfolio";
 
-export const alt = "Mohammad Adnan — Full-Stack Developer case study";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -104,7 +103,7 @@ export default async function CaseStudyOpengraphImage({ params }: ImageProps) {
           }}
         >
           <span style={{ color: "#B8B7AF", fontSize: "20px" }}>{tech}</span>
-          <span style={{ color: "#E8B64E", fontSize: "20px" }}>mdadnan.site</span>
+          <span style={{ color: "#E8B64E", fontSize: "20px" }}>www.mdadnan.site</span>
         </div>
       </div>
     ),

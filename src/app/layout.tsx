@@ -24,11 +24,11 @@ export const metadata: Metadata = {
     icon: "/favicon.svg",
   },
   title: {
-    default: "Mohammad Adnan — Full-Stack Developer",
+    default: "Mohammad Adnan | Full-Stack Developer in Pune",
     template: "%s | Mohammad Adnan",
   },
   description:
-    "Full-Stack Developer specializing in Node.js, React, Next.js, backend engineering, AI/GenAI, PostgreSQL, and AWS.",
+    "Mohammad Adnan is a Pune-based Full-Stack Developer working with Node.js, TypeScript, React, Next.js, and NestJS across backend and GenAI projects.",
   keywords: [
     "Mohammad Adnan",
     "Full-Stack Developer",
@@ -57,9 +57,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "Mohammad Adnan Portfolio",
-    title: "Mohammad Adnan — Full-Stack Developer",
+    title: "Mohammad Adnan | Full-Stack Developer in Pune",
     description:
-      "Full-Stack Developer specializing in Node.js, React, Next.js, backend engineering, AI/GenAI, PostgreSQL, and AWS.",
+      "Mohammad Adnan is a Pune-based Full-Stack Developer working with Node.js, TypeScript, React, Next.js, and NestJS across backend and GenAI projects.",
     images: [
       {
         url: "/og-image.png",
@@ -71,9 +71,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohammad Adnan — Full-Stack Developer",
+    title: "Mohammad Adnan | Full-Stack Developer in Pune",
     description:
-      "Full-Stack Developer specializing in Node.js, React, Next.js, backend engineering, AI/GenAI, PostgreSQL, and AWS.",
+      "Mohammad Adnan is a Pune-based Full-Stack Developer working with Node.js, TypeScript, React, Next.js, and NestJS across backend and GenAI projects.",
     images: [
       {
         url: "/og-image.png",

@@ -37,20 +37,34 @@ export async function generateMetadata({
     return { title: "Case Study Not Found" };
   }
 
+  const projectImageAlt = `${project.title}: ${project.subtitle}. ${project.category}. Technologies: ${project.tech.slice(0, 5).join(", ")}.`;
+  const projectImageUrl = `/work/${project.slug}/opengraph-image`;
+
   return {
     title: `${project.title} — ${project.subtitle}`,
     description: project.summary,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       type: "article",
+      locale: "en_US",
+      siteName: "Mohammad Adnan Portfolio",
       title: `${project.title} — ${project.subtitle}`,
       description: project.summary,
       url: `/work/${project.slug}`,
+      images: [
+        {
+          url: projectImageUrl,
+          width: 1200,
+          height: 630,
+          alt: projectImageAlt,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.title} — ${project.subtitle}`,
       description: project.summary,
+      images: [{ url: projectImageUrl, alt: projectImageAlt }],
     },
   };
 }

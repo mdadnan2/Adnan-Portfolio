@@ -69,7 +69,7 @@ export const personalInfo = {
   name: "Mohammad Adnan",
   title: "Full-Stack Developer",
   tagline:
-    "Building scalable full-stack applications with 3+ years of experience across backend architecture, AI integration, and cloud deployment.",
+    "Based in Pune, I build end-to-end applications that connect React and Next.js interfaces to TypeScript, Node.js, and NestJS services, with GenAI applied to practical product workflows.",
   email: "adnanmd2410@gmail.com",
   phone: "+91 9356576610",
   location: "Pune, India",
@@ -808,7 +808,6 @@ export const projects: Project[] = [
       "Provides administration views for student records and system activity.",
     ],
     tags: ["Student Management", "REST API", "MongoDB"],
-    repo: "https://github.com/mdadnan2/Coaching-Management-System",
     demo: "https://coaching360.vercel.app/",
   },
   {
@@ -877,7 +876,6 @@ export const projects: Project[] = [
       "Centralizes enquiry review, notes, and status management for follow-up.",
     ],
     tags: ["Monorepo", "PostgreSQL", "Enquiry Workflow"],
-    repo: "https://github.com/mdadnan2/Al-Kadir-Travel-Agency",
     demo: "https://alkadirtravels.vercel.app/",
     scopeNotes: [
       "The admin enquiry service can use an explicitly isolated mock data source; mock records should not be presented as live API data.",

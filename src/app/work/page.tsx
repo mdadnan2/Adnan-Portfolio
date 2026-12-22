@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Selected engineering projects by Mohammad Adnan, showcasing full-stack, backend, healthcare, scheduling, and AI applications.",
+        alt: "Mohammad Adnan, Full-Stack Developer, 3+ years in engineering, Pune, India, and his technology stack.",
       },
     ],
   },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og-image.png",
-        alt: "Selected engineering projects by Mohammad Adnan, showcasing full-stack, backend, healthcare, scheduling, and AI applications.",
+        alt: "Mohammad Adnan, Full-Stack Developer, 3+ years in engineering, Pune, India, and his technology stack.",
       },
     ],
   },
