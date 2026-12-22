@@ -398,7 +398,7 @@ export const projects: Project[] = [
     order: 5,
     ownership: "personal",
     summary:
-      "An appointment scheduling system that calculates availability from provider schedules and existing bookings, with utilization analytics.",
+      "A Next.js and NestJS appointment scheduler using PostgreSQL to calculate timezone-aware slots from provider schedules, breaks, holidays, and bookings.",
     problem:
       "Static appointment schedules lead to double bookings, booking conflicts, and unused time slots. Providers need dynamic availability management to make scheduling more reliable and efficient.",
     solution:
@@ -584,7 +584,7 @@ export const projects: Project[] = [
     order: 4,
     ownership: "personal",
     summary:
-      "A meal-management platform for scheduling meals, managing cancellations, and tracking per-user pricing and spend.",
+      "A Next.js and NestJS meal-management platform using PostgreSQL for meal scheduling, cancellations and bulk updates, per-user pricing, and spend analytics.",
     problem:
       "Meal providers need a clear way to coordinate meal schedules and bulk changes while users need visibility into their own meal history and costs.",
     solution:
@@ -669,7 +669,7 @@ export const projects: Project[] = [
     order: 6,
     ownership: "personal",
     summary:
-      "A business lead collection and enrichment application for category and location-based discovery, manual entry, and structured exports.",
+      "A React and Vite lead-generation app with a Node.js and Express API for category- and location-based business discovery, enrichment, duplicate detection, and CSV export.",
     problem:
       "Business research can leave contact data scattered across sources, inconsistent in format, and difficult to review or export.",
     solution:
