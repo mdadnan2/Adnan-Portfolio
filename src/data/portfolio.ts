@@ -67,7 +67,7 @@ export type Project = {
 
 export const personalInfo = {
   name: "Mohammad Adnan",
-  title: "Full-Stack Developer",
+  title: "Backend-focused Full-Stack Developer",
   tagline:
     "Based in Pune, I build end-to-end applications that connect React and Next.js interfaces to TypeScript, Node.js, and NestJS services, with GenAI applied to practical product workflows.",
   email: "adnanmd2410@gmail.com",
@@ -743,7 +743,6 @@ export const projects: Project[] = [
       "Supports manual and imported records alongside source-based business discovery.",
     ],
     tags: ["Lead Enrichment", "Deduplication", "CSV Export"],
-    repo: "https://github.com/mdadnan2/business-lead-management-platform.git",
   },
   {
     slug: "coaching-management-system",

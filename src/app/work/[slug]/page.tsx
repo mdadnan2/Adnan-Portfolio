@@ -37,18 +37,19 @@ export async function generateMetadata({
     return { title: "Case Study Not Found" };
   }
 
-  const projectImageAlt = `${project.title}: ${project.subtitle}. ${project.category}. Technologies: ${project.tech.slice(0, 5).join(", ")}.`;
+  const projectImageAlt = `${project.title}: ${project.subtitle}. Technologies: ${project.tech.slice(0, 5).join(", ")}.`;
   const projectImageUrl = `/work/${project.slug}/opengraph-image`;
+  const seoTitle = `${project.title}: ${project.subtitle}`;
 
   return {
-    title: `${project.title} — ${project.subtitle}`,
+    title: seoTitle,
     description: project.summary,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       type: "article",
       locale: "en_US",
       siteName: "Mohammad Adnan Portfolio",
-      title: `${project.title} — ${project.subtitle}`,
+      title: seoTitle,
       description: project.summary,
       url: `/work/${project.slug}`,
       images: [
@@ -62,7 +63,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} — ${project.subtitle}`,
+      title: seoTitle,
       description: project.summary,
       images: [{ url: projectImageUrl, alt: projectImageAlt }],
     },
@@ -97,15 +98,30 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const nextProject = orderedProjects[(index + 1) % orderedProjects.length];
   const previousProject =
     orderedProjects[(index - 1 + orderedProjects.length) % orderedProjects.length];
-  const projectSchema = {
+  const projectSchema = project.repo && project.ownership !== "client"
+    ? {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: `${project.title} — ${project.subtitle}`,
+    "@type": "SoftwareSourceCode",
+    "@id": `https://www.mdadnan.site/work/${project.slug}#source-code`,
+    name: project.title,
     description: project.summary,
     url: `https://www.mdadnan.site/work/${project.slug}`,
-    keywords: project.tech.join(", "),
+    codeRepository: project.repo.replace(/\.git$/, ""),
+    programmingLanguage: project.tech.filter((technology) =>
+      ["JavaScript", "TypeScript", "Python"].includes(technology),
+    ),
+    author: { "@id": "https://www.mdadnan.site/#person" },
     creator: { "@id": "https://www.mdadnan.site/#person" },
-  };
+  }
+    : {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "@id": `https://www.mdadnan.site/work/${project.slug}#project`,
+        name: `${project.title} — ${project.subtitle}`,
+        description: project.summary,
+        url: `https://www.mdadnan.site/work/${project.slug}`,
+        creator: { "@id": "https://www.mdadnan.site/#person" },
+      };
 
   const tableOfContentsItems = [
     ...tableOfContents.slice(0, -1),
@@ -160,7 +176,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                         className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-soft transition-colors hover:text-white"
                       >
                         <Github className="h-4 w-4" aria-hidden="true" />
-                        View Source
+                        GitHub repository for {project.title}
                       </a>
                     ) : null}
                     {project.demo ? (
@@ -172,7 +188,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                         className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
                       >
                         <Globe className="h-4 w-4" aria-hidden="true" />
-                        Live Preview
+                        Live demo for {project.title}
                       </a>
                     ) : null}
                     {project.apiDocs ? (

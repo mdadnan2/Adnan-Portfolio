@@ -24,11 +24,11 @@ export const metadata: Metadata = {
     icon: "/favicon.svg",
   },
   title: {
-    default: "Mohammad Adnan | Full-Stack Developer in Pune",
+    default: "Mohammad Adnan – Backend-focused Full-Stack Developer in Pune",
     template: "%s | Mohammad Adnan",
   },
   description:
-    "Mohammad Adnan is a Pune-based Full-Stack Developer working with Node.js, TypeScript, React, Next.js, and NestJS across backend and GenAI projects.",
+    "Mohammad Adnan is a backend-focused Full-Stack Developer in Pune, India, with 3+ years of experience building Node.js and TypeScript APIs and products with NestJS, React, Next.js, MongoDB, PostgreSQL, and GenAI.",
   keywords: [
     "Mohammad Adnan",
     "Full-Stack Developer",
@@ -57,9 +57,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "Mohammad Adnan Portfolio",
-    title: "Mohammad Adnan | Full-Stack Developer in Pune",
+    title: "Mohammad Adnan – Backend-focused Full-Stack Developer in Pune",
     description:
-      "Mohammad Adnan is a Pune-based Full-Stack Developer working with Node.js, TypeScript, React, Next.js, and NestJS across backend and GenAI projects.",
+      "Mohammad Adnan is a backend-focused Full-Stack Developer in Pune, India, with 3+ years of experience building Node.js and TypeScript APIs and products with NestJS, React, Next.js, MongoDB, PostgreSQL, and GenAI.",
     images: [
       {
         url: "/og-image.png",
@@ -71,9 +71,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohammad Adnan | Full-Stack Developer in Pune",
+    title: "Mohammad Adnan – Backend-focused Full-Stack Developer in Pune",
     description:
-      "Mohammad Adnan is a Pune-based Full-Stack Developer working with Node.js, TypeScript, React, Next.js, and NestJS across backend and GenAI projects.",
+      "Mohammad Adnan is a backend-focused Full-Stack Developer in Pune, India, with 3+ years of experience building Node.js and TypeScript APIs and products with NestJS, React, Next.js, MongoDB, PostgreSQL, and GenAI.",
     images: [
       {
         url: "/og-image.png",
@@ -112,7 +112,7 @@ export default function RootLayout({
     name: personalInfo.name,
     jobTitle: personalInfo.title,
     description:
-      "Full-Stack Developer with 3+ years of experience building scalable applications with robust backend architecture, AI integration, and cloud deployment.",
+      "Backend-focused Full-Stack Developer in Pune, India, with 3+ years of engineering experience building Node.js and TypeScript APIs, full-stack products, and practical GenAI workflows.",
     url: siteUrl,
     email: personalInfo.email,
     address: {
@@ -123,21 +123,27 @@ export default function RootLayout({
     },
     sameAs: [personalInfo.social.github, personalInfo.social.linkedin],
     knowsAbout: [
+      "Backend Development",
       "Full-Stack Development",
       "Node.js",
       "TypeScript",
+      "JavaScript",
       "React",
       "Next.js",
       "NestJS",
+      "Express.js",
+      "Hono.js",
       "PostgreSQL",
+      "MongoDB",
       "Prisma",
+      "Mongoose",
+      "Python",
+      "FastAPI",
+      "REST API Development",
       "AI Integration",
       "Retrieval-Augmented Generation",
-      "pgvector",
-      "Google Gemini",
       "AWS",
       "Docker",
-      "CI/CD",
     ],
   };
 

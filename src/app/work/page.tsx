@@ -12,16 +12,16 @@ import { Navigation } from "@/components/sections/navigation";
 import { ProjectCategory } from "@/components/project-category";
 
 export const metadata: Metadata = {
-  title: "Selected Projects",
+  title: "Full-Stack and Backend Projects",
   description:
-    "Selected engineering projects by Mohammad Adnan, spanning full-stack products, backend systems, appointment scheduling, and AI-powered document workflows.",
+    "Browse Mohammad Adnan’s full-stack and backend project case studies, including appointment scheduling, healthcare operations, meal management, and document question answering.",
   alternates: { canonical: "/work" },
   openGraph: {
     type: "website",
     siteName: "Mohammad Adnan Portfolio",
-    title: "Selected Projects | Mohammad Adnan",
+    title: "Full-Stack and Backend Projects | Mohammad Adnan",
     description:
-      "Selected engineering projects by Mohammad Adnan, spanning full-stack products, backend systems, appointment scheduling, and AI-powered document workflows.",
+      "Browse Mohammad Adnan’s full-stack and backend project case studies, including appointment scheduling, healthcare operations, meal management, and document question answering.",
     url: "/work",
     images: [
       {
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Selected Projects | Mohammad Adnan",
+    title: "Full-Stack and Backend Projects | Mohammad Adnan",
     description:
-      "Selected engineering projects by Mohammad Adnan, spanning full-stack products, backend systems, appointment scheduling, and AI-powered document workflows.",
+      "Browse Mohammad Adnan’s full-stack and backend project case studies, including appointment scheduling, healthcare operations, meal management, and document question answering.",
     images: [
       {
         url: "/og-image.png",
@@ -89,16 +89,16 @@ function ProjectGroup({
                 </ul>
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
                   <Link href={`/work/${project.slug}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-soft underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current">
-                    Case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    Read the {project.title} case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   {project.ownership !== "client" && project.repo ? (
                     <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-brand-soft" aria-label={`${project.title} source on GitHub (opens in a new tab)`}>
-                      <Github className="h-4 w-4" aria-hidden="true" /> Source
+                      <Github className="h-4 w-4" aria-hidden="true" /> GitHub repository
                     </a>
                   ) : null}
                   {project.demo ? (
                     <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-brand-soft" aria-label={`${project.title} live preview (opens in a new tab)`}>
-                      <Globe className="h-4 w-4" aria-hidden="true" /> Live Preview
+                      <Globe className="h-4 w-4" aria-hidden="true" /> Live demo
                     </a>
                   ) : null}
                   {project.apiDocs ? (
