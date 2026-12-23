@@ -1,88 +1,199 @@
-# Mohammad Adnan — Full-Stack Developer Portfolio
+# Mohammad Adnan | Full-Stack Developer Portfolio
 
-A premium, mobile-first portfolio for Mohammad Adnan, a Full-Stack Developer focused on backend architecture, AI integration, and cloud deployment.
+Welcome to the personal portfolio of **Mohammad Adnan**, a Full-Stack Developer with 3+ years of experience building web applications, backend services, and AI-powered solutions.
 
-Built with Next.js (App Router), React, TypeScript, and Tailwind CSS. Dark charcoal palette, a single orange accent, accessible semantics, and SEO metadata throughout.
+I specialize in **Node.js, TypeScript, NestJS, React, Next.js, and Generative AI**, with experience in database engineering, API development, cloud deployment, and scalable application architecture.
+
+🌐 **Portfolio:** [www.mdadnan.site](https://www.mdadnan.site/)
+
+## About This Project
+
+A modern, responsive developer portfolio built to showcase my professional experience, technical skills, engineering capabilities, and software development projects.
+
+Built using Next.js, React, TypeScript, and Tailwind CSS, with a focus on performance, accessibility, maintainable architecture, and search engine optimization.
 
 ## Highlights
 
-- Sticky, responsive navigation with an accessible mobile menu
-- Hero with skill chips, resume download, and a code-themed stack summary
-- Engineering capabilities across backend, full-stack, AI/GenAI, and cloud
-- Three featured case studies plus two supporting projects
-- Dedicated static case-study pages for all five projects
-- Experience timeline, engineering approach, about, and contact sections
-- Scroll reveals and hover states that respect `prefers-reduced-motion`
-- Dynamic Open Graph images generated with `next/og`
-- JSON-LD Person, WebSite, and CreativeWork structured data
-- Sitemap, robots, canonical URLs, and per-page metadata
+- Responsive portfolio with accessible navigation and mobile-friendly layouts.
+- Professional introduction, technical skills, and engineering capabilities.
+- Four featured projects with detailed technical case studies.
+- Four additional projects covering different application domains.
+- Dedicated project pages covering architecture, challenges, solutions, and technology stacks.
+- Professional experience timeline and education details.
+- Resume download and contact information.
+- Dark and light theme support.
+- Accessible interactions and reduced-motion support.
+- Dynamic Open Graph images for social sharing.
+- JSON-LD structured data for Person, WebSite, and CreativeWork.
+- Sitemap, robots.txt, canonical URLs, and page-specific SEO metadata.
+
+## Featured Projects
+
+| Project | Description | Technologies |
+|---|---|---|
+| MediConnect | Home Healthcare Booking & Operations | Next.js, NestJS, PostgreSQL |
+| LabNexa | Pathology Lab Management | Node.js, Express, MongoDB |
+| DocMind | RAG-powered Document Chatbot | Python, FastAPI, PostgreSQL, pgvector |
+| Tiffin360 | Tiffin & Meal Management | Next.js, NestJS, PostgreSQL |
+
+Explore all projects and detailed case studies on the [portfolio website](https://www.mdadnan.site/).
+
+## Additional Projects
+
+- IntelliSlot – Appointment Scheduling System
+- LeadFlow – Business Lead Generation & Enrichment
+- Coaching Management System – Student & Course Management
+- Al-Kadir Travel Agency – Travel Website & Enquiry Management
 
 ## Tech Stack
 
-- Next.js 15 (App Router, static generation)
-- React 18
+**Frontend**
+- React.js
+- Next.js
 - TypeScript
-- Tailwind CSS 3
-- Lucide React icons
-- `next/og` for dynamic social images
+- JavaScript
+- Tailwind CSS
+
+**Backend & APIs**
+- Node.js
+- NestJS
+- Express.js
+- Hono.js
+- Python
+- FastAPI
+- REST APIs
+
+**Databases & ORM**
+- MongoDB
+- PostgreSQL
+- Prisma
+- Mongoose
+- pgvector
+
+**AI & Generative AI**
+- Retrieval-Augmented Generation (RAG)
+- Vector Search
+- AI Orchestration
+- Google Gemini
+
+**Cloud & DevOps**
+- AWS
+- Docker
+- Vercel
+- Netlify
+- Render
+
+**Tools & Testing**
+- Git
+- GitHub
+- Jest
+- Swagger / OpenAPI
 
 ## Getting Started
 
+Clone the repository:
+
+```bash
+git clone https://github.com/mdadnan2/Adnan-Portfolio.git
+cd Adnan-Portfolio
+```
+
+Install dependencies:
+
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open http://localhost:3000 in your browser.
 
-### Scripts
+### Available Scripts
 
 ```bash
-npm run dev        # Start the development server
-npm run build      # Production build
-npm start          # Start the production server
+npm run dev        # Start development server
+npm run build      # Create production build
+npm start          # Start production server
 npm run lint       # Run ESLint
-npm run type-check # Run the TypeScript compiler
+npm run type-check # Run TypeScript checks
 ```
 
 ## Project Structure
 
 ```text
 src/
-  app/
-    page.tsx                  # Home page
-    layout.tsx                # Fonts, metadata, JSON-LD, skip link
-    work/[slug]/page.tsx      # Case study pages
-    work/[slug]/opengraph-image.tsx
-    opengraph-image.tsx
-    sitemap.ts
-    robots.ts
-  components/
-    sections/                 # Page sections
-    case-study/               # Case study building blocks
-    reveal.tsx                # Reduced-motion-aware scroll reveal
-    section-heading.tsx
-  data/
-    portfolio.ts              # All site content and project data
+├── app/
+│   ├── page.tsx
+│   ├── layout.tsx
+│   ├── work/
+│   │   └── [slug]/
+│   ├── sitemap.ts
+│   ├── robots.ts
+│   └── opengraph-image.tsx
+├── components/
+│   ├── sections/
+│   └── case-study/
+└── data/
+    └── portfolio.ts
+
 public/
-  Mohammad_Adnan.pdf          # Resume
-  projects/                   # Project illustrations
+├── Mohammad_Adnan.pdf
+└── projects/
 ```
 
-## Content
+## Content Management
 
-All copy, project details, links, and skills live in `src/data/portfolio.ts`. Update that file to change the site content. Replace `public/Mohammad_Adnan.pdf` to update the resume.
+Portfolio content is centrally managed in:
+
+`src/data/portfolio.ts`
+
+This file contains:
+
+- Personal information
+- Technical skills
+- Engineering capabilities
+- Project descriptions
+- Architecture details
+- Project features and technology stacks
+- Challenges and solutions
+- Project links and metadata
+
+To update the resume, replace:
+
+`public/Mohammad_Adnan.pdf`
 
 ## Deployment
 
-The project is ready for Vercel. Import the repository, keep the default Next.js settings, and deploy. Update the `siteUrl` values in `src/app/layout.tsx`, `src/app/sitemap.ts`, and the case-study metadata if the production domain changes.
+The application is deployed using **Vercel**.
+
+Production website: [https://www.mdadnan.site/](https://www.mdadnan.site/)
+
+The repository can also be deployed by importing it into a Vercel project and using the default Next.js build configuration.
 
 ## Accessibility & SEO
 
-- One `<h1>` per page and labelled sections
-- Skip-to-content link and visible focus styles
-- 44px minimum touch targets
-- Descriptive image alt text and figure captions
-- Reduced-motion support
-- Per-page titles, descriptions, canonical URLs, and Open Graph images
-- Static case-study routes included in the sitemap
+- Semantic HTML and accessible page structure.
+- Skip-to-content navigation.
+- Visible keyboard focus states.
+- Responsive layouts and accessible touch targets.
+- Reduced-motion support.
+- Page-specific metadata and canonical URLs.
+- Open Graph and Twitter social metadata.
+- JSON-LD structured data.
+- XML sitemap and robots.txt.
+- Search-engine-friendly project case study routes.
+
+## Connect With Me
+
+- **Portfolio:** https://www.mdadnan.site/
+- **GitHub:** https://github.com/mdadnan2
+- **LinkedIn:** https://www.linkedin.com/in/mohammadadnan01/
+- **Email:** adnanmd2410@gmail.com
+
+---
+
+⭐ Thanks for visiting my portfolio repository!
