@@ -67,7 +67,7 @@ export type Project = {
 
 export const personalInfo = {
   name: "Mohammad Adnan",
-  title: "Backend-focused Full-Stack Developer",
+  title: "Full-Stack Developer",
   tagline:
     "Based in Pune, I build end-to-end applications that connect React and Next.js interfaces to TypeScript, Node.js, and NestJS services, with GenAI applied to practical product workflows.",
   email: "adnanmd2410@gmail.com",
